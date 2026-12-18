@@ -1,0 +1,5 @@
+C10018 "E:\REAPER\samples\Reapertips - Metronome Sounds\Customs\Click 01"
+F "Ping Hi.wav" 5708 0 1768207716 0
+D s 44100 n 1 l 0:00.062 i 16
+F "Ping Low.wav" 7276 0 1768207717 0
+D s 44100 n 1 l 0:00.080 i 16

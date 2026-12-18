@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Forest Light 01 0m"
+F "Forest Light 01 0m FOA.wav" 3818972 0 1784713269 0
+D t "Forest Light 01 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "High and light forest with even ground. Long diffused tail evenly fading into distance. Ambisonics B-Format 1st order." d "High and light forest with even ground. Long diffused tail evenly fading into distance. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:05.179 i 24 m 0
+D j "mime:image/jpeg offset:2984051 length:222237"
+F "Forest Light 01 0m HOA3.wav" 12768572 0 1784713269 0
+D t "Forest Light 01 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "High and light forest with even ground. Long diffused tail evenly fading into distance. Ambisonics B-Format 3rd order, TOA." d "High and light forest with even ground. Long diffused tail evenly fading into distance. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:05.179 i 24 m 0
+D j "mime:image/jpeg offset:11933549 length:222237"
+F "Forest Light 01 0m Quad.wav" 3818854 0 1784713270 0
+D t "Forest Light 01 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "High and light forest with even ground. Long diffused tail evenly fading into distance. Quadrophonic 4.0." d "High and light forest with even ground. Long diffused tail evenly fading into distance. Quadrophonic 4.0." s 48000
+D n 4 l 0:05.179 i 24 m 0
+D j "mime:image/jpeg offset:2984039 length:222237"
+F "Forest Light 01 0m Stereo.wav" 2327246 0 1784713271 0
+D t "Forest Light 01 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "High and light forest with even ground. Long diffused tail evenly fading into distance. Stereo 2.0." d "High and light forest with even ground. Long diffused tail evenly fading into distance. Stereo 2.0." s 48000
+D n 2 l 0:05.179 i 24 m 0
+D j "mime:image/jpeg offset:1492453 length:222237"

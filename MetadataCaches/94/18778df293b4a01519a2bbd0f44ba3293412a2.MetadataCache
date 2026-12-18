@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\City 02 7m"
+F "City 02 7m FOA.wav" 4474646 0 1784713280 0
+D t "City 02 7m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medium sized open square in a european town with high buildings. Multiple hard rhythmic echoes with a diffuse tail. Ambisonics B-Format 1st order." d "Medium sized open square in a european town with high buildings. Multiple hard rhythmic echoes with a diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.949 i 24 m 0
+D j "mime:image/jpeg offset:4003807 length:122551"
+F "City 02 7m HOA3.wav" 16483464 0 1784713280 0
+D t "City 02 7m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medium sized open square in a european town with high buildings. Multiple hard rhythmic echoes with a diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Medium sized open square in a european town with high buildings. Multiple hard rhythmic echoes with a diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.949 i 24 m 0
+D j "mime:image/jpeg offset:16012513 length:122551"
+F "City 02 7m Quad.wav" 4474538 0 1784713122 0
+D t "City 02 7m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medium sized open square in a european town with high buildings. Multiple hard rhythmic echoes with a diffuse tail. Quadrophonic 4.0." d "Medium sized open square in a european town with high buildings. Multiple hard rhythmic echoes with a diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.949 i 24 m 0
+D j "mime:image/jpeg offset:4003795 length:122551"
+F "City 02 7m Stereo.wav" 2473054 0 1784713123 0
+D t "City 02 7m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medium sized open square in a european town with high buildings. Multiple hard rhythmic echoes with a diffuse tail. Stereo 2.0." d "Medium sized open square in a european town with high buildings. Multiple hard rhythmic echoes with a diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:06.949 i 24 m 0
+D j "mime:image/jpeg offset:2002341 length:122551"

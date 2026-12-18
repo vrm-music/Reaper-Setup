@@ -1,0 +1,11 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Pop\KSHMR Pop SS - Letters Never Sent (80, F)"
+F "KSHMR Pop SS - Letters Never Sent (80, F) - Chords.mid" 410 0 1773257752 0
+D t "KSHMR - Letters Never Sent - Chords (80, F)" n 1 l 0:16.005
+F "KSHMR Pop SS - Letters Never Sent (80, F) - Chords.wav" 2118402 0 1773257752 0
+D t "Kshmr Ss2 80 Letters Never Sent Chords F" a Pop b "Letters Never Sent (80, F)" d Pop
+D s 44100 n 2 l 0:12.000 i 16
+D m 80
+F "KSHMR Pop SS - Letters Never Sent (80, F) - Guitar.wav" 2118402 0 1773257752 0
+D t "Kshmr Ss2 80 Letters Never Sent Guitar F" a Pop b "Letters Never Sent (80, F)" d Pop
+D s 44100 n 2 l 0:12.000 i 16
+D m 80

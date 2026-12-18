@@ -1,0 +1,48 @@
+# MIDI note/CC name map
+81 Doom_Choke
+80 Doom
+79 R_Splash_Choke
+78 R_Splash
+77 L_Splash_Choke
+76 L_Splash
+73 Stack_2
+72 Stack_1
+70 R_China_Mid_Choke
+69 R_China_Mid
+68 R_China_Far_Choke
+67 R_China_Far
+66 L_China_Choke
+65 L_China
+63 R_Choke_Mid
+62 R_Crash_Mid
+61 R_Choke_Close
+60 R_Crash_Close
+59 R_Choke_Far
+58 R_Crash_Far
+57 L_Choke_Mid
+56 L_Crash_Mid
+55 L_Choke_Close
+54 L_Crash_Close
+53 L_Choke_Far
+52 L_Crash_Far
+48 HH Pedal
+47 HH Open Wider
+46 HH Open Wide
+45 HH Open
+44 HH Free
+43 HH Loose
+42 HH Close
+41 HH Close Tight
+40 Mid_Ride
+39 Mid_Ride_Bell
+38 R_Ride
+37 R_Ride_Bell
+36 F_Tom2
+35 F_Tom1
+34 R_Tom2
+33 R_Tom1
+30 Snare Stick
+26 Snare
+24 Kick
+23 Kick
+17 Hi-Hat CC

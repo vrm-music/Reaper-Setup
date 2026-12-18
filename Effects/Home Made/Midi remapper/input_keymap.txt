@@ -1,0 +1,36 @@
+; ============================================
+; Sample Keymap File
+; Format: <midi_note> <articulation_name>
+; Lines starting with ; are comments
+; ============================================
+
+; KICK
+36 Kick
+37 Kick L
+38 Kick R
+
+; SNARE
+38 Snare
+40 Snare Rim
+37 Side Stick
+48 Snare Ghost
+
+; HI-HAT
+42 Hi-Hat Closed
+44 Hi-Hat Open
+46 Hi-Hat Half Open
+45 Hi-Hat Pedal
+
+; TOMS
+41 Tom Low
+45 Tom Mid
+48 Tom High
+43 Floor Tom
+
+; CYMBALS
+49 Crash Left
+51 Crash Right
+55 Ride
+57 Ride Bell
+52 China
+54 Splash

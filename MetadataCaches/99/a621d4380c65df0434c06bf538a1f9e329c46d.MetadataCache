@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Container Port 0m"
+F "Container Port 0m FOA.wav" 2393366 0 1784713235 0
+D t "Container Port 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Port with container depot. Microphone in container alley. Subtle echoes emerging within bright diffuse tail. Ambisonics B-Format 1st order." d "Port with container depot. Microphone in container alley. Subtle echoes emerging within bright diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:03.499 i 24 m 0
+D j "mime:image/jpeg offset:2016799 length:97147"
+F "Container Port 0m HOA3.wav" 8441156 0 1784713208 0
+D t "Container Port 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Port with container depot. Microphone in container alley. Subtle echoes emerging within bright diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Port with container depot. Microphone in container alley. Subtle echoes emerging within bright diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:03.499 i 24 m 0
+D j "mime:image/jpeg offset:8064481 length:97147"
+F "Container Port 0m Quad.wav" 2393262 0 1784713236 0
+D t "Container Port 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Port with container depot. Microphone in container alley. Subtle echoes emerging within bright diffuse tail. Quadrophonic 4.0." d "Port with container depot. Microphone in container alley. Subtle echoes emerging within bright diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:03.499 i 24 m 0
+D j "mime:image/jpeg offset:2016787 length:97147"
+F "Container Port 0m Stereo.wav" 1385282 0 1784713237 0
+D t "Container Port 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Port with container depot. Microphone in container alley. Subtle echoes emerging within bright diffuse tail. Stereo 2.0." d "Port with container depot. Microphone in container alley. Subtle echoes emerging within bright diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:03.499 i 24 m 0
+D j "mime:image/jpeg offset:1008837 length:97147"

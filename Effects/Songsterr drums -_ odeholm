@@ -1,0 +1,66 @@
+desc: Guitar Pro to Odeholm Drums Mapper
+// @author AI Collaborator
+// @version 1.0
+
+slider1:0<0,1,1{Off,On}>Enable Mapping
+
+@init
+// Initialize lookup table for 128 MIDI notes to map to themselves by default
+i = 0;
+while(
+  map[i] = i;
+  i += 1;
+  i < 128;
+);
+
+// --- MAPPING DEFINITIONS ---
+// Modify the right-hand side (Odeholm note) to match your incoming GP notes on the left-hand side.
+// Standard Guitar Pro General MIDI mappings are mapped here as examples to Odeholm defaults:
+
+map[36] = 36; // GP Kick -> Kick R
+map[35] = 35; // Kick L
+map[38] = 38; // GP Acoustic Snare -> Snare
+map[40] = 38; // GP Electric Snare -> Snare
+map[37] = 39; // GP Side Stick -> Snare flam (adjust as preferred)
+
+// Toms
+map[48] = 47; // High-Mid Tom -> TOM 1
+map[45] = 45; // Low Tom -> TOM 2
+map[43] = 43; // Floor Tom -> TOM 3
+map[41] = 41; // Low Floor Tom -> TOM 4
+
+// Hi-Hats
+map[42] = 51; // Closed HH -> HH Closed tip
+map[46] = 50; // Open HH -> HH open 1
+map[44] = 53; // Pedal HH -> HH Pedal
+
+// Cymbals & Rides
+map[49] = 54; // Crash 1 -> Crash Left
+map[57] = 56; // Crash 2 -> Crash Right
+map[51] = 60; // Ride Edge/Crash -> Ride crash
+map[59] = 58; // Ride Tip -> Ride tip
+map[53] = 59; // Ride Bell -> Ride bell
+map[52] = 61; // Chinese -> Big Crash
+map[55] = 65; // Splash -> China Right
+
+@block
+while (midirecv(offset, msg1, msg23)) (
+  status = msg1 & 0xF0;
+  channel = msg1 & 0x0F;
+  
+  // Check if it's a Note On (0x90) or Note Off (0x80) message
+  (status == 0x90 || status == 0x80) ? (
+    note = msg23 & 0x7F;
+    velocity = (msg23 >> 8) & 0x7F;
+    
+    slider1 == 1 ? (
+      // Remap note using the mapping table
+      note = map[note];
+    );
+    
+    midisend(offset, status | channel, note | (velocity << 8));
+  ) : (
+    // Pass through all other MIDI messages unchanged (CCs, Pitch Bend, etc.)
+    midisend(offset, msg1, msg23);
+  );
+);

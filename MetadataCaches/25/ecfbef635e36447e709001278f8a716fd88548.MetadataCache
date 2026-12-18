@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Alley 03 120m"
+F "Alley 03 120m FOA.wav" 3646736 0 1784713279 0
+D t "Alley 03 120m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Common alley with high walls, close to a dead end. Muffled and hollow sounding reverberation with long smooth tail. Ambisonics B-Format 1st order." d "Common alley with high walls, close to a dead end. Muffled and hollow sounding reverberation with long smooth tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:05.273 i 24 m 0
+D j "mime:image/jpeg offset:3038554 length:160207"
+F "Alley 03 120m HOA3.wav" 12759778 0 1784713281 0
+D t "Alley 03 120m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Common alley with high walls, close to a dead end. Muffled and hollow sounding reverberation with long smooth tail. Ambisonics B-Format 3rd order, TOA." d "Common alley with high walls, close to a dead end. Muffled and hollow sounding reverberation with long smooth tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:05.273 i 24 m 0
+D j "mime:image/jpeg offset:12151492 length:160207"
+F "Alley 03 120m Quad.wav" 3646620 0 1784713148 0
+D t "Alley 03 120m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Common alley with high walls, close to a dead end. Muffled and hollow sounding reverberation with long smooth tail. Quadrophonic 4.0." d "Common alley with high walls, close to a dead end. Muffled and hollow sounding reverberation with long smooth tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:05.273 i 24 m 0
+D j "mime:image/jpeg offset:3038542 length:160207"
+F "Alley 03 120m Stereo.wav" 2127772 0 1784713149 0
+D t "Alley 03 120m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Common alley with high walls, close to a dead end. Muffled and hollow sounding reverberation with long smooth tail. Stereo 2.0." d "Common alley with high walls, close to a dead end. Muffled and hollow sounding reverberation with long smooth tail. Stereo 2.0." s 48000
+D n 2 l 0:05.273 i 24 m 0
+D j "mime:image/jpeg offset:1519716 length:160207"

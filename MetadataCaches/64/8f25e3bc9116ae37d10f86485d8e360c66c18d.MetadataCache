@@ -1,0 +1,41 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Pop\KSHMR Pop SS - Steel Drum Paradise (100, Am)"
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Bass.mid" 288 0 1773258427 0
+D n 1 l 0:07.984
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Bass.wav" 1695044 0 1773258427 0
+D t "Kshmr Ss2 100 Steel Drum Paradise Bass Am" a Pop b "Steel Drum Paradise (100, Am)" d Pop
+D s 44100 n 2 l 0:09.600 i 16
+D m 100
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Drums.wav" 1695046 0 1773257869 0
+D t "Kshmr Ss2 100 Steel Drum Paradise Drums Am" a Pop b "Steel Drum Paradise (100, Am)" d Pop
+D s 44100 n 2 l 0:09.600 i 16
+D m 100
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Guitar.mid" 258 0 1773257869 0
+D n 1 l 0:07.963
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Guitar.wav" 1695046 0 1773257869 0
+D t "Kshmr Ss2 100 Steel Drum Paradise Guitar Am" a Pop b "Steel Drum Paradise (100, Am)" d Pop
+D s 44100 n 2 l 0:09.600 i 16
+D m 100
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Piano_Synth.mid" 253 0 1773257869 0
+D n 1 l 0:08.005
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Piano_Synth.wav" 3388492 0 1773257870 0
+D t "Kshmr Ss2 100 Steel Drum Paradise Piano:Synth Am" a Pop b "Steel Drum Paradise (100, Am)" d Pop
+D s 44100 n 2 l 0:19.200 i 16
+D m 100
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Steel Drums 01.mid" 161 0 1773257870 0
+D n 1 l 0:07.880
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Steel Drums 02.mid" 161 0 1773257870 0
+D n 1 l 0:08.255
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Steel Drums.wav" 3388492 0 1773257870 0
+D t "Kshmr Ss2 100 Steel Drum Paradise Steel Drums Am" a Pop b "Steel Drum Paradise (100, Am)" d Pop
+D s 44100 n 2 l 0:19.200 i 16
+D m 100
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Top Loop.wav" 1695054 0 1773257870 0
+D t "Kshmr Ss2 100 Steel Drum Paradise Drums Top Loop Am" a Pop b "Steel Drum Paradise (100, Am)" d Pop
+D s 44100 n 2 l 0:09.600 i 16
+D m 100
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Vocoder.mid" 295 0 1773257870 0
+D n 1 l 0:07.822
+F "KSHMR Pop SS - Steel Drum Paradise (100, Am) - Vocoder.wav" 1695048 0 1773257870 0
+D t "Kshmr Ss2 100 Steel Drum Paradise Vocoder Am" a Pop b "Steel Drum Paradise (100, Am)" d Pop
+D s 44100 n 2 l 0:09.600 i 16
+D m 100

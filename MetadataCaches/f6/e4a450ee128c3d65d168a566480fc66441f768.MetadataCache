@@ -1,0 +1,91 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Instruments\Piano and Keys"
+F "KSHMR Piano Loop 01 (70, C).mid" 967 0 1773258068 0
+D n 1 l 0:12.005
+F "KSHMR Piano Loop 01 (70, C).wav" 3630244 0 1773258086 0
+D s 44100 n 2 l 0:20.571 i 16
+F "KSHMR Piano Loop 02 (75, Cm).wav" 2259304 0 1773258086 0
+D s 44100 n 2 l 0:12.799 i 16
+F "KSHMR Piano Loop 03 (83, Am) - Lo-fi.wav" 1021592 0 1773258086 0
+D s 44100 n 2 l 0:05.783 i 16
+F "KSHMR Piano Loop 04 (83, C) - Lo-fi.wav" 1021592 0 1773258086 0
+D s 44100 n 2 l 0:05.783 i 16
+F "KSHMR Piano Loop 05 (83, G#) - Lo-fi.wav" 2041736 0 1773258086 0
+D s 44100 n 2 l 0:11.566 i 16
+F "KSHMR Piano Loop 06 (86, C#m) - Lo-fi.wav" 1970564 0 1773258086 0
+D s 44100 n 2 l 0:11.162 i 16
+F "KSHMR Piano Loop 07 (86, C) - Lo-fi.wav" 1970564 0 1773258086 0
+D s 44100 n 2 l 0:11.162 i 16
+F "KSHMR Piano Loop 08 (90, A#m).wav" 3764644 0 1773258086 0
+D s 44100 n 2 l 0:21.333 i 16
+F "KSHMR Piano Loop 09 (90, A#m).wav" 1883044 0 1773258929 0
+D s 44100 n 2 l 0:10.666 i 16
+F "KSHMR Piano Loop 10 (95, F).wav" 1784028 0 1773258929 0
+D s 44100 n 2 l 0:10.105 i 16
+F "KSHMR Piano Loop 11 (100, F).wav" 1694884 0 1773258929 0
+D s 44100 n 2 l 0:09.600 i 16
+F "KSHMR Piano Loop 12 (100, G#m) - Rhodes.wav" 1694884 0 1773258929 0
+D s 44100 n 2 l 0:09.600 i 16
+F "KSHMR Piano Loop 13 (100, G#m).wav" 3388320 0 1773258929 0
+D s 44100 n 2 l 0:19.199 i 16
+F "KSHMR Piano Loop 14 (100, G).wav" 1694884 0 1773258929 0
+D s 44100 n 2 l 0:09.600 i 16
+F "KSHMR Piano Loop 15 (100, Gm) - Hip Hop.wav" 1694884 0 1773258930 0
+D s 44100 n 2 l 0:09.600 i 16
+F "KSHMR Piano Loop 16 (100, Gm).wav" 1694884 0 1773258930 0
+D s 44100 n 2 l 0:09.600 i 16
+F "KSHMR Piano Loop 17 (100, Gm).wav" 1694556 0 1773258930 0
+D s 44100 n 2 l 0:09.598 i 16
+F "KSHMR Piano Loop 18 (105, Fm).wav" 3227116 0 1773258930 0
+D s 44100 n 2 l 0:18.286 i 16
+F "KSHMR Piano Loop 19 (115, G#m).wav" 2946296 0 1773258018 0
+D s 44100 n 2 l 0:16.694 i 16
+F "KSHMR Piano Loop 20 (124, Cm) - Rhodes.mid" 593 0 1773258018 0
+D t "1 4-Kontakt 5" n 1 l 0:16.005
+F "KSHMR Piano Loop 20 (124, Cm) - Rhodes.wav" 2732800 0 1773258018 0
+D s 44100 n 2 l 0:15.483 i 16
+F "KSHMR Piano Loop 21 (124, Cm) - Rhodes.wav" 2732800 0 1773258018 0
+D s 44100 n 2 l 0:15.483 i 16
+F "KSHMR Piano Loop 22 (124, Gm).wav" 1366812 0 1773258018 0
+D s 44100 n 2 l 0:07.740 i 16
+F "KSHMR Piano Loop 23 (125, D#m).wav" 2710600 0 1773258018 0
+D s 44100 n 2 l 0:15.358 i 16
+F "KSHMR Piano Loop 24 (125, Fm).wav" 1355832 0 1773258070 0
+D s 44100 n 2 l 0:07.677 i 16
+F "KSHMR Piano Loop 25 (125, Fm).wav" 1355780 0 1773258070 0
+D s 44100 n 2 l 0:07.677 i 16
+F "KSHMR Piano Loop 26 (128, Cm).mid" 931 0 1773258070 0
+D t "Piano Melody" n 1 l 0:16.067
+F "KSHMR Piano Loop 26 (128, Cm).wav" 2647444 0 1773258070 0
+D s 44100 n 2 l 0:15.000 i 16
+F "KSHMR Piano Loop 27 (128, Cm).wav" 1324444 0 1773258070 0
+D s 44100 n 2 l 0:07.500 i 16
+F "KSHMR Piano Loop 28 (128, Cm).wav" 2647612 0 1773258070 0
+D s 44100 n 2 l 0:15.000 i 16
+F "KSHMR Piano Loop 29 (128, Fm).mid" 738 0 1773258070 0
+D n 1 l 0:16.005
+F "KSHMR Piano Loop 29 (128, Fm).wav" 2647444 0 1773258070 0
+D s 44100 n 2 l 0:15.000 i 16
+F "KSHMR Piano Loop 30 (130, Fm) - Hip Hop.wav" 2606740 0 1773258070 0
+D s 44100 n 2 l 0:14.769 i 16
+F "KSHMR Piano Loop 31 (135, Cm).wav" 1255448 0 1773258070 0
+D s 44100 n 2 l 0:07.108 i 16
+F "KSHMR Piano Loop 32 (140, Bm).wav" 2420648 0 1773258070 0
+D s 44100 n 2 l 0:13.714 i 16
+F "KSHMR Piano Loop 33 (140, F#m) - Hip Hop.wav" 1211044 0 1773257971 0
+D s 44100 n 2 l 0:06.857 i 16
+F "KSHMR Piano Loop 34 (140, F#m).wav" 2420676 0 1773257971 0
+D s 44100 n 2 l 0:13.714 i 16
+F "KSHMR Piano Loop 35 (140, Gm).wav" 2420616 0 1773257971 0
+D s 44100 n 2 l 0:13.714 i 16
+F "KSHMR Piano Loop 36 (147, Am).mid" 739 0 1773257971 0
+D n 1 l 0:32.005
+F "KSHMR Piano Loop 36 (147, Am).wav" 4608044 0 1773257971 0
+D s 44100 n 2 l 0:26.122 i 16
+F "KSHMR Piano Loop 37 (150, Em) - Hip Hop.wav" 2259364 0 1773257971 0
+D s 44100 n 2 l 0:12.800 i 16
+F "KSHMR Piano Loop 38 (155, Cm) - Hip Hop.wav" 1093988 0 1773257971 0
+D s 44100 n 2 l 0:06.193 i 16
+F "KSHMR Piano Loop 39 (155, G#m) - Hip Hop.wav" 1093988 0 1773257971 0
+D s 44100 n 2 l 0:06.193 i 16
+F "KSHMR Piano Loop 40 (160, D#m).wav" 2118388 0 1773258425 0
+D s 44100 n 2 l 0:12.000 i 16

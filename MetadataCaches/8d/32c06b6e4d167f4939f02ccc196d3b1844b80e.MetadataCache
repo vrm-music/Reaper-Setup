@@ -1,0 +1,15 @@
+C10018 "D:\samples\ADSR Label Sampler\Unmute Free Orchestral Mini Pack\3 Mini KIT Sad Cinematic Score"
+F "90 Bpm - Arp Violon_G#.mid" 1333 0 1748958872 0
+D t "SADFILM #2 1" p 90 n 1 l 0:31.838
+F "90 Bpm - Arp Violon_G#.wav" 14819582 0 1748958873 0
+D s 44100 n 2 l 0:56.006 i 24
+F "90 Bpm - Fx Perc.wav" 15525182 0 1748958874 0
+D s 44100 n 2 l 0:58.673 i 24
+F "90 Bpm - Kick.wav" 15525182 0 1748958874 0
+D s 44100 n 2 l 0:58.673 i 24
+F "90 Bpm - Sad Cinematic Score demo_G#.wav" 15525182 0 1748958875 0
+D s 44100 n 2 l 0:58.673 i 24
+F "90 Bpm - Sustain Chords_G#.mid" 794 0 1748958875 0
+D t "QUARTET VIOLON% 1" p 90 n 1 l 0:40.010
+F "90 Bpm - Sustain Chords_G#.wav" 15525182 0 1748958875 0
+D s 44100 n 2 l 0:58.673 i 24

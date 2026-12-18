@@ -1,0 +1,16 @@
+C10018 "E:\REAPER\samples\Loop Stems and MIDI\Cymatics - Space - 84 BPM C# Min"
+F "Cymatics - Space - 84 BPM C# Min Flute 2.wav" 4032234 0 1680105460 0
+D t "Cymatics - Space - 84 BPM C# Min (Flute 2)" s 44100 n 2 l 0:22.857
+D i 16
+F "Cymatics - Space - 84 BPM C# Min Guitar.wav" 4032232 0 1680105462 0
+D t "Cymatics - Space - 84 BPM C# Min (Guitar)" s 44100 n 2 l 0:22.857
+D i 16
+F "Cymatics - Space - 84 BPM C# Min Key.wav" 4032230 0 1680105460 0
+D t "Cymatics - Space - 84 BPM C# Min (Key)" s 44100 n 2 l 0:22.857
+D i 16
+F "Cymatics - Space - 84 BPM C# Min Lead.wav" 4032230 0 1680105460 0
+D t "Cymatics - Space - 84 BPM C# Min (Lead)" s 44100 n 2 l 0:22.857
+D i 16
+F "Cymatics - Space - 84 BPM C# Min Wind.wav" 4032230 0 1680105461 0
+D t "Cymatics - Space - 84 BPM C# Min (Wind)" s 44100 n 2 l 0:22.857
+D i 16

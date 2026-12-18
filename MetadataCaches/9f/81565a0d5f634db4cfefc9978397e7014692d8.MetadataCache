@@ -1,0 +1,33 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Dance\KSHMR Dance SS - Hero's Journey (128, Em)"
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Bass.mid" 166 0 1773258246 0
+D n 1 l 0:16.005
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Bass.wav" 2647604 0 1773258246 0
+D t "Kshmr Ss2 128 Hero's Journey Bass Em" a Dance b "Hero's Journey (128, Em)" d Dance
+D s 44100 n 2 l 0:15.000 i 16
+D m 128
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Build Chords.mid" 2487 0 1773258246 0
+D n 1 l 0:15.255
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Build Chords.wav" 2647612 0 1773258246 0
+D t "Kshmr Ss2 128 Hero's Journey Build Chords Em" a Dance b "Hero's Journey (128, Em)" d Dance
+D s 44100 n 2 l 0:15.000 i 16
+D m 128
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Guitar.mid" 611 0 1773258246 0
+D n 1 l 0:15.505
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Guitar.wav" 2647606 0 1773258246 0
+D t "Kshmr Ss2 128 Hero's Journey Guitar Em" a Dance b "Hero's Journey (128, Em)" d Dance
+D s 44100 n 2 l 0:15.000 i 16
+D m 128
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Lead.mid" 371 0 1773258246 0
+D n 1 l 0:16.005
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Lead.wav" 2647604 0 1773258246 0
+D t "Kshmr Ss2 128 Hero's Journey Lead Em" a Dance b "Hero's Journey (128, Em)" d Dance
+D s 44100 n 2 l 0:15.000 i 16
+D m 128
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Main Chords 1.mid" 390 0 1773258246 0
+D n 1 l 0:16.005
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Main Chords 2.mid" 390 0 1773258246 0
+D n 1 l 0:16.005
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Main Chords.wav" 5293610 0 1773258696 0
+D t "Kshmr Ss2 128 Hero's Journey Main Chords Em" a Dance b "Hero's Journey (128, Em)" d Dance
+D s 44100 n 2 l 0:30.000 i 16
+D m 128

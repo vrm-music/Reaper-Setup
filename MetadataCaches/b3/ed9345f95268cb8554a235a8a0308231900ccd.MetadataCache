@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Hillside Dirt 10m"
+F "Hillside Dirt 10m FOA.wav" 1909798 0 1784713131 0
+D t "Hillside Dirt 10m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Hill of wet soil on an open grass field. Bright short reflection followed by quickly fading diffusion. Ambisonics B-Format 1st order." d "Hill of wet soil on an open grass field. Bright short reflection followed by quickly fading diffusion. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:02.214 i 24 m 0
+D j "mime:image/jpeg offset:1276621 length:167280"
+F "Hillside Dirt 10m HOA3.wav" 5737070 0 1784713130 0
+D t "Hillside Dirt 10m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Hill of wet soil on an open grass field. Bright short reflection followed by quickly fading diffusion. Ambisonics B-Format 3rd order, TOA." d "Hill of wet soil on an open grass field. Bright short reflection followed by quickly fading diffusion. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:02.214 i 24 m 0
+D j "mime:image/jpeg offset:5103787 length:167280"
+F "Hillside Dirt 10m Quad.wav" 1909684 0 1784713131 0
+D t "Hillside Dirt 10m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Hill of wet soil on an open grass field. Bright short reflection followed by quickly fading diffusion. Quadrophonic 4.0." d "Hill of wet soil on an open grass field. Bright short reflection followed by quickly fading diffusion. Quadrophonic 4.0." s 48000
+D n 4 l 0:02.214 i 24 m 0
+D j "mime:image/jpeg offset:1276609 length:167280"
+F "Hillside Dirt 10m Stereo.wav" 1271798 0 1784713131 0
+D t "Hillside Dirt 10m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Hill of wet soil on an open grass field. Bright short reflection followed by quickly fading diffusion. Stereo 2.0." d "Hill of wet soil on an open grass field. Bright short reflection followed by quickly fading diffusion. Stereo 2.0." s 48000
+D n 2 l 0:02.214 i 24 m 0
+D j "mime:image/jpeg offset:638745 length:167280"

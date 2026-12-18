@@ -1,0 +1,217 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Synths\SYNTH - Chord Loops"
+F "KSHMR Synth Chord Loop 01 (82, Bm).wav" 2066802 0 1773258090 0
+D t "Kshmr Synth Chord Loop 01 (82, Bm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:11.707 i 16
+D m 1
+F "KSHMR Synth Chord Loop 02 (90, Am).mid" 206 0 1773258090 0
+D n 1 l 0:04.005
+F "KSHMR Synth Chord Loop 02 (90, Am).wav" 942430 0 1773258090 0
+D t "Kshmr Synth Chord Loop 02 (90, Am)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:05.333 i 16
+D m 2
+F "KSHMR Synth Chord Loop 03 (90, Am).wav" 1883230 0 1773258090 0
+D t "Kshmr Synth Chord Loop 03 (90, Am)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:10.666 i 16
+D m 3
+F "KSHMR Synth Chord Loop 04 (90, Cm).mid" 457 0 1773258090 0
+D n 1 l 0:07.130
+F "KSHMR Synth Chord Loop 04 (90, Cm).wav" 1883230 0 1773258090 0
+D t "Kshmr Synth Chord Loop 04 (90, Cm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:10.666 i 16
+D m 4
+F "KSHMR Synth Chord Loop 05 (90, Dm).wav" 3764834 0 1773258090 0
+D t "Kshmr Synth Chord Loop 05 (90, Dm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:21.333 i 16
+D m 5
+F "KSHMR Synth Chord Loop 06 (90, D#).wav" 3764830 0 1773258239 0
+D t "Kshmr Synth Chord Loop 06 (90, D#)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:21.333 i 16
+D m 6
+F "KSHMR Synth Chord Loop 07 (90, Fm).mid" 425 0 1773258239 0
+D t "Chord Loop (90, Fm)" n 1 l 0:03.942
+F "KSHMR Synth Chord Loop 07 (90, Fm).wav" 942430 0 1773258239 0
+D t "Kshmr Synth Chord Loop 07 (90, Fm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:05.333 i 16
+D m 7
+F "KSHMR Synth Chord Loop 08 (90, F#m).wav" 1883230 0 1773258239 0
+D t "Kshmr Synth Chord Loop 08 (90, F#M)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:10.666 i 16
+D m 8
+F "KSHMR Synth Chord Loop 09 (90, G) - Chords.mid" 492 0 1773258239 0
+D t "Tropical Chords V1 (S)" n 1 l 0:04.005
+F "KSHMR Synth Chord Loop 09 (90, G) - Melody.mid" 303 0 1773258239 0
+D n 1 l 0:08.005
+F "KSHMR Synth Chord Loop 09 (90, G).wav" 1883228 0 1773258239 0
+D t "Kshmr Synth Chord Loop 09 (90, G)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:10.666 i 16
+D m 9
+F "KSHMR Synth Chord Loop 10 (91, Fm).mid" 238 0 1773258239 0
+D n 1 l 0:04.005
+F "KSHMR Synth Chord Loop 10 (91, Fm).wav" 932098 0 1773258239 0
+D t "Kshmr Synth Chord Loop 10 (91, Fm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:05.274 i 16
+D m 10
+F "KSHMR Synth Chord Loop 11 (95, D#).wav" 1784202 0 1773258239 0
+D t "Kshmr Synth Chord Loop 11 (95, D#)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:10.105 i 16
+D m 11
+F "KSHMR Synth Chord Loop 12 (100, Am).wav" 1695074 0 1773258239 0
+D t "Kshmr Synth Chord Loop 12 (100, Am)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 12
+F "KSHMR Synth Chord Loop 13 (100, Bm).wav" 1695074 0 1773258239 0
+D t "Kshmr Synth Chord Loop 13 (100, Bm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 13
+F "KSHMR Synth Chord Loop 14 (100, Bm).wav" 1695074 0 1773258239 0
+D t "Kshmr Synth Chord Loop 14 (100, Bm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 14
+F "KSHMR Synth Chord Loop 15 (100, Em).wav" 1694990 0 1773258239 0
+D t "Kshmr Synth Chord Loop 15 (100, Em)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:09.599 i 16
+D m 15
+F "KSHMR Synth Chord Loop 16 (100, Fm).wav" 1695074 0 1773258239 0
+D t "Kshmr Synth Chord Loop 16 (100, Fm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 16
+F "KSHMR Synth Chord Loop 17 (100, F#m).wav" 1695076 0 1773258238 0
+D t "Kshmr Synth Chord Loop 17 (100, F#M)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 17
+F "KSHMR Synth Chord Loop 18 (102, Fm).mid" 414 0 1773258238 0
+D n 1 l 0:07.880
+F "KSHMR Synth Chord Loop 18 (102, Fm).wav" 1661870 0 1773258238 0
+D t "Kshmr Synth Chord Loop 18 (102, Fm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:09.411 i 16
+D m 18
+F "KSHMR Synth Chord Loop 19 (105, Am).mid" 1223 0 1773258238 0
+D n 1 l 0:15.375
+F "KSHMR Synth Chord Loop 19 (105, Am).wav" 3227234 0 1773258238 0
+D t "Kshmr Synth Chord Loop 19 (105, Am)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:18.285 i 16
+D m 19
+F "KSHMR Synth Chord Loop 20 (105, Cm).mid" 398 0 1773258238 0
+D n 1 l 0:08.005
+F "KSHMR Synth Chord Loop 20 (105, Cm).wav" 1614434 0 1773258238 0
+D t "Kshmr Synth Chord Loop 20 (105, Cm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:09.142 i 16
+D m 20
+F "KSHMR Synth Chord Loop 21 (105, E).mid" 310 0 1773258238 0
+D n 1 l 0:08.005
+F "KSHMR Synth Chord Loop 21 (105, E).wav" 1614434 0 1773258238 0
+D t "Kshmr Synth Chord Loop 21 (105, E)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:09.142 i 16
+D m 21
+F "KSHMR Synth Chord Loop 22 (110, Cm).wav" 1541126 0 1773258238 0
+D t "Kshmr Synth Chord Loop 22 (110, Cm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:08.727 i 16
+D m 22
+F "KSHMR Synth Chord Loop 23 (110, Em).wav" 1541126 0 1773258238 0
+D t "Kshmr Synth Chord Loop 23 (110, Em)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:08.727 i 16
+D m 23
+F "KSHMR Synth Chord Loop 24 (110, G).mid" 1301 0 1773258238 0
+D t "Main Pluck" n 1 l 6213:47:08.921
+F "KSHMR Synth Chord Loop 24 (110, G).wav" 1541126 0 1773258238 0
+D t "Kshmr Synth Chord Loop 24 (110, G)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:08.727 i 16
+D m 24
+F "KSHMR Synth Chord Loop 25 (114, Em).mid" 277 0 1773258238 0
+D n 1 l 0:08.005
+F "KSHMR Synth Chord Loop 25 (114, Em).wav" 1487110 0 1773258324 0
+D t "Kshmr Synth Chord Loop 25 (114, Em)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:08.421 i 16
+D m 25
+F "KSHMR Synth Chord Loop 26 (120, Dm).wav" 2824034 0 1773258324 0
+D t "Kshmr Synth Chord Loop 26 (120, Dm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:16.000 i 16
+D m 26
+F "KSHMR Synth Chord Loop 27 (120, Dm).wav" 2824034 0 1773258324 0
+D t "Kshmr Synth Chord Loop 27 (120, Dm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:16.000 i 16
+D m 27
+F "KSHMR Synth Chord Loop 28 (124, Fm).mid" 502 0 1773258324 0
+D n 1 l 0:07.880
+F "KSHMR Synth Chord Loop 28 (124, Fm).wav" 1367314 0 1773258324 0
+D t "Kshmr Synth Chord Loop 28 (124, Fm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:07.741 i 16
+D m 28
+F "KSHMR Synth Chord Loop 29 (124, G#m).mid" 942 0 1773258324 0
+D n 1 l 0:07.880
+F "KSHMR Synth Chord Loop 29 (124, G#m).wav" 1367316 0 1773258324 0
+D t "Kshmr Synth Chord Loop 29 (124, G#M)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:07.741 i 16
+D m 29
+F "KSHMR Synth Chord Loop 30 (125, Am).mid" 582 0 1773258324 0
+D n 1 l 0:07.880
+F "KSHMR Synth Chord Loop 30 (125, Am).wav" 1356386 0 1773258324 0
+D t "Kshmr Synth Chord Loop 30 (125, Am)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:07.680 i 16
+D m 30
+F "KSHMR Synth Chord Loop 31 (128, Am).wav" 1324634 0 1773258324 0
+D t "Kshmr Synth Chord Loop 31 (128, Am)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:07.500 i 16
+D m 31
+F "KSHMR Synth Chord Loop 32 (128, Em).mid" 1886 0 1773258324 0
+D n 1 l 0:15.947
+F "KSHMR Synth Chord Loop 32 (128, Em).wav" 2647634 0 1773258324 0
+D t "Kshmr Synth Chord Loop 32 (128, Em)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:15.000 i 16
+D m 32
+F "KSHMR Synth Chord Loop 33 (128, Fm).mid" 702 0 1773258324 0
+D n 1 l 0:07.880
+F "KSHMR Synth Chord Loop 33 (128, Fm).wav" 1324634 0 1773258324 0
+D t "Kshmr Synth Chord Loop 33 (128, Fm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:07.500 i 16
+D m 33
+F "KSHMR Synth Chord Loop 34 (132, Bm).wav" 1284546 0 1773258324 0
+D t "Kshmr Synth Chord Loop 34 (132, Bm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:07.272 i 16
+D m 34
+F "KSHMR Synth Chord Loop 35 (136, Am).mid" 484 0 1773257966 0
+D n 1 l 0:16.005
+F "KSHMR Synth Chord Loop 35 (136, Am).wav" 2491990 0 1773257966 0
+D t "Kshmr Synth Chord Loop 35 (136, Am)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:14.117 i 16
+D m 35
+F "KSHMR Synth Chord Loop 36 (138, Dm).wav" 2455898 0 1773257966 0
+D t "Kshmr Synth Chord Loop 36 (138, Dm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:13.913 i 16
+D m 36
+F "KSHMR Synth Chord Loop 37 (140, Cm).wav" 2420834 0 1773257966 0
+D t "Kshmr Synth Chord Loop 37 (140, Cm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:13.714 i 16
+D m 37
+F "KSHMR Synth Chord Loop 38 (140, Dm).wav" 2420842 0 1773257966 0
+D t "Kshmr Synth Chord Loop 38 (140, Dm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:13.714 i 16
+D m 38
+F "KSHMR Synth Chord Loop 39 (140, Dm).wav" 2420834 0 1773257966 0
+D t "Kshmr Synth Chord Loop 39 (140, Dm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:13.714 i 16
+D m 39
+F "KSHMR Synth Chord Loop 40 (140, D#).wav" 2420842 0 1773257966 0
+D t "Kshmr Synth Chord Loop 40 (140, D#)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:13.714 i 16
+D m 40
+F "KSHMR Synth Chord Loop 41 (140, Fm).wav" 2420834 0 1773258098 0
+D t "Kshmr Synth Chord Loop 41 (140, Fm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:13.714 i 16
+D m 41
+F "KSHMR Synth Chord Loop 42 (140, Fm).wav" 1211234 0 1773258098 0
+D t "Kshmr Synth Chord Loop 42 (140, Fm)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:06.857 i 16
+D m 42
+F "KSHMR Synth Chord Loop 43 (151, F).wav" 1123118 0 1773258098 0
+D t "Kshmr Synth Chord Loop 43 (151, F)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:06.357 i 16
+D m 43
+F "KSHMR Synth Chord Loop 44 (160, G#).wav" 2118438 0 1773258098 0
+D t "Kshmr Synth Chord Loop 44 (160, G#)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:12.000 i 16
+D m 44
+F "KSHMR Synth Chord Loop 45 (170, D#).wav" 3986206 0 1773258098 0
+D t "Kshmr Synth Chord Loop 45 (170, D#)" a Synth b "Chord Loops" d Synth
+D s 44100 n 2 l 0:22.588 i 16
+D m 45

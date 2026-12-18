@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Hills Snow 60m"
+F "Hills Snow 60m FOA.wav" 4550868 0 1784713179 0
+D t "Hills Snow 60m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Vast landscape with soft snow covered hills. Diffused smooth tail evenly fading into distance. Ambisonics B-Format 1st order." d "Vast landscape with soft snow covered hills. Diffused smooth tail evenly fading into distance. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:07.284 i 24 m 0
+D j "mime:image/jpeg offset:4196798 length:91088"
+F "Hills Snow 60m HOA3.wav" 17138704 0 1784713295 0
+D t "Hills Snow 60m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Vast landscape with soft snow covered hills. Diffused smooth tail evenly fading into distance. Ambisonics B-Format 3rd order, TOA." d "Vast landscape with soft snow covered hills. Diffused smooth tail evenly fading into distance. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:07.284 i 24 m 0
+D j "mime:image/jpeg offset:16784528 length:91088"
+F "Hills Snow 60m Quad.wav" 4550754 0 1784713179 0
+D t "Hills Snow 60m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Vast landscape with soft snow covered hills. Diffused smooth tail evenly fading into distance. Quadrophonic 4.0." d "Vast landscape with soft snow covered hills. Diffused smooth tail evenly fading into distance. Quadrophonic 4.0." s 48000
+D n 4 l 0:07.284 i 24 m 0
+D j "mime:image/jpeg offset:4196786 length:91088"
+F "Hills Snow 60m Stereo.wav" 2452774 0 1784713114 0
+D t "Hills Snow 60m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Vast landscape with soft snow covered hills. Diffused smooth tail evenly fading into distance. Stereo 2.0." d "Vast landscape with soft snow covered hills. Diffused smooth tail evenly fading into distance. Stereo 2.0." s 48000
+D n 2 l 0:07.284 i 24 m 0
+D j "mime:image/jpeg offset:2098828 length:91088"

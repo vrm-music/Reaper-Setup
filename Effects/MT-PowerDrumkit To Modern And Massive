@@ -1,0 +1,78 @@
+desc:MT-PowerDrumKit to GGD Modern & Massive Map Converter
+// Simple GUI for Velocity Scaling
+slider1:1<0.5,2,0.01>Velocity Multiplier
+
+@init
+// Initialize the mapping array (MT-Power -> Your Map)
+// Array index = Input Note, Array Value = Output Note
+map = 0; 
+i = 0;
+loop(128, map[i] = i; i += 1;); // Default: Pass-through
+
+// --- KICKS ---
+map[33] = 24; // Kick -> Kick Hit
+map[35] = 24; // Kick -> Kick Hit
+map[36] = 24; // Kick -> Kick Hit
+
+// --- SNARES ---
+map[37] = 30; // Side-Stick -> Snare - Side Stick
+map[38] = 26; // Snare -> Snare - Hit
+map[39] = 26; // Snare -> Snare - Hit
+map[40] = 26; // Snare -> Snare - Hit
+
+// --- TOMS ---
+map[41] = 39; // Tom Low -> Floor Tom 2
+map[43] = 37; // Tom Low -> Floor Tom 1 (Note 37/35 are both FT1)
+map[45] = 33; // Tom Mid -> Rack Tom
+map[47] = 33; // Tom Mid -> Rack Tom
+map[48] = 33; // Tom Hi -> Rack Tom
+map[50] = 33; // Tom Hi -> Rack Tom
+
+// --- HI-HATS ---
+map[42] = 47; // Hi-Hat closed -> Hat - Closed
+map[44] = 54; // Hi-Hat half open -> Hat - Open1
+map[46] = 58; // Hi-Hat open -> Hat - Open3
+map[60] = 58; // Hi-Hat open -> Hat - Open3
+map[61] = 56; // Hi-Hat half open -> Hat - Open2
+map[62] = 45; // Hi-Hat closed -> Hat - Tight
+map[63] = 48; // Hi-Hat closed -> Hat - Closed Loose
+map[65] = 43; // Hi-Hat Pedal -> Hat - Pedal Chick
+
+// --- CYMBALS ---
+map[49] = 62; // Crash Left -> Crash L - Crash
+map[51] = 72; // Ride -> Ride - Tip
+map[52] = 76; // China -> China - Main Hit
+map[53] = 74; // Ride Bell -> Ride - Bell
+map[55] = 83; // Splash -> Splash - Main Hit
+map[57] = 67; // Crash Right -> Crash R - Crash
+map[58] = 69; // Crash Right stopped -> Crash R - Choke
+
+@block
+while (midirecv(offset, msg1, msg2, msg3)) (
+  status = msg1 & $xF0;
+  
+  // Only process Note On ($x90) and Note Off ($x80)
+  (status == $x90 || status == $x80) ? (
+    note = msg2;
+    vel = msg3;
+    
+    // Remap the note
+    new_note = map[note];
+    
+    // Scale velocity if it's a Note On
+    status == $x90 ? (
+      vel = min(127, max(1, (vel * slider1)));
+    );
+    
+    midisend(offset, status, new_note, vel);
+  ) : (
+    // Pass through other MIDI data (CC, Aftertouch, etc.)
+    midisend(offset, msg1, msg2, msg3);
+  );
+);
+
+@gfx 200 50
+gfx_r = 1; gfx_g = 0.8; gfx_b = 0;
+gfx_x = 10; gfx_y = 10;
+gfx_drawstr("Velocity Scaling: ");
+gfx_drawnumber(slider1, 2);

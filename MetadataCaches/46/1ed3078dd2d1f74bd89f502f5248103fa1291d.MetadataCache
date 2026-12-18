@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Alley 05 0m"
+F "Alley 05 0m FOA.wav" 1167132 0 1784713173 0
+D t "Alley 05 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from very closely-built houses. Subtle close reflections followed by soft tail. Ambisonics B-Format 1st order." d "Small alley with high walls from very closely-built houses. Subtle close reflections followed by soft tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:01.345 i 24 m 0
+D j "mime:image/jpeg offset:775836 length:101176"
+F "Alley 05 0m HOA3.wav" 3492050 0 1784713287 0
+D t "Alley 05 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from very closely-built houses. Subtle close reflections followed by soft tail. Ambisonics B-Format 3rd order, TOA." d "Small alley with high walls from very closely-built houses. Subtle close reflections followed by soft tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:01.345 i 24 m 0
+D j "mime:image/jpeg offset:3100650 length:101176"
+F "Alley 05 0m Quad.wav" 1167016 0 1784713174 0
+D t "Alley 05 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from very closely-built houses. Subtle close reflections followed by soft tail. Quadrophonic 4.0." d "Small alley with high walls from very closely-built houses. Subtle close reflections followed by soft tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:01.345 i 24 m 0
+D j "mime:image/jpeg offset:775824 length:101176"
+F "Alley 05 0m Stereo.wav" 779514 0 1784713174 0
+D t "Alley 05 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from very closely-built houses. Subtle close reflections followed by soft tail. Stereo 2.0." d "Small alley with high walls from very closely-built houses. Subtle close reflections followed by soft tail. Stereo 2.0." s 48000
+D n 2 l 0:01.345 i 24 m 0
+D j "mime:image/jpeg offset:388352 length:101176"

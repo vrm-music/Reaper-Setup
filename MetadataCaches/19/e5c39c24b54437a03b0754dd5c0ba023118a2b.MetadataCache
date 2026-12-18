@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Alley 04 20m"
+F "Alley 04 20m FOA.wav" 2951976 0 1784713219 0
+D t "Alley 04 20m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from closely-built houses. Slightly muffled and hollow sounding reflection with smooth tail. Ambisonics B-Format 1st order." d "Small alley with high walls from closely-built houses. Slightly muffled and hollow sounding reflection with smooth tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:04.323 i 24 m 0
+D j "mime:image/jpeg offset:2491490 length:120166"
+F "Alley 04 20m HOA3.wav" 10423814 0 1784713219 0
+D t "Alley 04 20m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from closely-built houses. Slightly muffled and hollow sounding reflection with smooth tail. Ambisonics B-Format 3rd order, TOA." d "Small alley with high walls from closely-built houses. Slightly muffled and hollow sounding reflection with smooth tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:04.323 i 24 m 0
+D j "mime:image/jpeg offset:9963224 length:120166"
+F "Alley 04 20m Quad.wav" 2951860 0 1784713130 0
+D t "Alley 04 20m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from closely-built houses. Slightly muffled and hollow sounding reflection with smooth tail. Quadrophonic 4.0." d "Small alley with high walls from closely-built houses. Slightly muffled and hollow sounding reflection with smooth tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:04.323 i 24 m 0
+D j "mime:image/jpeg offset:2491478 length:120166"
+F "Alley 04 20m Stereo.wav" 1706546 0 1784713130 0
+D t "Alley 04 20m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from closely-built houses. Slightly muffled and hollow sounding reflection with smooth tail. Stereo 2.0." d "Small alley with high walls from closely-built houses. Slightly muffled and hollow sounding reflection with smooth tail. Stereo 2.0." s 48000
+D n 2 l 0:04.323 i 24 m 0
+D j "mime:image/jpeg offset:1246186 length:120166"

@@ -1,0 +1,19 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Orchestral\KSHMR Orchestral SS - Christmas Hellz Bells (99, Am)"
+F "KSHMR Orchestral SS - Christmas Hellz Bells (99, Am) - Bell.mid" 287 0 1773258689 0
+D n 1 l 0:03.770
+F "KSHMR Orchestral SS - Christmas Hellz Bells (99, Am) - Bell.wav" 3434296 0 1773258689 0
+D t "Kshmr Ss2 99 Christmas Hellz Bells Update Bell" a Orchestral b "Christmas Hellz Bells (99, Am)" d Orchestral
+D s 44100 n 2 l 0:19.459 i 16
+D m 99
+F "KSHMR Orchestral SS - Christmas Hellz Bells (99, Am) - Choir.mid" 431 0 1773258689 0
+D n 1 l 0:03.869
+F "KSHMR Orchestral SS - Christmas Hellz Bells (99, Am) - Choir.wav" 3434296 0 1773258689 0
+D t "Kshmr Ss2 99 Christmas Hellz Bells Update Choir" a Orchestral b "Christmas Hellz Bells (99, Am)" d Orchestral
+D s 44100 n 2 l 0:19.459 i 16
+D m 99
+F "KSHMR Orchestral SS - Christmas Hellz Bells (99, Am) - Strings.mid" 211 0 1773257582 0
+D n 1 l 0:08.062
+F "KSHMR Orchestral SS - Christmas Hellz Bells (99, Am) - Strings.wav" 3434298 0 1773257582 0
+D t "Kshmr Ss2 99 Christmas Hellz Bells Update Strings" a Orchestral b "Christmas Hellz Bells (99, Am)" d Orchestral
+D s 44100 n 2 l 0:19.459 i 16
+D m 99

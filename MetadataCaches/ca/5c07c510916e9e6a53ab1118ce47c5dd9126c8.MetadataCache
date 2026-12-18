@@ -1,0 +1,77 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Vocals\Adlibs and Textures\Vocal Chop Textures"
+F "KSHMR Vocal Chop Texture 01 (100, Bm).wav" 1695124 0 1773258249 0
+D t "Kshmr Vocal Chop Loop 02 (100, Bm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:09.600 i 16
+D m 2
+F "KSHMR Vocal Chop Texture 02 (100, C).wav" 1695122 0 1773258249 0
+D t "Kshmr Vocal Chop Loop 03 (100, C)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:09.600 i 16
+D m 3
+F "KSHMR Vocal Chop Texture 03 (100, Em).wav" 1695124 0 1773258249 0
+D t "Kshmr Vocal Chop Loop 05 (100, Em)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:09.600 i 16
+D m 5
+F "KSHMR Vocal Chop Texture 04 (102, Em).wav" 1661956 0 1773258249 0
+D t "Kshmr Vocal Chop Loop 06 (102, Em)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:09.411 i 16
+D m 6
+F "KSHMR Vocal Chop Texture 05 (103, Am).wav" 1645800 0 1773258249 0
+D t "Kshmr Vocal Chop Loop 07 (103, Am)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:09.320 i 16
+D m 7
+F "KSHMR Vocal Chop Texture 06 (110, E).wav" 1541178 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 13 (110, E)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:08.727 i 16
+D m 13
+F "KSHMR Vocal Chop Texture 07 (110, G).wav" 771434 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 14 (110, G)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:04.363 i 16
+D m 14
+F "KSHMR Vocal Chop Texture 08 (116, Am).wav" 731620 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 15 (116, Am)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:04.137 i 16
+D m 15
+F "KSHMR Vocal Chop Texture 09 (118, D).wav" 2871926 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 17 (118, D)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:16.271 i 16
+D m 17
+F "KSHMR Vocal Chop Texture 10 (119, A#m).wav" 1324688 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 18 (119, A#M)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:07.500 i 16
+D m 18
+F "KSHMR Vocal Chop Texture 11 (120, D).wav" 1412886 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 20 (120, D)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:08.000 i 16
+D m 20
+F "KSHMR Vocal Chop Texture 12 (120, F#m).wav" 1412888 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 22 (120, F#M)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:08.000 i 16
+D m 22
+F "KSHMR Vocal Chop Texture 13 (124, Dm).wav" 1367368 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 24 (124, Dm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:07.741 i 16
+D m 24
+F "KSHMR Vocal Chop Texture 14 (128, Fm).wav" 663188 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 26 (128, Fm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:03.750 i 16
+D m 26
+F "KSHMR Vocal Chop Texture 15 (128, F#m).wav" 1324688 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 27 (128, F#M)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:07.500 i 16
+D m 27
+F "KSHMR Vocal Chop Texture 16 (140, A#).wav" 1211288 0 1773258112 0
+D t "Kshmr Vocal Chop Loop 28 (140, A#)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:06.857 i 16
+D m 28
+F "KSHMR Vocal Chop Texture 17 (140, A#).wav" 1211288 0 1773258198 0
+D t "Kshmr Vocal Chop Loop 29 (140, A#)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:06.857 i 16
+D m 29
+F "KSHMR Vocal Chop Texture 18 (150, B).wav" 1130646 0 1773258198 0
+D t "Kshmr Vocal Chop Loop 30 (150, B)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:06.400 i 16
+D m 30
+F "KSHMR Vocal Chop Texture 19 (150, C).wav" 1130646 0 1773258198 0
+D t "Kshmr Vocal Chop Loop 31 (150, C)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:06.400 i 16
+D m 31

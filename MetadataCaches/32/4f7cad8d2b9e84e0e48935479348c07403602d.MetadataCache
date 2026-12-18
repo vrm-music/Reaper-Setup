@@ -1,0 +1,17 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Retro\KSHMR Retro SS - Midnight Racer (95, G)"
+F "KSHMR Retro SS - Midnight Racer (95, G) - Ambient FX.mid" 223 0 1773258134 0
+D n 1 l 0:04.005
+F "KSHMR Retro SS - Midnight Racer (95, G) - Ambient FX.wav" 3565186 0 1773258488 0
+D s 44100 n 2 l 0:20.210 i 16
+F "KSHMR Retro SS - Midnight Racer (95, G) - Bass.mid" 415 0 1773258488 0
+D n 1 l 0:08.005
+F "KSHMR Retro SS - Midnight Racer (95, G) - Bass.wav" 1782618 0 1773258488 0
+D s 44100 n 2 l 0:10.105 i 16
+F "KSHMR Retro SS - Midnight Racer (95, G) - Chords.mid" 1486 0 1773258488 0
+D t "KSHMR - Midnight Racer - Chords (95, G)" n 1 l 0:16.005
+F "KSHMR Retro SS - Midnight Racer (95, G) - Chords.wav" 3565186 0 1773258488 0
+D s 44100 n 2 l 0:20.210 i 16
+F "KSHMR Retro SS - Midnight Racer (95, G) - Lead.mid" 178 0 1773258488 0
+D n 1 l 0:07.005
+F "KSHMR Retro SS - Midnight Racer (95, G) - Lead.wav" 3565186 0 1773258488 0
+D s 44100 n 2 l 0:20.210 i 16

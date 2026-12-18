@@ -1,0 +1,17 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Dance\KSHMR Dance SS - Moombah Masala (110, G#m)"
+F "KSHMR Dance SS - Moombah Masala (110, G#m) - Drums.wav" 1541098 0 1773257971 0
+D t "Kshmr Ss2 110 Moombah Masala Drums G#M" a Dance b "Moombah Masala (110, G#M)" d Dance
+D s 44100 n 2 l 0:08.727 i 16
+D m 110
+F "KSHMR Dance SS - Moombah Masala (110, G#m) - Flute.mid" 295 0 1773257971 0
+D n 1 l 0:07.968
+F "KSHMR Dance SS - Moombah Masala (110, G#m) - Flute.wav" 3080590 0 1773257971 0
+D t "Kshmr Ss2 110 Moombah Masala Flute G#M" a Dance b "Moombah Masala (110, G#M)" d Dance
+D s 44100 n 2 l 0:17.454 i 16
+D m 110
+F "KSHMR Dance SS - Moombah Masala (110, G#m) - Plucks.mid" 295 0 1773257971 0
+D n 1 l 0:07.968
+F "KSHMR Dance SS - Moombah Masala (110, G#m) - Plucks.wav" 1541102 0 1773257971 0
+D t "Kshmr Ss2 110 Moombah Masala Plucks G#M" a Dance b "Moombah Masala (110, G#M)" d Dance
+D s 44100 n 2 l 0:08.727 i 16
+D m 110

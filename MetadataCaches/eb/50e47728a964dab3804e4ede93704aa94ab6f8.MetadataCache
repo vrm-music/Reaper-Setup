@@ -1,0 +1,16 @@
+C10018 "C:\Users\Admin\Documents\REAPER Media\arj\Media"
+F "01-WhatsApp Video 2025-02-02 at 10.28.19_77ee423a-250202_1832.rpp" 4306 0 1738501379 0
+D p 120 n 2 l 0:14.562
+F "[free for profit] d4vd type beat - still.mp3" 4803115 0 1738473739 0
+D s 44100 n 2 l 3:20.063 i 192k
+F New_Project-glued.wav 23756756 0 1738504010 0
+D y 2025-02-02 s 44100 n 2 r 0:13.229
+D l 2:14.671 i 16
+F New_Project.wav 32506202 0 1738475646 0
+D s 44100 n 2 l 3:04.275 i 16
+F "WhatsApp Video 2025-02-02 at 10.28.19_77ee423a render 001.wav" 1940104 0 1738475244 0
+D y 2025-02-02 s 44100 n 1 r 2:33.740
+D l 0:14.659 i 24
+F "WhatsApp Video 2025-02-02 at 10.28.19_77ee423a.mp3.mp3" 5802519 0 1738473640 0
+F "WhatsApp Video 2025-02-02 at 10.28.19_77ee423a.mp4" 5802519 0 1738473640 0
+D s 22050 n 1 l 3:04.619 i 247k

@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Fortress 01 55m"
+F "Fortress 01 55m FOA.wav" 3488152 0 1784713179 0
+D t "Fortress 01 55m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Strongly diffused reverberation with multiple echos. Ambisonics B-Format 1st order." d "Medieval courtyard in a stone fortress. Strongly diffused reverberation with multiple echos. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:05.346 i 24 m 0
+D j "mime:image/jpeg offset:3080365 length:105826"
+F "Fortress 01 55m HOA3.wav" 12726692 0 1784713139 0
+D t "Fortress 01 55m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Strongly diffused reverberation with multiple echos. Ambisonics B-Format 3rd order, TOA." d "Medieval courtyard in a stone fortress. Strongly diffused reverberation with multiple echos. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:05.346 i 24 m 0
+D j "mime:image/jpeg offset:12318799 length:105826"
+F "Fortress 01 55m Quad.wav" 3488038 0 1784713179 0
+D t "Fortress 01 55m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Strongly diffused reverberation with multiple echos. Quadrophonic 4.0." d "Medieval courtyard in a stone fortress. Strongly diffused reverberation with multiple echos. Quadrophonic 4.0." s 48000
+D n 4 l 0:05.346 i 24 m 0
+D j "mime:image/jpeg offset:3080353 length:105826"
+F "Fortress 01 55m Stereo.wav" 1948274 0 1784712990 0
+D t "Fortress 01 55m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Strongly diffused reverberation with multiple echos. Stereo 2.0." d "Medieval courtyard in a stone fortress. Strongly diffused reverberation with multiple echos. Stereo 2.0." s 48000
+D n 2 l 0:05.346 i 24 m 0
+D j "mime:image/jpeg offset:1540611 length:105826"

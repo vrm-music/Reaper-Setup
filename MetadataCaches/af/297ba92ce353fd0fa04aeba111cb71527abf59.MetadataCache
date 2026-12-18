@@ -1,0 +1,44 @@
+C10018 "D:\samples\ADSR Label Sampler\Unmute Free Orchestral Mini Pack\VIOLONS SUSTAIN CHORDS"
+F "119 Bpm - Sad Soul Chords_F#min.mid" 498 0 1748958885 0
+D t "reFX Nexus #7 1" p 118.9999 n 1 l 0:16.005
+F "119 Bpm - Sad Soul Chords_F#min.wav" 5338036 0 1748958885 0
+D p 118.96907 s 44100 n 2 l 0:20.173
+D i 24
+F "130 Bpm - Melo Ending Progression Chords_Amin.mid" 302 0 1748958885 0
+D t "reFX Nexus 1" p 130.0001 n 1 l 0:18.005
+F "130 Bpm - Melo Ending Progression Chords_Amin.wav" 5863328 0 1748958886 0
+D s 44100 n 2 l 0:22.158 i 24
+F "140 Bpm - Beauty Chords 1.mid" 692 0 1748958886 0
+D t "reFX Nexus 1" p 140.0001 n 1 l 0:32.005
+F "140 Bpm - Beauty Chords 1.wav" 8620942 0 1748958887 0
+D p 139.961609 s 44100 n 2 l 0:32.580
+D i 24
+F "140 Bpm - Beauty Chords 2.mid" 363 0 1748958887 0
+D t "reFX Nexus 1" p 140.0001 n 1 l 0:15.880
+F "140 Bpm - Beauty Chords 2.wav" 4538542 0 1748958888 0
+D p 139.927075 s 44100 n 2 l 0:17.151
+D i 24
+F "80 Bpm - Alone In my Room_Amin.mid" 709 0 1748958888 0
+D t "QUARTET VIOLON% 1" p 100 n 1 l 0:32.005
+F "80 Bpm - Alone In my Room_Amin.wav" 14290616 0 1748958889 0
+D s 44100 n 2 l 0:54.007 i 24
+F "80 Bpm - Before This War_G.mid" 689 0 1748958889 0
+D t "QUARTET VIOLON% 1" p 80 n 1 l 0:23.963
+F "80 Bpm - Before This War_G.wav" 11115416 0 1748958889 0
+D s 44100 n 2 l 0:42.007 i 24
+F "80 Bpm - Hope Quartett_D#.mid" 795 0 1748958889 0
+D t "QUARTET VIOLON% 1" p 80 n 1 l 0:22.005
+F "80 Bpm - Hope Quartett_D#.wav" 10321616 0 1748958890 0
+D s 44100 n 2 l 0:39.007 i 24
+F "80 Bpm - Sad Ambiant_A#.mid" 498 0 1748958890 0
+D t "reFX Nexus 1" p 80 n 1 l 0:19.005
+F "80 Bpm - Sad Ambiant_A#.wav" 9130916 0 1748958890 0
+D s 44100 n 2 l 0:34.507 i 24
+F "90 Bpm - Classical Chords Progression_Cmin.mid" 1074 0 1748958890 0
+D t "SADFILM 1" p 90 n 1 l 0:24.005
+F "90 Bpm - Classical Chords Progression_Cmin.wav" 9880382 0 1748958891 0
+D s 44100 n 2 l 0:37.340 i 24
+F "90 Bpm - Waiting _G#min.mid" 812 0 1748958891 0
+D t "QUARTET VIOLON% 1" p 90 n 1 l 0:34.005
+F "90 Bpm - Waiting _G#min.wav" 13408382 0 1748958891 0
+D s 44100 n 2 l 0:50.673 i 24

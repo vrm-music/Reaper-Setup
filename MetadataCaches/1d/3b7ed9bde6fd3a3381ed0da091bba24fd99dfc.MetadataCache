@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Forest Winter 03 Short 0m"
+F "Forest Winter 03 Short 0m FOA.wav" 3532714 0 1784713279 0
+D t "Forest Winter 03 Short 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through a large forest area with snow covered trees. Diffused sequential road and tree reflection with smooth tail. Ambisonics B-Format 1st order." d "Road through a large forest area with snow covered trees. Diffused sequential road and tree reflection with smooth tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:05.053 i 24 m 0
+D j "mime:image/jpeg offset:2911911 length:163252"
+F "Forest Winter 03 Short 0m HOA3.wav" 12265778 0 1784713263 0
+D t "Forest Winter 03 Short 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through a large forest area with snow covered trees. Diffused sequential road and tree reflection with smooth tail. Ambisonics B-Format 3rd order, TOA." d "Road through a large forest area with snow covered trees. Diffused sequential road and tree reflection with smooth tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:05.053 i 24 m 0
+D j "mime:image/jpeg offset:11644869 length:163252"
+F "Forest Winter 03 Short 0m Quad.wav" 3532600 0 1784713279 0
+D t "Forest Winter 03 Short 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through a large forest area with snow covered trees. Diffused sequential road and tree reflection with smooth tail. Quadrophonic 4.0." d "Road through a large forest area with snow covered trees. Diffused sequential road and tree reflection with smooth tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:05.053 i 24 m 0
+D j "mime:image/jpeg offset:2911899 length:163252"
+F "Forest Winter 03 Short 0m Stereo.wav" 2077082 0 1784713059 0
+D t "Forest Winter 03 Short 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through a large forest area with snow covered trees. Diffused sequential road and tree reflection with smooth tail. Stereo 2.0." d "Road through a large forest area with snow covered trees. Diffused sequential road and tree reflection with smooth tail. Stereo 2.0." s 48000
+D n 2 l 0:05.053 i 24 m 0
+D j "mime:image/jpeg offset:1456403 length:163252"

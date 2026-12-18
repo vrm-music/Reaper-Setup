@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Village River 03 20m"
+F "Village River 03 20m FOA.wav" 4060894 0 1784713094 0
+D t "Village River 03 20m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wooden houses right next to a canal. Short reflections resembling a slapback delay with long diffuse tail. Ambisonics B-Format 1st order." d "Wooden houses right next to a canal. Short reflections resembling a slapback delay with long diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.239 i 24 m 0
+D j "mime:image/jpeg offset:3594692 length:121511"
+F "Village River 03 20m HOA3.wav" 14842364 0 1784713282 0
+D t "Village River 03 20m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wooden houses right next to a canal. Short reflections resembling a slapback delay with long diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Wooden houses right next to a canal. Short reflections resembling a slapback delay with long diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.239 i 24 m 0
+D j "mime:image/jpeg offset:14376050 length:121511"
+F "Village River 03 20m Quad.wav" 4060786 0 1784713209 0
+D t "Village River 03 20m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wooden houses right next to a canal. Short reflections resembling a slapback delay with long diffuse tail. Quadrophonic 4.0." d "Wooden houses right next to a canal. Short reflections resembling a slapback delay with long diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.239 i 24 m 0
+D j "mime:image/jpeg offset:3594680 length:121511"
+F "Village River 03 20m Stereo.wav" 2263860 0 1784713209 0
+D t "Village River 03 20m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wooden houses right next to a canal. Short reflections resembling a slapback delay with long diffuse tail. Stereo 2.0." d "Wooden houses right next to a canal. Short reflections resembling a slapback delay with long diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:06.239 i 24 m 0
+D j "mime:image/jpeg offset:1797784 length:121511"

@@ -1,0 +1,35 @@
+STEMWERK_DIAG ffmpeg_path=C:\Users\vasis\AppData\Local\STEMwerk\ffmpeg\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe
+STEMWERK_DIAG ffmpeg_wrapper=C:\Users\vasis\AppData\Local\STEMwerk\ffmpeg\ffmpeg-9.0.2-essentials_build\bin\ffmpeg.exe
+STEMWERK_DIAG path_prefix=C:\Users\vasis\AppData\Local\STEMwerk\ffmpeg\ffmpeg-9.0.2-essentials_build\bin
+STEMWERK_DIAG model_cache_dir=C:\Users\vasis\AppData\Local\STEMwerk\models
+STEMWERK_DEVICES_BEGIN
+STEMWERK_ENV_BEGIN
+STEMWERK_ENV	ROCM_PATH=
+STEMWERK_ENV	LD_LIBRARY_PATH=
+STEMWERK_ENV	HIP_VISIBLE_DEVICES=
+STEMWERK_ENV	HSA_OVERRIDE_GFX_VERSION=
+STEMWERK_ENV	ROCR_VISIBLE_DEVICES=
+STEMWERK_ENV	CUDA_VISIBLE_DEVICES=
+STEMWERK_ENV_END
+STEMWERK_HOST_VISIBLE_BEGIN
+STEMWERK_DEVICE	auto	Auto	auto
+STEMWERK_DEVICE	cpu	CPU	cpu
+STEMWERK_DEVICE	cuda:0	NVIDIA GeForce RTX 5070 Laptop GPU	cuda
+STEMWERK_SELECTED_DEVICE	cuda:0	NVIDIA GeForce RTX 5070 Laptop GPU
+STEMWERK_USABLE_BEGIN
+STEMWERK_USABLE_GPU	auto	Auto	auto
+STEMWERK_USABLE_GPU	cpu	CPU	cpu
+STEMWERK_USABLE_GPU	cuda:0	NVIDIA GeForce RTX 5070 Laptop GPU	cuda
+STEMWERK_USABLE_END
+STEMWERK_HOST_VISIBLE_END
+STEMWERK_TORCH_VISIBLE_BEGIN
+STEMWERK_TORCH_INFO	ver=2.7.1+cu128	hip=None	cuda_available=True	cuda_count=1
+STEMWERK_TORCH_GPU	cuda:0	NVIDIA GeForce RTX 5070 Laptop GPU
+STEMWERK_TORCH_PROP	cuda:0	{'name': 'NVIDIA GeForce RTX 5070 Laptop GPU', 'total_memory': 8518041600, 'multi_processor_count': 36, 'major': 12, 'minor': 0, 'gcn_arch': 'NVIDIA GeForce RTX 5070 Laptop GPU', 'pci_bus_id': None}
+STEMWERK_TORCH_VISIBLE_END
+STEMWERK_DIAG devices=['auto', 'cpu', 'cuda:0']
+STEMWERK_DIAG cuda_available=True cuda_count=1
+STEMWERK_DIAG cuda_device_0=NVIDIA GeForce RTX 5070 Laptop GPU
+STEMWERK_DIAG cuda_props_0={'name': 'NVIDIA GeForce RTX 5070 Laptop GPU', 'total_memory': 8518041600, 'multi_processor_count': 36, 'major': 12, 'minor': 0, 'gcn_arch': 'NVIDIA GeForce RTX 5070 Laptop GPU', 'pci_bus_id': None}
+STEMWERK_ENV_JSON {"platform": "Windows", "platform_machine": "AMD64", "python": "3.11.9", "python_version": "3.11.9", "sys_executable": "C:\\Users\\vasis\\AppData\\Local\\STEMwerk\\.venv\\Scripts\\python.exe", "python_executable": "C:\\Users\\vasis\\AppData\\Local\\STEMwerk\\.venv\\Scripts\\python.exe", "pythonpath_env": null, "ld_library_path_env": null, "mps_fallback_env": null, "torch": "2.7.1+cu128", "torch_version": "2.7.1+cu128", "torchaudio_version": "2.7.1+cu128", "torch_file": "C:\\Users\\vasis\\AppData\\Local\\STEMwerk\\.venv\\Lib\\site-packages\\torch\\__init__.py", "cuda_available": true, "cuda_count": 1, "mps_built": false, "mps_available": false, "selected_device": "cuda:0", "directml_possible": false, "rocm_path_exists": false, "torch_hip": null, "onnxruntime_version": "1.32.0", "onnxruntime": "1.32.0", "onnxruntime-gpu": null, "onnxruntime-directml": null, "onnxruntime-silicon": null, "cuda_device_props": [{"index": 0, "name": "NVIDIA GeForce RTX 5070 Laptop GPU", "total_memory": 8518041600}], "cuda_primary_total_memory_bytes": 8518041600, "cuda_primary_device_name": "NVIDIA GeForce RTX 5070 Laptop GPU"}
+STEMWERK_DEVICES_END

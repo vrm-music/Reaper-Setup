@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Metropole 04 0m"
+F "Metropole 04 0m FOA.wav" 2297644 0 1784713012 0
+D t "Metropole 04 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Very high reaching inner courtyard in a big modern metropole. Bright reflections evenly echoing into the distance. Ambisonics B-Format 1st order." d "Very high reaching inner courtyard in a big modern metropole. Bright reflections evenly echoing into the distance. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:02.540 i 24 m 0
+D j "mime:image/jpeg offset:1464215 length:221585"
+F "Metropole 04 0m HOA3.wav" 6687668 0 1784713179 0
+D t "Metropole 04 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Very high reaching inner courtyard in a big modern metropole. Bright reflections evenly echoing into the distance. Ambisonics B-Format 3rd order, TOA." d "Very high reaching inner courtyard in a big modern metropole. Bright reflections evenly echoing into the distance. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:02.540 i 24 m 0
+D j "mime:image/jpeg offset:5854133 length:221585"
+F "Metropole 04 0m Quad.wav" 2297530 0 1784713013 0
+D t "Metropole 04 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Very high reaching inner courtyard in a big modern metropole. Bright reflections evenly echoing into the distance. Quadrophonic 4.0." d "Very high reaching inner courtyard in a big modern metropole. Bright reflections evenly echoing into the distance. Quadrophonic 4.0." s 48000
+D n 4 l 0:02.540 i 24 m 0
+D j "mime:image/jpeg offset:1464203 length:221585"
+F "Metropole 04 0m Stereo.wav" 1565852 0 1784713013 0
+D t "Metropole 04 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Very high reaching inner courtyard in a big modern metropole. Bright reflections evenly echoing into the distance. Stereo 2.0." d "Very high reaching inner courtyard in a big modern metropole. Bright reflections evenly echoing into the distance. Stereo 2.0." s 48000
+D n 2 l 0:02.540 i 24 m 0
+D j "mime:image/jpeg offset:732547 length:221585"

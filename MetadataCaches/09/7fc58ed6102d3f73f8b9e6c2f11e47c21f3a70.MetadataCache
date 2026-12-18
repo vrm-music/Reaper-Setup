@@ -1,0 +1,19 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Retro\KSHMR Retro SS - Time Traveler (86, Am)"
+F "KSHMR Retro SS - Time Traveler (86, Am) - Arp.mid" 311 0 1773258623 0
+D n 1 l 0:07.942
+F "KSHMR Retro SS - Time Traveler (86, Am) - Arp.wav" 1969166 0 1773258623 0
+D s 44100 n 2 l 0:11.162 i 16
+F "KSHMR Retro SS - Time Traveler (86, Am) - Bass 01.mid" 455 0 1773258623 0
+D n 1 l 0:08.005
+F "KSHMR Retro SS - Time Traveler (86, Am) - Bass 02.mid" 210 0 1773258623 0
+D t "KSHMR - Time Traveler - Bass 1 (86, Am)" n 1 l 0:08.005
+F "KSHMR Retro SS - Time Traveler (86, Am) - Bass.wav" 1969166 0 1773258623 0
+D s 44100 n 2 l 0:11.162 i 16
+F "KSHMR Retro SS - Time Traveler (86, Am) - Chords.mid" 282 0 1773258623 0
+D t "KSHMR - Time Traveler - Chords (86, Am)" n 1 l 0:08.005
+F "KSHMR Retro SS - Time Traveler (86, Am) - Chords.wav" 1969166 0 1773258623 0
+D s 44100 n 2 l 0:11.162 i 16
+F "KSHMR Retro SS - Time Traveler (86, Am) - Lead.mid" 247 0 1773258623 0
+D t "KSHMR - Time Traveler - Lead (86, Am)" n 1 l 0:07.005
+F "KSHMR Retro SS - Time Traveler (86, Am) - Lead.wav" 1969166 0 1773258623 0
+D s 44100 n 2 l 0:11.162 i 16

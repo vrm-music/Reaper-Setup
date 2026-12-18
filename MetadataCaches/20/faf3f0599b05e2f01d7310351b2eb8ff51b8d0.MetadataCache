@@ -1,0 +1,97 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Synths\SYNTH - Arps"
+F "KSHMR Synth Arp 01 (69, G#).wav" 3524104 0 1773258282 0
+D t "Kshmr Synth Arp 01 (69, G#)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:19.968 i 16
+D m 1
+F "KSHMR Synth Arp 02 (80, Fm).wav" 1060016 0 1773258282 0
+D t "Kshmr Synth Arp 02 (80, Fm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:06.000 i 16
+D m 2
+F "KSHMR Synth Arp 03 (82, Am).wav" 2066788 0 1773258282 0
+D t "Kshmr Synth Arp 03 (82, Am)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:11.707 i 16
+D m 3
+F "KSHMR Synth Arp 04 (87, F#m).wav" 974862 0 1773258282 0
+D t "Kshmr Synth Arp 04 (87, F#M)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:05.517 i 16
+D m 4
+F "KSHMR Synth Arp 05 (90, Am).wav" 7545816 0 1773258282 0
+D t "Kshmr Synth Arp 05 (90, Am)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:42.767 i 16
+D m 5
+F "KSHMR Synth Arp 06 (90, Dm).wav" 942416 0 1773258282 0
+D t "Kshmr Synth Arp 06 (90, Dm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:05.333 i 16
+D m 6
+F "KSHMR Synth Arp 07 (90, Em).wav" 942416 0 1773258282 0
+D t "Kshmr Synth Arp 07 (90, Em)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:05.333 i 16
+D m 7
+F "KSHMR Synth Arp 08 (100, Am).wav" 1695058 0 1773258282 0
+D t "Kshmr Synth Arp 08 (100, Am)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 8
+F "KSHMR Synth Arp 09 (100, Am).wav" 1695058 0 1773258282 0
+D t "Kshmr Synth Arp 09 (100, Am)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 9
+F "KSHMR Synth Arp 10 (100, Bm).wav" 3388502 0 1773257622 0
+D t "Kshmr Synth Arp 10 (100, Bm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:19.200 i 16
+D m 10
+F "KSHMR Synth Arp 11 (100, Fm).wav" 848342 0 1773257622 0
+D t "Kshmr Synth Arp 11 (100, Fm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:04.800 i 16
+D m 11
+F "KSHMR Synth Arp 12 (105, Am).wav" 808022 0 1773257622 0
+D t "Kshmr Synth Arp 12 (105, Am)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:04.571 i 16
+D m 12
+F "KSHMR Synth Arp 13 (105, Fm).wav" 1614422 0 1773257622 0
+D t "Kshmr Synth Arp 13 (105, Fm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:09.142 i 16
+D m 13
+F "KSHMR Synth Arp 14 (110, Em).wav" 771370 0 1773257622 0
+D t "Kshmr Synth Arp 14 (110, Em)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:04.363 i 16
+D m 14
+F "KSHMR Synth Arp 15 (110, Gm).wav" 1541114 0 1773257622 0
+D t "Kshmr Synth Arp 15 (110, Gm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:08.727 i 16
+D m 15
+F "KSHMR Synth Arp 16 (118, D).wav" 360400 0 1773257622 0
+D t "Kshmr Synth Arp 16 (118, D)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:02.033 i 16
+D m 16
+F "KSHMR Synth Arp 17 (120, Dm).wav" 2824022 0 1773257622 0
+D t "Kshmr Synth Arp 17 (120, Dm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:16.000 i 16
+D m 17
+F "KSHMR Synth Arp 18 (120, G#).wav" 707222 0 1773257622 0
+D t "Kshmr Synth Arp 18 (120, G#)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:04.000 i 16
+D m 18
+F "KSHMR Synth Arp 19 (124, C#).wav" 684462 0 1773257622 0
+D t "Kshmr Synth Arp 19 (124, C#)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:03.870 i 16
+D m 19
+F "KSHMR Synth Arp 20 (128, Fm).wav" 663122 0 1773257623 0
+D t "Kshmr Synth Arp 20 (128, Fm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:03.750 i 16
+D m 20
+F "KSHMR Synth Arp 21 (128, Gm).wav" 663122 0 1773257623 0
+D t "Kshmr Synth Arp 21 (128, Gm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:03.750 i 16
+D m 21
+F "KSHMR Synth Arp 22 (135, F#).wav" 628822 0 1773258090 0
+D t "Kshmr Synth Arp 22 (135, F#)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:03.555 i 16
+D m 22
+F "KSHMR Synth Arp 23 (140, Am).wav" 2420822 0 1773258090 0
+D t "Kshmr Synth Arp 23 (140, Am)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:13.714 i 16
+D m 23
+F "KSHMR Synth Arp 24 (140, Gm).wav" 2420822 0 1773258090 0
+D t "Kshmr Synth Arp 24 (140, Gm)" a Synth b Arps d Synth
+D s 44100 n 2 l 0:13.714 i 16
+D m 24

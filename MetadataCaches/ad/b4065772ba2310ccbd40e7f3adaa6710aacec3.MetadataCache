@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Fortress 02 0m"
+F "Fortress 02 0m FOA.wav" 2777812 0 1784713020 0
+D t "Fortress 02 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Two short staggered echoes with diffuse tail. Ambisonics B-Format 1st order." d "Medieval courtyard in a stone fortress. Two short staggered echoes with diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:03.871 i 24 m 0
+D j "mime:image/jpeg offset:2230697 length:143519"
+F "Fortress 02 0m HOA3.wav" 9467368 0 1784713296 0
+D t "Fortress 02 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Two short staggered echoes with diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Medieval courtyard in a stone fortress. Two short staggered echoes with diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:03.871 i 24 m 0
+D j "mime:image/jpeg offset:8920151 length:143519"
+F "Fortress 02 0m Quad.wav" 2777694 0 1784713020 0
+D t "Fortress 02 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Two short staggered echoes with diffuse tail. Quadrophonic 4.0." d "Medieval courtyard in a stone fortress. Two short staggered echoes with diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:03.871 i 24 m 0
+D j "mime:image/jpeg offset:2230685 length:143519"
+F "Fortress 02 0m Stereo.wav" 1662760 0 1784713021 0
+D t "Fortress 02 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Two short staggered echoes with diffuse tail. Stereo 2.0." d "Medieval courtyard in a stone fortress. Two short staggered echoes with diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:03.871 i 24 m 0
+D j "mime:image/jpeg offset:1115773 length:143519"

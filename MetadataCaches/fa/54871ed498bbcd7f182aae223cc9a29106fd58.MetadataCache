@@ -1,0 +1,53 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Synths\SYNTH - Distortion\Distortion Loops"
+F "KSHMR Distortion Loop 01 (86, F).wav" 1970754 0 1773258099 0
+D t "Kshmr Distortion Loop 01 (86, F)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:11.162 i 16
+D m 1
+F "KSHMR Distortion Loop 02 (90, Cm).wav" 1883234 0 1773258552 0
+D t "Kshmr Distortion Loop 02 (90, Cm)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:10.666 i 16
+D m 2
+F "KSHMR Distortion Loop 03 (90, F) (No Drums).wav" 1883226 0 1773258552 0
+D t "Kshmr Distortion Loop 03" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:10.666 i 16
+D m 3
+F "KSHMR Distortion Loop 03 (90, F).wav" 1883234 0 1773258552 0
+D t "Kshmr Distortion Loop 03 (90, F)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:10.666 i 16
+D m 3
+F "KSHMR Distortion Loop 04 (91, Fm) (Voice Only).wav" 1862550 0 1773258552 0
+D t "Kshmr Distortion Loop 04" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:10.549 i 16
+D m 4
+F "KSHMR Distortion Loop 04 (91, Fm).wav" 1862558 0 1773258552 0
+D t "Kshmr Distortion Loop 04 (91, Fm)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:10.549 i 16
+D m 4
+F "KSHMR Distortion Loop 05 (94, D).wav" 902402 0 1773258552 0
+D t "Kshmr Distortion Loop 05 (94, D)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:05.106 i 16
+D m 5
+F "KSHMR Distortion Loop 06 (95, Fm).wav" 1784206 0 1773258552 0
+D t "Kshmr Distortion Loop 06 (95, Fm)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:10.105 i 16
+D m 6
+F "KSHMR Distortion Loop 07 (97, Em).wav" 1747450 0 1773258552 0
+D t "Kshmr Distortion Loop 07 (97, Em)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:09.896 i 16
+D m 7
+F "KSHMR Distortion Loop 08 (100, E).wav" 848354 0 1773258552 0
+D t "Kshmr Distortion Loop 08 (100, E)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:04.800 i 16
+D m 8
+F "KSHMR Distortion Loop 09 (100, Gm).wav" 1784208 0 1773258552 0
+D t "Kshmr Distortion Loop 09 (100, Gm)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:10.105 i 16
+D m 9
+F "KSHMR Distortion Loop 10 (104, F).wav" 205178 0 1773258552 0
+D t "Kshmr Distortion Loop 10 (104, F)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:01.153 i 16
+D m 10
+F "KSHMR Distortion Loop 11 (142, D).wav" 597922 0 1773258552 0
+D t "Kshmr Distortion Loop 11 (142, D)" a Synth b "Distortion Loops" d Synth
+D s 44100 n 2 l 0:03.380 i 16
+D m 11

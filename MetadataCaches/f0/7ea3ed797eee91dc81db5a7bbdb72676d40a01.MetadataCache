@@ -1,0 +1,10 @@
+C10018 "D:\samples\Free Post-Production FX Pack-Modern Metal Songwriter\Free Snare Bombs"
+F "Deathcore Basic.wav" 1060880 0 1745521817 0
+D t "snare bombs kit" s 44100 n 2 r 0:15.000
+D l 0:04.000 i 24
+F "Rock Mid.wav" 1391630 0 1745521817 0
+D t "snare bombs kit" s 44100 n 2 r 0:15.000
+D l 0:05.250 i 24
+F "Short Snare Bomb.wav" 531298 0 1745521817 0
+D t "post fx shit" s 44100 n 2 l 0:02.000
+D i 24

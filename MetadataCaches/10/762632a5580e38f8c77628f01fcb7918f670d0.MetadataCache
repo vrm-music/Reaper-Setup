@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Village River 04 0m"
+F "Village River 04 0m FOA.wav" 3520160 0 1784713276 0
+D t "Village River 04 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small courtyard between wooden houses. Bright early reflections followed by a smooth diffuse tail. Ambisonics B-Format 1st order." d "Small courtyard between wooden houses. Bright early reflections followed by a smooth diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:04.965 i 24 m 0
+D j "mime:image/jpeg offset:2861243 length:173855"
+F "Village River 04 0m HOA3.wav" 12101304 0 1784713209 0
+D t "Village River 04 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small courtyard between wooden houses. Bright early reflections followed by a smooth diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Small courtyard between wooden houses. Bright early reflections followed by a smooth diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:04.965 i 24 m 0
+D j "mime:image/jpeg offset:11442281 length:173855"
+F "Village River 04 0m Quad.wav" 3520046 0 1784713277 0
+D t "Village River 04 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small courtyard between wooden houses. Bright early reflections followed by a smooth diffuse tail. Quadrophonic 4.0." d "Small courtyard between wooden houses. Bright early reflections followed by a smooth diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:04.965 i 24 m 0
+D j "mime:image/jpeg offset:2861231 length:173855"
+F "Village River 04 0m Stereo.wav" 2089848 0 1784713277 0
+D t "Village River 04 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small courtyard between wooden houses. Bright early reflections followed by a smooth diffuse tail. Stereo 2.0." d "Small courtyard between wooden houses. Bright early reflections followed by a smooth diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:04.965 i 24 m 0
+D j "mime:image/jpeg offset:1431055 length:173855"

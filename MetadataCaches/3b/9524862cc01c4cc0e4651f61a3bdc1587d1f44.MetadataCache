@@ -1,0 +1,30 @@
+C10018 "D:\Music\Production\REAPER Media\Thrive Hoskote\Media"
+F "03-Kontakt Portable-MIDI render 001.wav" 4498936 0 1782289506 0
+D y 2026-06-24 s 44100 n 2 r 0:20.000
+D l 0:17.000 i 24
+F 20260622182510-1ca74fb812-thrive_guitar-model_mt_7_guitar_[mvsep.com].mp3 11559749 0 1782155348 0
+D s 44100 n 2 l 4:48.937 i 320k
+F 20260622182510-1ca74fb812-thrive_guitar-model_mt_7_other_[mvsep.com]-glued.wav 42337596 0 1782291359 0
+D y 2026-06-24 s 44100 n 2 r 0:20.000
+D l 4:00.004 i 16
+F 20260622182510-1ca74fb812-thrive_guitar-model_mt_7_other_[mvsep.com].mp3 11559749 0 1782155346 0
+D s 44100 n 2 l 4:48.937 i 320k
+F 20260624075231-1ca74fb812-thrive_lrg_mt_0_lead-guitar_[mvsep.com].mp3 11559749 0 1782288233 0
+D s 44100 n 2 l 4:48.937 i 320k
+F 20260624075231-1ca74fb812-thrive_lrg_mt_0_rhythm-guitar_[mvsep.com].mp3 11559749 0 1782288236 0
+D s 44100 n 2 l 4:48.937 i 320k
+F "Thrive Hoskote_stems_ValhallaShimmer-001.wav" 92103944 0 1782201591 0
+D y 2026-06-23 s 44100 n 2 l 4:21.063
+D i 32
+F "Thrive Hoskote_stems_ValhallaShimmer-002.wav" 92083136 0 1782289617 0
+D y 2026-06-24 s 44100 n 2 l 4:21.004
+D i 32
+F "Thrive Hoskote_stems_ValhallaShimmer-003.wav" 92435936 0 1782290301 0
+D y 2026-06-24 s 44100 n 2 l 4:22.004
+D i 32
+F "Thrive Hoskote_stems_ValhallaShimmer-004.wav" 92435936 0 1782291042 0
+D y 2026-06-24 s 44100 n 2 l 4:22.004
+D i 32
+F "Thrive Hoskote_stems_ValhallaShimmer.wav" 85731144 0 1782201383 0
+D y 2026-06-23 s 44100 n 2 l 4:03.000
+D i 32

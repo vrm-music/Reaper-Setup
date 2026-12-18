@@ -1,0 +1,68 @@
+desc:Drum MIDI Remapper (Hardware → Library)
+// Maps hardware drum MIDI notes to BFD/SD3-style library notes
+// Source: Reaper default GM-ish layout → target library layout
+
+@init
+// --- Remap table: index = source note, value = target note (0 = no remap / pass through) ---
+// We use a 128-element array; unset entries = -1 (pass through)
+
+i = 0;
+loop(128, remap[i] = -1; i += 1;);
+
+// ---- Kick ----
+remap[33] = 24;   // Kick  → Kick Hit
+remap[35] = 24;   // Kick  → Kick Hit
+remap[36] = 24;   // Kick  → Kick Hit
+
+// ---- Snare ----
+remap[38] = 26;   // Snare → Snare Hit
+remap[39] = 26;   // Snare → Snare Hit
+remap[40] = 26;   // Snare → Snare Hit
+remap[37] = 30;   // Side-Stick → Snare Cross Stick
+
+// ---- Hi-Hats ----
+remap[42] = 43;   // Hi-Hat closed     → Hats Tip Closed
+remap[62] = 43;   // Hi-Hat closed     → Hats Tip Closed
+remap[63] = 42;   // Hi-Hat closed     → Hats Edge Tight
+remap[44] = 41;   // Hi-Hat half open  → Hats Tip Tight
+remap[61] = 41;   // Hi-Hat half open  → Hats Tip Tight
+remap[46] = 46;   // Hi-Hat open       → Hats Open 2
+remap[60] = 47;   // Hi-Hat open       → Hats Open 3
+remap[65] = 48;   // Hi-Hat Pedal      → Hats Pedal
+
+// ---- Toms ----
+remap[50] = 33;   // Tom Hi   → Rack Tom
+remap[48] = 33;   // Tom Hi   → Rack Tom
+remap[47] = 34;   // Tom Mid  → Floor Tom 1
+remap[45] = 34;   // Tom Mid  → Floor Tom 1
+remap[43] = 35;   // Tom Low  → Floor Tom 2
+remap[41] = 35;   // Tom Low  → Floor Tom 2
+
+// ---- Crashes ----
+remap[49] = 52;   // Crash Left        → Crash L: Crash
+remap[57] = 54;   // Crash Right       → Crash R: Crash
+remap[58] = 58;   // Crash Right stopped → Crash R: Bell
+
+// ---- Ride ----
+remap[51] = 62;   // Ride      → Ride Bow
+remap[53] = 61;   // Ride Bell → Ride Bell
+
+// ---- Splash / China ----
+remap[55] = 73;   // Splash  → Splash: Crash
+remap[52] = 65;   // China   → China: Crash
+
+@block
+while (midirecv(offset, msg1, note, vel)) (
+  // Only process note-on / note-off (status bytes 0x80–0x9F)
+  status = msg1 & 0xF0;
+  (status == 0x90 || status == 0x80) ? (
+    target = remap[note];
+    target >= 0 ? (
+      midisend(offset, msg1, target, vel);
+    ) : (
+      midisend(offset, msg1, note, vel);  // pass through unmapped notes
+    );
+  ) : (
+    midisend(offset, msg1, note, vel);    // pass through all non-note messages
+  );
+);

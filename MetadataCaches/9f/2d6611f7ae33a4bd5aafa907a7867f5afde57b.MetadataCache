@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Metropole 03 100m"
+F "Metropole 03 100m FOA.wav" 6046444 0 1784712991 0
+D t "Metropole 03 100m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Open scenery of a big modern city with high tower building.  Very distant and diffuse echo with smooth reverberation. Ambisonics B-Format 1st order." d "Open scenery of a big modern city with high tower building.  Very distant and diffuse echo with smooth reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:08.999 i 24 m 0
+D j "mime:image/jpeg offset:5184676 length:229126"
+F "Metropole 03 100m HOA3.wav" 21597842 0 1784713279 0
+D t "Metropole 03 100m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Open scenery of a big modern city with high tower building.  Very distant and diffuse echo with smooth reverberation. Ambisonics B-Format 3rd order, TOA." d "Open scenery of a big modern city with high tower building.  Very distant and diffuse echo with smooth reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:08.999 i 24 m 0
+D j "mime:image/jpeg offset:20735962 length:229126"
+F "Metropole 03 100m Quad.wav" 6046336 0 1784713179 0
+D t "Metropole 03 100m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Open scenery of a big modern city with high tower building.  Very distant and diffuse echo with smooth reverberation. Quadrophonic 4.0." d "Open scenery of a big modern city with high tower building.  Very distant and diffuse echo with smooth reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:08.999 i 24 m 0
+D j "mime:image/jpeg offset:5184664 length:229126"
+F "Metropole 03 100m Stereo.wav" 3454422 0 1784713179 0
+D t "Metropole 03 100m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Open scenery of a big modern city with high tower building.  Very distant and diffuse echo with smooth reverberation. Stereo 2.0." d "Open scenery of a big modern city with high tower building.  Very distant and diffuse echo with smooth reverberation. Stereo 2.0." s 48000
+D n 2 l 0:08.999 i 24 m 0
+D j "mime:image/jpeg offset:2592780 length:229126"

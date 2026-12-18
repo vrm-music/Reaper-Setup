@@ -1,0 +1,19 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Pop\KSHMR Pop SS - Better Off (100, Bm)"
+F "KSHMR Pop SS - Better Off (100, Bm) - Chords.mid" 197 0 1773258350 0
+D n 1 l 0:08.005
+F "KSHMR Pop SS - Better Off (100, Bm) - Chords.wav" 3388470 0 1773258350 0
+D t "Kshmr Ss2 100 Better Off Chords Bm" a Pop b "Better Off (100, Bm)" d Pop
+D s 44100 n 2 l 0:19.200 i 16
+D m 100
+F "KSHMR Pop SS - Better Off (100, Bm) - Guitar.mid" 339 0 1773258350 0
+D n 1 l 0:16.005
+F "KSHMR Pop SS - Better Off (100, Bm) - Guitar.wav" 3388470 0 1773258350 0
+D t "Kshmr Ss2 100 Better Off Guitar Bm" a Pop b "Better Off (100, Bm)" d Pop
+D s 44100 n 2 l 0:19.200 i 16
+D m 100
+F "KSHMR Pop SS - Better Off (100, Bm) - Vocal Chop.mid" 355 0 1773258350 0
+D n 1 l 0:15.880
+F "KSHMR Pop SS - Better Off (100, Bm) - Vocal Chop.wav" 3388474 0 1773258350 0
+D t "Kshmr Ss2 100 Better Off Vocal Chop Bm" a Pop b "Better Off (100, Bm)" d Pop
+D s 44100 n 2 l 0:19.200 i 16
+D m 100

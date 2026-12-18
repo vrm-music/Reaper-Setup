@@ -1,0 +1,14 @@
+C10018 "E:\REAPER\samples\Cymatics - Lofi Starter Pack\Hihats - Closed"
+F "Cymatics - Chrome Hihat.wav" 99272 0 1606144084 0
+D s 44100 n 2 l 0:00.375 i 24
+F "Cymatics - Deluxe Lofi Closed Hihat.wav" 70604 0 1573226985 0
+D s 44100 n 2 l 0:00.400 i 16
+F "Cymatics - Downgrade Tick Hihat.wav" 37256 0 1606144105 0
+D s 44100 n 2 l 0:00.140 i 24
+F "Cymatics - Eternity Closed Hihat.wav" 61346 0 1579112060 0
+D s 44100 n 2 l 0:00.231 i 24
+F "Cymatics - Lofi Closed Hihat.wav" 265366 0 1554838074 0
+D y 2019-04-09 s 44100 n 2 r 1:00:00.000
+D l 0:01.000 i 24
+F "Cymatics - Tooth Hihat.wav" 243482 0 1605792930 0
+D s 44100 n 2 l 0:01.379 i 16

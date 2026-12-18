@@ -1,0 +1,13 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Retro\KSHMR Retro SS - Velvet Skyline (90, Bm)"
+F "KSHMR Retro SS - Velvet Skyline (90, Bm) - Arp.mid" 431 0 1773258623 0
+D n 1 l 0:07.953
+F "KSHMR Retro SS - Velvet Skyline (90, Bm) - Arp.wav" 1881646 0 1773258623 0
+D s 44100 n 2 l 0:10.666 i 16
+F "KSHMR Retro SS - Velvet Skyline (90, Bm) - Bass.mid" 155 0 1773258623 0
+D n 1 l 0:08.005
+F "KSHMR Retro SS - Velvet Skyline (90, Bm) - Bass.wav" 1881646 0 1773258623 0
+D s 44100 n 2 l 0:10.666 i 16
+F "KSHMR Retro SS - Velvet Skyline (90, Bm) - Chords.mid" 219 0 1773258624 0
+D n 1 l 0:07.755
+F "KSHMR Retro SS - Velvet Skyline (90, Bm) - Chords.wav" 1881646 0 1773258980 0
+D s 44100 n 2 l 0:10.666 i 16

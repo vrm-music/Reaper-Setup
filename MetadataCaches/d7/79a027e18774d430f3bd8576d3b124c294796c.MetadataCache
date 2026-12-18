@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Alley 01 45m"
+F "Alley 01 45m FOA.wav" 3494746 0 1784712981 0
+D t "Alley 01 45m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Common alley with high walls, 50m to a dead end. Fast flutter on short transients, short and hollow characteristic. Ambisonics B-Format 1st order." d "Common alley with high walls, 50m to a dead end. Fast flutter on short transients, short and hollow characteristic. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:05.009 i 24 m 0
+D j "mime:image/jpeg offset:2886585 length:160207"
+F "Alley 01 45m HOA3.wav" 12151884 0 1784712980 0
+D t "Alley 01 45m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Common alley with high walls, 50m to a dead end. Fast flutter on short transients, short and hollow characteristic. Ambisonics B-Format 3rd order, TOA." d "Common alley with high walls, 50m to a dead end. Fast flutter on short transients, short and hollow characteristic. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:05.009 i 24 m 0
+D j "mime:image/jpeg offset:11543619 length:160207"
+F "Alley 01 45m Quad.wav" 3494630 0 1784712969 0
+D t "Alley 01 45m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Common alley with high walls, 50m to a dead end. Fast flutter on short transients, short and hollow characteristic. Quadrophonic 4.0." d "Common alley with high walls, 50m to a dead end. Fast flutter on short transients, short and hollow characteristic. Quadrophonic 4.0." s 48000
+D n 4 l 0:05.009 i 24 m 0
+D j "mime:image/jpeg offset:2886573 length:160207"
+F "Alley 01 45m Stereo.wav" 2051766 0 1784712974 0
+D t "Alley 01 45m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Common alley with high walls, 50m to a dead end. Fast flutter on short transients, short and hollow characteristic. Stereo 2.0." d "Common alley with high walls, 50m to a dead end. Fast flutter on short transients, short and hollow characteristic. Stereo 2.0." s 48000
+D n 2 l 0:05.009 i 24 m 0
+D j "mime:image/jpeg offset:1443731 length:160207"

@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Desert Village 10m"
+F "Desert Village 10m FOA.wav" 1851076 0 1784713130 0
+D t "Desert Village 10m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small abandoned sand village in the desert. Short hollow and diffuse reflections quickly fading. Ambisonics B-Format 1st order." d "Small abandoned sand village in the desert. Short hollow and diffuse reflections quickly fading. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:02.288 i 24 m 0
+D j "mime:image/jpeg offset:1319276 length:139255"
+F "Desert Village 10m HOA3.wav" 5806328 0 1784713002 0
+D t "Desert Village 10m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small abandoned sand village in the desert. Short hollow and diffuse reflections quickly fading. Ambisonics B-Format 3rd order, TOA." d "Small abandoned sand village in the desert. Short hollow and diffuse reflections quickly fading. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:02.288 i 24 m 0
+D j "mime:image/jpeg offset:5274422 length:139255"
+F "Desert Village 10m Quad.wav" 1850962 0 1784713130 0
+D t "Desert Village 10m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small abandoned sand village in the desert. Short hollow and diffuse reflections quickly fading. Quadrophonic 4.0." d "Small abandoned sand village in the desert. Short hollow and diffuse reflections quickly fading. Quadrophonic 4.0." s 48000
+D n 4 l 0:02.288 i 24 m 0
+D j "mime:image/jpeg offset:1319264 length:139255"
+F "Desert Village 10m Stereo.wav" 1191746 0 1784713130 0
+D t "Desert Village 10m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small abandoned sand village in the desert. Short hollow and diffuse reflections quickly fading. Stereo 2.0." d "Small abandoned sand village in the desert. Short hollow and diffuse reflections quickly fading. Stereo 2.0." s 48000
+D n 2 l 0:02.288 i 24 m 0
+D j "mime:image/jpeg offset:660070 length:139255"

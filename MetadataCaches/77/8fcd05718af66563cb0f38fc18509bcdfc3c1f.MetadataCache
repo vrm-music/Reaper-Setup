@@ -1,0 +1,30 @@
+C10018 "D:\samples\2019 - 808 Mafia - Southside Drum Kit (THP)\2019 - 808 Mafia _ Southside Drum Kit (THP)\808 Mafia Drum Kit - Official 2019 Kit\808 Mafia Kicks"
+F "Kick (1).wav" 333288 0 1362367698 0
+D p 127.092389 s 44100 n 2 l 0:01.888
+D i 16
+F "Kick (10).wav" 36586 0 1362367698 0
+D s 11025 n 1 l 0:01.657 i 16
+F "Kick (11).wav" 17328 0 1362367698 0
+D s 44100 n 1 l 0:00.194 i 16
+F "Kick (12).wav" 164678 0 1362367698 0
+D s 44100 n 2 l 0:00.466 i 32
+F "Kick (13).wav" 1364138 0 1362367698 0
+D s 44100 n 2 l 0:03.866 i 32
+F "Kick (2).wav" 22266 0 1362367698 0
+D s 44100 n 1 l 0:00.252 i 16
+F "Kick (3).wav" 60012 0 1362367698 0
+D s 44100 n 1 l 0:00.339 i 32
+F "Kick (4).wav" 18722 0 1362367698 0
+D t "Forget Tha Other Side (Instrumental)" a "Dunk Ryders Ft Trick Daddy" b "Forget Tha Other Side (Promo CDS)" y 2008
+D g Rap s 44100 n 2 l 0:00.296
+D i 16 m 3
+F "Kick (5).wav" 131744 0 1362367698 0
+D s 44100 n 2 l 0:00.746 i 16
+F "Kick (6).wav" 53248 0 1362367698 0
+D s 44100 n 2 l 0:00.179 i 24
+F "Kick (7).wav" 2486272 0 1362367698 0
+D s 44100 n 2 l 0:09.378 i 24
+F "Kick (8).wav" 330796 0 1362367698 0
+D s 44100 n 2 l 0:01.875 i 16
+F "Kick (9).wav" 330796 0 1362367698 0
+D s 44100 n 2 l 0:01.875 i 16

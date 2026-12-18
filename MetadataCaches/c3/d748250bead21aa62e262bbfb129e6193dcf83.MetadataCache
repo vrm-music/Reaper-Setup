@@ -1,0 +1,23 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Pop\KSHMR Pop SS - Lovely Plucks (102, Gm)"
+F "KSHMR Pop SS - Lovely Plucks (102, Gm) - Guitar 01.wav" 3322068 0 1773257941 0
+D t "Kshmr Ss2 102 Lovely Plucks Guitar1 Gm" a Pop b "Lovely Plucks (102, Gm)" d Pop
+D s 44100 n 2 l 0:18.823 i 16
+D m 102
+F "KSHMR Pop SS - Lovely Plucks (102, Gm) - Guitar 02.wav" 3322068 0 1773257941 0
+D t "Kshmr Ss2 102 Lovely Plucks Guitar2 Gm" a Pop b "Lovely Plucks (102, Gm)" d Pop
+D s 44100 n 2 l 0:18.823 i 16
+D m 102
+F "KSHMR Pop SS - Lovely Plucks (102, Gm) - Guitar.mid" 1079 0 1773257941 0
+D n 1 l 0:16.005
+F "KSHMR Pop SS - Lovely Plucks (102, Gm) - Pad.mid" 74 0 1773257941 0
+D n 1 l 0:08.005
+F "KSHMR Pop SS - Lovely Plucks (102, Gm) - Pad.wav" 1661832 0 1773257941 0
+D t "Kshmr Ss2 102 Lovely Plucks Pad Gm" a Pop b "Lovely Plucks (102, Gm)" d Pop
+D s 44100 n 2 l 0:09.411 i 16
+D m 102
+F "KSHMR Pop SS - Lovely Plucks (102, Gm) - Synth.mid" 559 0 1773257941 0
+D n 1 l 0:07.817
+F "KSHMR Pop SS - Lovely Plucks (102, Gm) - Synth.wav" 1661834 0 1773257941 0
+D t "Kshmr Ss2 102 Lovely Plucks Synth Gm" a Pop b "Lovely Plucks (102, Gm)" d Pop
+D s 44100 n 2 l 0:09.411 i 16
+D m 102

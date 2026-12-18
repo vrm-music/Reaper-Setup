@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Metropole 05 50m"
+F "Metropole 05 50m FOA.wav" 5684646 0 1784713279 0
+D t "Metropole 05 50m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Long street with very high reaching buildings in a modern city. Huge and diffuse sounding reverberation fading smoothly. Ambisonics B-Format 1st order." d "Long street with very high reaching buildings in a modern city. Huge and diffuse sounding reverberation fading smoothly. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:08.751 i 24 m 0
+D j "mime:image/jpeg offset:5041542 length:169412"
+F "Metropole 05 50m HOA3.wav" 20806636 0 1784713179 0
+D t "Metropole 05 50m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Long street with very high reaching buildings in a modern city. Huge and diffuse sounding reverberation fading smoothly. Ambisonics B-Format 3rd order, TOA." d "Long street with very high reaching buildings in a modern city. Huge and diffuse sounding reverberation fading smoothly. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:08.751 i 24 m 0
+D j "mime:image/jpeg offset:20163420 length:169412"
+F "Metropole 05 50m Quad.wav" 5684538 0 1784713279 0
+D t "Metropole 05 50m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Long street with very high reaching buildings in a modern city. Huge and diffuse sounding reverberation fading smoothly. Quadrophonic 4.0." d "Long street with very high reaching buildings in a modern city. Huge and diffuse sounding reverberation fading smoothly. Quadrophonic 4.0." s 48000
+D n 4 l 0:08.751 i 24 m 0
+D j "mime:image/jpeg offset:5041530 length:169412"
+F "Metropole 05 50m Stereo.wav" 3164192 0 1784713279 0
+D t "Metropole 05 50m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Long street with very high reaching buildings in a modern city. Huge and diffuse sounding reverberation fading smoothly. Stereo 2.0." d "Long street with very high reaching buildings in a modern city. Huge and diffuse sounding reverberation fading smoothly. Stereo 2.0." s 48000
+D n 2 l 0:08.751 i 24 m 0
+D j "mime:image/jpeg offset:2521214 length:169412"

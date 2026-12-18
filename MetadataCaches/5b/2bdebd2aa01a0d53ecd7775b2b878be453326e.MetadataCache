@@ -1,0 +1,11 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Dance\KSHMR Dance SS - Grinder (128, Em)"
+F "KSHMR Dance SS - Grinder (128, Em) - Kick.wav" 1324588 0 1773258885 0
+D t "Kshmr Ss2 128 Grinder Kick Em" a Dance b "Grinder (128, Em)" d Dance
+D s 44100 n 2 l 0:07.500 i 16
+D m 128
+F "KSHMR Dance SS - Grinder (128, Em) - Lead.mid" 247 0 1773258885 0
+D n 1 l 0:07.505
+F "KSHMR Dance SS - Grinder (128, Em) - Lead.wav" 1324588 0 1773258885 0
+D t "Kshmr Ss2 128 Grinder Lead Em" a Dance b "Grinder (128, Em)" d Dance
+D s 44100 n 2 l 0:07.500 i 16
+D m 128

@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Plane Sand 0m"
+F "Plane Sand 0m FOA.wav" 3486528 0 1784713143 0
+D t "Plane Sand 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Even sandy desert consisting of mostly flat and plain landscape. Dry sounding, subtle reflections with slightly muffled timbre. Ambisonics B-Format 1st order." d "Even sandy desert consisting of mostly flat and plain landscape. Dry sounding, subtle reflections with slightly muffled timbre. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:05.345 i 24 m 0
+D j "mime:image/jpeg offset:3079738 length:105393"
+F "Plane Sand 0m HOA3.wav" 12723094 0 1784713296 0
+D t "Plane Sand 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Even sandy desert consisting of mostly flat and plain landscape. Dry sounding, subtle reflections with slightly muffled timbre. Ambisonics B-Format 3rd order, TOA." d "Even sandy desert consisting of mostly flat and plain landscape. Dry sounding, subtle reflections with slightly muffled timbre. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:05.345 i 24 m 0
+D j "mime:image/jpeg offset:12316192 length:105393"
+F "Plane Sand 0m Quad.wav" 3486420 0 1784713278 0
+D t "Plane Sand 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Even sandy desert consisting of mostly flat and plain landscape. Dry sounding, subtle reflections with slightly muffled timbre. Quadrophonic 4.0." d "Even sandy desert consisting of mostly flat and plain landscape. Dry sounding, subtle reflections with slightly muffled timbre. Quadrophonic 4.0." s 48000
+D n 4 l 0:05.345 i 24 m 0
+D j "mime:image/jpeg offset:3079726 length:105393"
+F "Plane Sand 0m Stereo.wav" 1946978 0 1784713278 0
+D t "Plane Sand 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Even sandy desert consisting of mostly flat and plain landscape. Dry sounding, subtle reflections with slightly muffled timbre. Stereo 2.0." d "Even sandy desert consisting of mostly flat and plain landscape. Dry sounding, subtle reflections with slightly muffled timbre. Stereo 2.0." s 48000
+D n 2 l 0:05.345 i 24 m 0
+D j "mime:image/jpeg offset:1540314 length:105393"

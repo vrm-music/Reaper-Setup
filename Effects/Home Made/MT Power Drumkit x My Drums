@@ -1,0 +1,77 @@
+desc:MT-PowerDrumKit to Custom Map Converter
+// Simple GUI for Velocity Scaling
+slider1:1<0.5,2,0.01>Velocity Multiplier
+
+@init
+// Initialize the mapping array (MT-Power -> Your Map)
+// Array index = Input Note, Array Value = Output Note
+map = 0; 
+loop(128, map[i] = i; i += 1;); // Default: Pass-through
+
+// --- KICKS ---
+map[33] = 24; // Kick [cite: 3] -> Kick Hit [cite: 1]
+map[35] = 24; // Kick [cite: 3] -> Kick Hit [cite: 1]
+map[36] = 24; // Kick [cite: 3] -> Kick Hit [cite: 1]
+
+// --- SNARES ---
+map[37] = 30; // Side-Stick [cite: 3] -> Snare Cross Stick [cite: 1]
+map[38] = 26; // Snare [cite: 3] -> Snare Hit [cite: 1]
+map[39] = 26; // Snare [cite: 3] -> Snare Hit [cite: 1]
+map[40] = 26; // Snare [cite: 3] -> Snare Hit [cite: 1]
+
+// --- TOMS ---
+map[41] = 34; // Tom Low [cite: 3] -> Floor Tom 1 [cite: 1]
+map[43] = 34; // Tom Low [cite: 3] -> Floor Tom 1 [cite: 1]
+map[45] = 33; // Tom Mid [cite: 3] -> Rack Tom 2 [cite: 1]
+map[47] = 33; // Tom Mid [cite: 3] -> Rack Tom 2 [cite: 1]
+map[48] = 32; // Tom Hi [cite: 3] -> Rack Tom 1 [cite: 1]
+map[50] = 32; // Tom Hi [cite: 3] -> Rack Tom 1 [cite: 1]
+
+// --- HI-HATS ---
+map[42] = 43; // Hi-Hat closed [cite: 3] -> Hats Tip Closed [cite: 1]
+map[44] = 45; // Hi-Hat half open [cite: 3] -> Hats Open 1 [cite: 1]
+map[46] = 47; // Hi-Hat open [cite: 3] -> Hats Open 3 [cite: 1]
+map[60] = 47; // Hi-Hat open [cite: 3] -> Hats Open 3 [cite: 1]
+map[61] = 46; // Hi-Hat half open [cite: 3] -> Hats Open 2 [cite: 1]
+map[62] = 43; // Hi-Hat closed [cite: 3] -> Hats Tip Closed [cite: 1]
+map[63] = 43; // Hi-Hat closed [cite: 3] -> Hats Tip Closed [cite: 1]
+map[65] = 48; // Hi-Hat Pedal [cite: 3] -> Hats Pedal [cite: 1]
+
+// --- CYMBALS ---
+map[49] = 52; // Crash Left [cite: 3] -> Crash L: Crash [cite: 1]
+map[51] = 62; // Ride [cite: 3] -> Ride Bow 1 [cite: 1]
+map[52] = 65; // China [cite: 3] -> China Crash 1 [cite: 1]
+map[53] = 61; // Ride Bell [cite: 3] -> Ride Bell 1 [cite: 1]
+map[55] = 73; // Splash [cite: 3] -> Splash Crash 1 [cite: 1]
+map[57] = 54; // Crash Right [cite: 3] -> Crash R: Crash [cite: 1]
+map[58] = 55; // Crash Right stopped [cite: 3] -> Crash R: Choke [cite: 1]
+
+@block
+while (midirecv(offset, msg1, msg2, msg3)) (
+  status = msg1 & $xF0;
+  
+  // Only process Note On ($x90) and Note Off ($x80)
+  (status == $x90 || status == $x80) ? (
+    note = msg2;
+    vel = msg3;
+    
+    // Remap the note
+    new_note = map[note];
+    
+    // Scale velocity if it's a Note On
+    status == $x90 ? (
+      vel = min(127, max(1, (vel * slider1)));
+    );
+    
+    midisend(offset, status, new_note, vel);
+  ) : (
+    // Pass through other MIDI data (CC, Aftertouch, etc.)
+    midisend(offset, msg1, msg2, msg3);
+  );
+);
+
+@gfx 200 50
+gfx_r = 1; gfx_g = 0.8; gfx_b = 0;
+gfx_x = 10; gfx_y = 10;
+gfx_drawstr("Velocity Scaling: ");
+gfx_drawnumber(slider1, 2);

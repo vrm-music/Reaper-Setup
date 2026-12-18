@@ -1,0 +1,551 @@
+C10018 "E:\REAPER\samples\Cinematic Impacts - Designed [Boom Library]"
+F "DSGNBoom_BASS DROP-Abyss_B00M_CIDS.wav" 20222288 0 1754471269 0
+D t "DSGNBoom_BASS DROP-Abyss_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-05
+D g DESIGNED c "Resounding, deep rumble, echoing." d "Resounding, deep rumble, echoing." s 96000
+D n 2 r 3:47.015 l 0:33.790 i 24
+D m 0 j "mime:image/jpeg offset:19464198 length:201411"
+F "DSGNBoom_BASS DROP-Bottom Burst_B00M_CIDS.wav" 22270596 0 1754471274 0
+D t "DSGNBoom_BASS DROP-Bottom Burst_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Sudden, explosive sound with a powerful, low-end thump." d "Sudden, explosive sound with a powerful, low-end thump." s 96000
+D n 2 r 0:22.661 l 0:37.346 i 24
+D m 0 j "mime:image/jpeg offset:21512195 length:201411"
+F "DSGNBoom_BASS DROP-Deep Shock_B00M_CIDS.wav" 16453186 0 1754471509 0
+D t "DSGNBoom_BASS DROP-Deep Shock_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-29
+D g DESIGNED c "Intense, reverberating shockwave." d "Intense, reverberating shockwave." s 96000
+D n 2 l 0:27.246 i 24 m 0
+D j "mime:image/jpeg offset:15695009 length:201411"
+F "DSGNBoom_BASS DROP-Hard Hit_B00M_CIDS.wav" 15392898 0 1754471306 0
+D t "DSGNBoom_BASS DROP-Hard Hit_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-23
+D g DESIGNED c "Forceful impact that delivers a strong, sharp blow." d "Forceful impact that delivers a strong, sharp blow." s 96000
+D n 2 r 0:19.615 l 0:25.405 i 24
+D m 0 j "mime:image/jpeg offset:14634609 length:201411"
+F "DSGNBoom_BASS DROP-Long Lost_B00M_CIDS.wav" 17405460 0 1754471311 0
+D t "DSGNBoom_BASS DROP-Long Lost_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-17
+D g DESIGNED c "Distant, haunting reverberating boom." d "Distant, haunting reverberating boom." s 96000
+D n 2 r 59:59.600 l 0:28.900 i 24
+D m 0 j "mime:image/jpeg offset:16647242 length:201411"
+F "DSGNBoom_BASS DROP-Nebula_B00M_CIDS.wav" 17124324 0 1754471668 0
+D t "DSGNBoom_BASS DROP-Nebula_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-28
+D g DESIGNED c "Mysterious, swirling resonance with ethereal overtones." d "Mysterious, swirling resonance with ethereal overtones." s 96000
+D n 2 r 0:00.821 l 0:28.411 i 24
+D m 0 j "mime:image/jpeg offset:16366043 length:201411"
+F "DSGNBoom_BASS DROP-Pulse_B00M_CIDS.wav" 16472864 0 1754470866 0
+D t "DSGNBoom_BASS DROP-Pulse_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-05
+D g DESIGNED c "Rhythmic, thumping impact." d "Rhythmic, thumping impact." s 96000
+D n 2 r 2:00.848 l 0:27.281 i 24
+D m 0 j "mime:image/jpeg offset:15714833 length:201411"
+F "DSGNBoom_BASS DROP-Seismic Wave_B00M_CIDS.wav" 17261638 0 1754471681 0
+D t "DSGNBoom_BASS DROP-Seismic Wave_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-29
+D g DESIGNED c "Vibrating rumble that mimics the force of an earthquake." d "Vibrating rumble that mimics the force of an earthquake." s 96000
+D n 2 l 0:28.650 i 24 m 0
+D j "mime:image/jpeg offset:16503240 length:201411"
+F "DSGNBoom_BASS DROP-Space Cadet_B00M_CIDS.wav" 19306388 0 1754471182 0
+D t "DSGNBoom_BASS DROP-Space Cadet_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-17
+D g DESIGNED c "Playful, airy pop with a unique tonal quality." d "Playful, airy pop with a unique tonal quality." s 96000
+D n 2 r 1:00:55.000 l 0:32.200 i 24
+D m 0 j "mime:image/jpeg offset:18548053 length:201411"
+F "DSGNBoom_BASS DROP-The Aquarium_B00M_CIDS.wav" 26160948 0 1754470897 0
+D t "DSGNBoom_BASS DROP-The Aquarium_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Fluid, bubbling impact that evokes underwater characteristics." d "Fluid, bubbling impact that evokes underwater characteristics." s 96000
+D n 2 r 59:59.300 l 0:44.100 i 24
+D m 0 j "mime:image/jpeg offset:25402470 length:201411"
+F "DSGNBoom_BASS DROP-The Descent_B00M_CIDS.wav" 23453678 0 1754471677 0
+D t "DSGNBoom_BASS DROP-The Descent_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Gradual, deepening boom that conveys a sense of falling." d "Gradual, deepening boom that conveys a sense of falling." s 96000
+D n 2 r 1:01:30.400 l 0:39.400 i 24
+D m 0 j "mime:image/jpeg offset:22695263 length:201411"
+F "DSGNImpt_DRUM-Ba Dumm_B00M_CIDS.wav" 15331978 0 1754471523 0
+D t "DSGNImpt_DRUM-Ba Dumm_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Snappy, crisp sound mimicking the playful rhythm of a drumbeat." d "Snappy, crisp sound mimicking the playful rhythm of a drumbeat." s 96000
+D n 2 r 1:13:20.900 l 0:25.300 i 24
+D m 0 j "mime:image/jpeg offset:14573661 length:201411"
+F "DSGNImpt_DRUM-Big Hitter_B00M_CIDS.wav" 12315618 0 1754471360 0
+D t "DSGNImpt_DRUM-Big Hitter_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Heavy, thunderous thump that commands attention." d "Heavy, thunderous thump that commands attention." s 96000
+D n 2 r 1:08:37.300 l 0:20.063 i 24
+D m 0 j "mime:image/jpeg offset:11557383 length:201411"
+F "DSGNImpt_DRUM-Bottom Bounce_B00M_CIDS.wav" 11447686 0 1754471665 0
+D t "DSGNImpt_DRUM-Bottom Bounce_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-09
+D g DESIGNED c "Bouncing sound with a low-end thud that resonates." d "Bouncing sound with a low-end thud that resonates." s 96000
+D n 2 r 4:02.085 l 0:18.556 i 24
+D m 0 j "mime:image/jpeg offset:10689380 length:201411"
+F "DSGNImpt_DRUM-Castle Kameda_B00M_CIDS.wav" 19767092 0 1754471217 0
+D t "DSGNImpt_DRUM-Castle Kameda_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Regal, booming resonance with rich undertones." d "Regal, booming resonance with rich undertones." s 96000
+D n 2 r 1:12:29.500 l 0:33.000 i 24
+D m 0 j "mime:image/jpeg offset:19008826 length:201411"
+F "DSGNImpt_DRUM-Curtain Falls_B00M_CIDS.wav" 15439310 0 1754469241 0
+D t "DSGNImpt_DRUM-Curtain Falls_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-17
+D g DESIGNED c "Dramatic, echoing sound signaling a grand conclusion." d "Dramatic, echoing sound signaling a grand conclusion." s 96000
+D n 2 l 0:25.486 i 24 m 0
+D j "mime:image/jpeg offset:14680985 length:201411"
+F "DSGNImpt_DRUM-Drummer Queen_B00M_CIDS.wav" 14640814 0 1754467920 0
+D t "DSGNImpt_DRUM-Drummer Queen_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-19
+D g DESIGNED c "Bold, rhythmic pulse that carries a powerful cadence." d "Bold, rhythmic pulse that carries a powerful cadence." s 96000
+D n 2 r 1:02:11.600 l 0:24.100 i 24
+D m 0 j "mime:image/jpeg offset:13882457 length:201411"
+F "DSGNImpt_DRUM-Final Conclusion_B00M_CIDS.wav" 23223238 0 1754471687 0
+D t "DSGNImpt_DRUM-Final Conclusion_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Decisive, impactful sound that signifies closure." d "Decisive, impactful sound that signifies closure." s 96000
+D n 2 r 1:14:16.800 l 0:39.000 i 24
+D m 0 j "mime:image/jpeg offset:22464856 length:201411"
+F "DSGNImpt_DRUM-Final Countdown_B00M_CIDS.wav" 16574928 0 1754471189 0
+D t "DSGNImpt_DRUM-Final Countdown_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-30
+D g DESIGNED c "Tension-building, rhythmic sound leading to an explosive climax." d "Tension-building, rhythmic sound leading to an explosive climax." s 96000
+D n 2 r 1:00:03.100 l 0:27.457 i 24
+D m 0 j "mime:image/jpeg offset:15816462 length:201411"
+F "DSGNImpt_DRUM-Final Strike_B00M_CIDS.wav" 20277030 0 1754471628 0
+D t "DSGNImpt_DRUM-Final Strike_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-28
+D g DESIGNED c "Sharp, decisive hit that concludes an intense moment." d "Sharp, decisive hit that concludes an intense moment." s 96000
+D n 2 r 0:03.832 l 0:33.885 i 24
+D m 0 j "mime:image/jpeg offset:19518712 length:201411"
+F "DSGNImpt_DRUM-Focused Force_B00M_CIDS.wav" 17387346 0 1754471579 0
+D t "DSGNImpt_DRUM-Focused Force_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-13
+D g DESIGNED c "Concentrated, forceful sound that packs a punch." d "Concentrated, forceful sound that packs a punch." s 96000
+D n 2 r 12:44.406 l 0:28.868 i 24
+D m 0 j "mime:image/jpeg offset:16629048 length:201411"
+F "DSGNImpt_DRUM-Furious Flam_B00M_CIDS.wav" 17069796 0 1754471690 0
+D t "DSGNImpt_DRUM-Furious Flam_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-12
+D g DESIGNED c "Intense, energetic drum sound with rapid-fire hits." d "Intense, energetic drum sound with rapid-fire hits." s 96000
+D n 2 r 3:09.631 l 0:28.317 i 24
+D m 0 j "mime:image/jpeg offset:16311494 length:201411"
+F DSGNImpt_DRUM-Fury_B00M_CIDS.wav 19180668 0 1754471305 0
+D t DSGNImpt_DRUM-Fury_B00M_CIDS a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-03
+D g DESIGNED c "Raw, aggressive drum hit that conveys power." d "Raw, aggressive drum hit that conveys power." s 96000
+D n 2 r 1:20.000 l 0:31.982 i 24
+D m 0 j "mime:image/jpeg offset:18422585 length:201411"
+F "DSGNImpt_DRUM-Grand Slam_B00M_CIDS.wav" 14093444 0 1754471569 0
+D t "DSGNImpt_DRUM-Grand Slam_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-29
+D g DESIGNED c "Dramatic, forceful impact that resonates widely." d "Dramatic, forceful impact that resonates widely." s 96000
+D n 2 l 0:23.150 i 24 m 0
+D j "mime:image/jpeg offset:13335225 length:201411"
+F "DSGNImpt_DRUM-Pacific Rimshot_B00M_CIDS.wav" 21005484 0 1754471679 0
+D t "DSGNImpt_DRUM-Pacific Rimshot_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-17
+D g DESIGNED c "Crisp, punchy sound with a vibrant flair." d "Crisp, punchy sound with a vibrant flair." s 96000
+D n 2 l 0:35.150 i 24 m 0
+D j "mime:image/jpeg offset:20247223 length:201411"
+F "DSGNImpt_DRUM-Power Punch_B00M_CIDS.wav" 11505412 0 1754471619 0
+D t "DSGNImpt_DRUM-Power Punch_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-23
+D g DESIGNED c "Impactful, explosive hit that conveys strength." d "Impactful, explosive hit that conveys strength." s 96000
+D n 2 r 3:09.134 l 0:18.656 i 24
+D m 0 j "mime:image/jpeg offset:10747167 length:201411"
+F "DSGNImpt_DRUM-Starborn Strike_B00M_CIDS.wav" 19536766 0 1754470639 0
+D t "DSGNImpt_DRUM-Starborn Strike_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Cosmic, vibrant thump that echoes in space." d "Cosmic, vibrant thump that echoes in space." s 96000
+D n 2 r 1:11:18.500 l 0:32.600 i 24
+D m 0 j "mime:image/jpeg offset:18778449 length:201411"
+F DSGNImpt_DRUM-Storm_B00M_CIDS.wav 21685648 0 1754471334 0
+D t DSGNImpt_DRUM-Storm_B00M_CIDS a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-03
+D g DESIGNED c "Rumbling, chaotic sound reminiscent of thunder." d "Rumbling, chaotic sound reminiscent of thunder." s 96000
+D n 2 r 2:06.000 l 0:36.331 i 24
+D m 0 j "mime:image/jpeg offset:20927523 length:201411"
+F "DSGNImpt_DRUM-Sucker Punch_B00M_CIDS.wav" 13085296 0 1754471355 0
+D t "DSGNImpt_DRUM-Sucker Punch_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-10-01
+D g DESIGNED c "Surprising, sudden impact." d "Surprising, sudden impact." s 96000
+D n 2 r 1:06:42.300 l 0:21.400 i 24
+D m 0 j "mime:image/jpeg offset:12327205 length:201411"
+F "DSGNImpt_DRUM-Titan Reveal_B00M_CIDS.wav" 13905724 0 1754471451 0
+D t "DSGNImpt_DRUM-Titan Reveal_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-17
+D g DESIGNED c "Grand, imposing sound that signals an unveiling." d "Grand, imposing sound that signals an unveiling." s 96000
+D n 2 l 0:22.824 i 24 m 0
+D j "mime:image/jpeg offset:13147457 length:201411"
+F DSGNImpt_DRUM-Warpath_B00M_CIDS.wav 18886590 0 1754471622 0
+D t DSGNImpt_DRUM-Warpath_B00M_CIDS a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-27
+D g DESIGNED c "Heavy, aggressive drum sound that charges forward." d "Heavy, aggressive drum sound that charges forward." s 96000
+D n 2 r 0:41.239 l 0:31.471 i 24
+D m 0 j "mime:image/jpeg offset:18128396 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Amber Warning_B00M_CIDS.wav" 15908132 0 1754471624 0
+D t "DSGNImpt_HIT AGGRESSIVE-Amber Warning_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Crisp, alerting sound with a pronounced edge." d "Crisp, alerting sound with a pronounced edge." s 96000
+D n 2 r 1:08:17.800 l 0:26.300 i 24
+D m 0 j "mime:image/jpeg offset:15149659 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Back To Stone Age_B00M_CIDS.wav" 14093824 0 1754471186 0
+D t "DSGNImpt_HIT AGGRESSIVE-Back To Stone Age_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Primitive, heavy thump that resonates with raw power." d "Primitive, heavy thump that resonates with raw power." s 96000
+D n 2 l 0:23.150 i 24 m 0
+D j "mime:image/jpeg offset:13335247 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Cracker Jack_B00M_CIDS.wav" 11213084 0 1754470646 0
+D t "DSGNImpt_HIT AGGRESSIVE-Cracker Jack_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Snappy, explosive sound that bursts with energy." d "Snappy, explosive sound that bursts with energy." s 96000
+D n 2 l 0:18.148 i 24 m 0
+D j "mime:image/jpeg offset:10454637 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Dystopia_B00M_CIDS.wav" 16963600 0 1754471291 0
+D t "DSGNImpt_HIT AGGRESSIVE-Dystopia_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-03
+D g DESIGNED c "Dark, foreboding sound that carries an intense weight." d "Dark, foreboding sound that carries an intense weight." s 96000
+D n 2 r 4:33.247 l 0:28.132 i 24
+D m 0 j "mime:image/jpeg offset:16205177 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Layer Cake_B00M_CIDS.wav" 17981700 0 1754471669 0
+D t "DSGNImpt_HIT AGGRESSIVE-Layer Cake_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-10-01
+D g DESIGNED c "Rich, textured sound with multiple layers of resonance." d "Rich, textured sound with multiple layers of resonance." s 96000
+D n 2 r 1:00:02.300 l 0:29.900 i 24
+D m 0 j "mime:image/jpeg offset:17223242 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Mega Horn_B00M_CIDS.wav" 25741684 0 1754471593 0
+D t "DSGNImpt_HIT AGGRESSIVE-Mega Horn_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Loud, booming blast that dominates the soundscape." d "Loud, booming blast that dominates the soundscape." s 96000
+D n 2 r 12:33.361 l 0:43.372 i 24
+D m 0 j "mime:image/jpeg offset:24983270 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Plasma Implosion_B00M_CIDS.wav" 20398280 0 1754471686 0
+D t "DSGNImpt_HIT AGGRESSIVE-Plasma Implosion_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-19
+D g DESIGNED c "Sudden, explosive sound that resembles an energy release." d "Sudden, explosive sound that resembles an energy release." s 96000
+D n 2 l 0:34.095 i 24 m 0
+D j "mime:image/jpeg offset:19639678 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Razor Edge_B00M_CIDS.wav" 15770966 0 1754470372 0
+D t "DSGNImpt_HIT AGGRESSIVE-Razor Edge_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-18
+D g DESIGNED c "Sharp, cutting sound that slices through silence." d "Sharp, cutting sound that slices through silence." s 96000
+D n 2 r 1:07.514 l 0:26.062 i 24
+D m 0 j "mime:image/jpeg offset:15012548 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Sky Crack_B00M_CIDS.wav" 22257598 0 1754471498 0
+D t "DSGNImpt_HIT AGGRESSIVE-Sky Crack_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-28
+D g DESIGNED c "Dramatic, thunderous sound that echoes overhead." d "Dramatic, thunderous sound that echoes overhead." s 96000
+D n 2 r 2:03.949 l 0:37.323 i 24
+D m 0 j "mime:image/jpeg offset:21499200 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Slap My Crunch Up_B00M_CIDS.wav" 16236516 0 1754469459 0
+D t "DSGNImpt_HIT AGGRESSIVE-Slap My Crunch Up_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-30
+D g DESIGNED c "Playful, percussive sound with a crunchy texture." d "Playful, percussive sound with a crunchy texture." s 96000
+D n 2 r 1:14:24.550 l 0:26.870 i 24
+D m 0 j "mime:image/jpeg offset:15477963 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Smack_B00M_CIDS.wav" 8080448 0 1754470612 0
+D t "DSGNImpt_HIT AGGRESSIVE-Smack_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-30
+D g DESIGNED c "Sharp, striking sound that delivers a quick impact." d "Sharp, striking sound that delivers a quick impact." s 96000
+D n 2 r 4:56.099 l 0:12.710 i 24
+D m 0 j "mime:image/jpeg offset:7322111 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Suppression_B00M_CIDS.wav" 19853630 0 1754471329 0
+D t "DSGNImpt_HIT AGGRESSIVE-Suppression_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Heavy, muffled sound that conveys restraint." d "Heavy, muffled sound that conveys restraint." s 96000
+D n 2 r 32:43.308 l 0:33.150 i 24
+D m 0 j "mime:image/jpeg offset:19095232 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-Void Call_B00M_CIDS.wav" 20823662 0 1754471584 0
+D t "DSGNImpt_HIT AGGRESSIVE-Void Call_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-23
+D g DESIGNED c "Echoing, distant sound that resonates like a call from the abyss." d "Echoing, distant sound that resonates like a call from the abyss." s 96000
+D n 2 r 13:21.510 l 0:34.833 i 24
+D m 0 j "mime:image/jpeg offset:20065133 length:201411"
+F "DSGNImpt_HIT AGGRESSIVE-We Came We Conquered_B00M_CIDS.wav" 14986694 0 1754470377 0
+D t "DSGNImpt_HIT AGGRESSIVE-We Came We Conquered_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Triumphant, powerful sound that echoes victory." d "Triumphant, powerful sound that echoes victory." s 96000
+D n 2 r 1:08:57.300 l 0:24.700 i 24
+D m 0 j "mime:image/jpeg offset:14228068 length:201411"
+F "DSGNImpt_HIT SOFT-Dark Tide_B00M_CIDS.wav" 17931352 0 1754470815 0
+D t "DSGNImpt_HIT SOFT-Dark Tide_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-18
+D g DESIGNED c "Soft, enveloping sound with a subtle, flowing quality." d "Soft, enveloping sound with a subtle, flowing quality." s 96000
+D n 2 r 4:17.491 l 0:29.812 i 24
+D m 0 j "mime:image/jpeg offset:17173014 length:201411"
+F "DSGNImpt_HIT SOFT-Deep Impact_B00M_CIDS.wav" 16041790 0 1754471608 0
+D t "DSGNImpt_HIT SOFT-Deep Impact_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-18
+D g DESIGNED c "Mellow, resonant sound that lingers with weight." d "Mellow, resonant sound that lingers with weight." s 96000
+D n 2 r 1:35.580 l 0:26.532 i 24
+D m 0 j "mime:image/jpeg offset:15283460 length:201411"
+F "DSGNImpt_HIT SOFT-Dragons Hall_B00M_CIDS.wav" 20343162 0 1754471645 0
+D t "DSGNImpt_HIT SOFT-Dragons Hall_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Gentle, echoing sound with a mythical resonance." d "Gentle, echoing sound with a mythical resonance." s 96000
+D n 2 r 1:21.482 l 0:34.000 i 24
+D m 0 j "mime:image/jpeg offset:19584831 length:201411"
+F "DSGNImpt_HIT SOFT-Gentle Assault_B00M_CIDS.wav" 18638390 0 1754470910 0
+D t "DSGNImpt_HIT SOFT-Gentle Assault_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-29
+D g DESIGNED c "Soft yet forceful sound that strikes with subtlety." d "Soft yet forceful sound that strikes with subtlety." s 96000
+D n 2 l 0:31.040 i 24 m 0
+D j "mime:image/jpeg offset:17879984 length:201411"
+F "DSGNImpt_HIT SOFT-Horizon_B00M_CIDS.wav" 16587998 0 1754471224 0
+D t "DSGNImpt_HIT SOFT-Horizon_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-26
+D g DESIGNED c "Gentle impact with a soft landing, reminiscent of distant landscapes." d "Gentle impact with a soft landing, reminiscent of distant landscapes." s 96000
+D n 2 r 1:21.707 l 0:27.480 i 24
+D m 0 j "mime:image/jpeg offset:15829585 length:201411"
+F "DSGNImpt_HIT SOFT-Inflection_B00M_CIDS.wav" 18079606 0 1754471487 0
+D t "DSGNImpt_HIT SOFT-Inflection_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-23
+D g DESIGNED c "Subtle hit producing a tonal shift, adding a unique accent." d "Subtle hit producing a tonal shift, adding a unique accent." s 96000
+D n 2 r 1:21:26.190 l 0:30.070 i 24
+D m 0 j "mime:image/jpeg offset:17321184 length:201411"
+F "DSGNImpt_HIT SOFT-Iridium_B00M_CIDS.wav" 18234948 0 1754469695 0
+D t "DSGNImpt_HIT SOFT-Iridium_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-23
+D g DESIGNED c "Smooth, metallic contact with a clean resonance." d "Smooth, metallic contact with a clean resonance." s 96000
+D n 2 r 1:18:26.300 l 0:30.340 i 24
+D m 0 j "mime:image/jpeg offset:17476690 length:201411"
+F "DSGNImpt_HIT SOFT-Iron Fist_B00M_CIDS.wav" 12246948 0 1754471313 0
+D t "DSGNImpt_HIT SOFT-Iron Fist_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-18
+D g DESIGNED c "Firm strike with a heavy yet muffled thud, evoking strength" d "Firm strike with a heavy yet muffled thud, evoking strength" s 96000
+D n 2 r 2:42.216 l 0:19.944 i 24
+D m 0 j "mime:image/jpeg offset:11488583 length:201411"
+F "DSGNImpt_HIT SOFT-Kamiagata_B00M_CIDS.wav" 24202502 0 1754469164 0
+D t "DSGNImpt_HIT SOFT-Kamiagata_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-09
+D g DESIGNED c "Soft impact, infused with a hint of elegance and cultural depth." d "Soft impact, infused with a hint of elegance and cultural depth." s 96000
+D n 2 r 1:07:23.800 l 0:40.700 i 24
+D m 0 j "mime:image/jpeg offset:23444068 length:201411"
+F "DSGNImpt_HIT SOFT-Knock Knock Whos There_B00M_CIDS.wav" 21552948 0 1754471670 0
+D t "DSGNImpt_HIT SOFT-Knock Knock Whos There_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-17
+D g DESIGNED c "Light tapping sound, playful and inquisitive." d "Light tapping sound, playful and inquisitive." s 96000
+D n 2 r 1:06:37.900 l 0:36.100 i 24
+D m 0 j "mime:image/jpeg offset:20794438 length:201411"
+F "DSGNImpt_HIT SOFT-Metal Heart_B00M_CIDS.wav" 16377308 0 1754471576 0
+D t "DSGNImpt_HIT SOFT-Metal Heart_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-18
+D g DESIGNED c "Soft metallic thud, suggesting warmth and strength." d "Soft metallic thud, suggesting warmth and strength." s 96000
+D n 2 r 2:09.669 l 0:27.114 i 24
+D m 0 j "mime:image/jpeg offset:15618959 length:201411"
+F "DSGNImpt_HIT SOFT-Midnight Knock_B00M_CIDS.wav" 15928478 0 1754471500 0
+D t "DSGNImpt_HIT SOFT-Midnight Knock_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-29
+D g DESIGNED c "Quiet, mysterious tap that evokes a sense of intrigue." d "Quiet, mysterious tap that evokes a sense of intrigue." s 96000
+D n 2 l 0:26.335 i 24 m 0
+D j "mime:image/jpeg offset:15170051 length:201411"
+F "DSGNImpt_HIT SOFT-Storm Brew_B00M_CIDS.wav" 22658770 0 1754471187 0
+D t "DSGNImpt_HIT SOFT-Storm Brew_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Soft rumble hinting at brewing storms, filled with anticipation." d "Soft rumble hinting at brewing storms, filled with anticipation." s 96000
+D n 2 r 1:19:35.290 l 0:38.019 i 24
+D m 0 j "mime:image/jpeg offset:21900335 length:201411"
+F "DSGNImpt_HIT-Cyber Slap_B00M_CIDS.wav" 15198880 0 1754471176 0
+D t "DSGNImpt_HIT-Cyber Slap_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Light, tech-inspired smack with a digital edge." d "Light, tech-inspired smack with a digital edge." s 96000
+D n 2 l 0:25.069 i 24 m 0
+D j "mime:image/jpeg offset:14440681 length:201411"
+F "DSGNImpt_HIT-Head Bang_B00M_CIDS.wav" 23588954 0 1754471155 0
+D t "DSGNImpt_HIT-Head Bang_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-26
+D g DESIGNED c "Soft, rhythmic impact that mimics a gentle bobbing motion." d "Soft, rhythmic impact that mimics a gentle bobbing motion." s 96000
+D n 2 r 3:51.557 l 0:39.635 i 24
+D m 0 j "mime:image/jpeg offset:22830677 length:201411"
+F "DSGNImpt_HIT-Iron Dome_B00M_CIDS.wav" 18751844 0 1754470436 0
+D t "DSGNImpt_HIT-Iron Dome_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-03
+D g DESIGNED c "Low, soft impact with a robust undertone." d "Low, soft impact with a robust undertone." s 96000
+D n 2 r 0:36.000 l 0:31.237 i 24
+D m 0 j "mime:image/jpeg offset:17993700 length:201411"
+F DSGNImpt_HIT-Jailbreak_B00M_CIDS.wav 14440412 0 1754470788 0
+D t DSGNImpt_HIT-Jailbreak_B00M_CIDS a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-23
+D g DESIGNED c "Subtle sound of confinement being released, suggesting freedom." d "Subtle sound of confinement being released, suggesting freedom." s 96000
+D n 2 r 3:51.011 l 0:23.752 i 24
+D m 0 j "mime:image/jpeg offset:13682092 length:201411"
+F "DSGNImpt_HIT-Larrys Lock Up_B00M_CIDS.wav" 13926554 0 1754471311 0
+D t "DSGNImpt_HIT-Larrys Lock Up_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-23
+D g DESIGNED c "Soft closure sound, hinting at secrets being kept." d "Soft closure sound, hinting at secrets being kept." s 96000
+D n 2 r 1:20:17.510 l 0:22.860 i 24
+D m 0 j "mime:image/jpeg offset:13168214 length:201411"
+F "DSGNImpt_HIT-Open Up_B00M_CIDS.wav" 19150704 0 1754471480 0
+D t "DSGNImpt_HIT-Open Up_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-30
+D g DESIGNED c "Gentle push sound that suggests invitation and access." d "Gentle push sound that suggests invitation and access." s 96000
+D n 2 r 1:18:27.000 l 0:31.930 i 24
+D m 0 j "mime:image/jpeg offset:18392507 length:201411"
+F "DSGNImpt_HIT-Shutter Flash_B00M_CIDS.wav" 12761066 0 1754470303 0
+D t "DSGNImpt_HIT-Shutter Flash_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Soft click followed by a quick release, capturing a moment." d "Soft click followed by a quick release, capturing a moment." s 96000
+D n 2 r 1:19:36.490 l 0:20.836 i 24
+D m 0 j "mime:image/jpeg offset:12002698 length:201411"
+F "DSGNImpt_HIT-Splash Attack_B00M_CIDS.wav" 18730442 0 1754468023 0
+D t "DSGNImpt_HIT-Splash Attack_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-04
+D g DESIGNED c "Light, splashing sound reminiscent of a soft water impact." d "Light, splashing sound reminiscent of a soft water impact." s 96000
+D n 2 r 1:05:28.900 l 0:31.200 i 24
+D m 0 j "mime:image/jpeg offset:17972061 length:201411"
+F "DSGNImpt_HIT-Steel Collapse_B00M_CIDS.wav" 15334480 0 1754470560 0
+D t "DSGNImpt_HIT-Steel Collapse_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-30
+D g DESIGNED c "Muted crash of metal falling softly, with lingering resonance." d "Muted crash of metal falling softly, with lingering resonance." s 96000
+D n 2 l 0:25.304 i 24 m 0
+D j "mime:image/jpeg offset:14576084 length:201411"
+F DSGNImpt_HIT-Thunderjaw_B00M_CIDS.wav 25962034 0 1754471135 0
+D t DSGNImpt_HIT-Thunderjaw_B00M_CIDS a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-23
+D g DESIGNED c "Soft, rumbling sound evoking the power of thunder." d "Soft, rumbling sound evoking the power of thunder." s 96000
+D n 2 r 1:00:00.000 l 0:43.755 i 24
+D m 0 j "mime:image/jpeg offset:25203766 length:201411"
+F "DSGNImpt_HIT-Up You Shut_B00M_CIDS.wav" 17232672 0 1754470512 0
+D t "DSGNImpt_HIT-Up You Shut_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-17
+D g DESIGNED c "Playful thud that conveys a light-hearted command." d "Playful thud that conveys a light-hearted command." s 96000
+D n 2 r 1:04:41.900 l 0:28.600 i 24
+D m 0 j "mime:image/jpeg offset:16474427 length:201411"
+F DSGNImpt_HIT-Vecna_B00M_CIDS.wav 26736620 0 1754471649 0
+D t DSGNImpt_HIT-Vecna_B00M_CIDS a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-23
+D g DESIGNED c "Mysterious sound hinting at dark magic and intrigue." d "Mysterious sound hinting at dark magic and intrigue." s 96000
+D n 2 r 1:01:31.300 l 0:45.100 i 24
+D m 0 j "mime:image/jpeg offset:25978447 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Casual Violence_B00M_CIDS.wav" 21005902 0 1754471656 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Casual Violence_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Sharp whoosh accompanied by a sense of nonchalance." d "Sharp whoosh accompanied by a sense of nonchalance." s 96000
+D n 2 l 0:35.150 i 24 m 0
+D j "mime:image/jpeg offset:20247250 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Circuit Breaker_B00M_CIDS.wav" 16196304 0 1754471671 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Circuit Breaker_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-11
+D g DESIGNED c "Abrupt whoosh suggesting a sudden disruption." d "Abrupt whoosh suggesting a sudden disruption." s 96000
+D n 2 r 1:12:25.000 l 0:26.800 i 24
+D m 0 j "mime:image/jpeg offset:15437668 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Cosmic Dust_B00M_CIDS.wav" 17901520 0 1754470578 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Cosmic Dust_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-19
+D g DESIGNED c "Ethereal whoosh with a shimmering quality, like stardust." d "Ethereal whoosh with a shimmering quality, like stardust." s 96000
+D n 2 l 0:29.760 i 24 m 0
+D j "mime:image/jpeg offset:17142900 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Crumbler_B00M_CIDS.wav" 7873002 0 1754469069 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Crumbler_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-19
+D g DESIGNED c "Aggressive tearing sound that implies destruction." d "Aggressive tearing sound that implies destruction." s 48000
+D n 2 r 1:03:30.450 l 0:24.700 i 24
+D m 0 j "mime:image/jpeg offset:7114466 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Dark Clouds_B00M_CIDS.wav" 27197892 0 1754471667 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Dark Clouds_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-30
+D g DESIGNED c "Ominous whoosh filled with a sense of impending doom." d "Ominous whoosh filled with a sense of impending doom." s 96000
+D n 2 r 1:23:44.500 l 0:45.900 i 24
+D m 0 j "mime:image/jpeg offset:26439272 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Delicate Destruction_B00M_CIDS.wav" 17550002 0 1754471494 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Delicate Destruction_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-29
+D g DESIGNED c "Contrastingly soft whoosh hinting at fragile chaos." d "Contrastingly soft whoosh hinting at fragile chaos." s 96000
+D n 2 l 0:29.150 i 24 m 0
+D j "mime:image/jpeg offset:16791255 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Final Chapter_B00M_CIDS.wav" 24526010 0 1754471127 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Final Chapter_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-28
+D g DESIGNED c "Strong, concluding whoosh that encapsulates resolution." d "Strong, concluding whoosh that encapsulates resolution." s 96000
+D n 2 r 2:58.794 l 0:41.261 i 24
+D m 0 j "mime:image/jpeg offset:23767350 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Galvanized Spank_B00M_CIDS.wav" 16335522 0 1754471573 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Galvanized Spank_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-19
+D g DESIGNED c "Sharp, energetic whoosh evoking a sudden jolt." d "Sharp, energetic whoosh evoking a sudden jolt." s 96000
+D n 2 l 0:27.041 i 24 m 0
+D j "mime:image/jpeg offset:15576882 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Gatekeeper_B00M_CIDS.wav" 14191890 0 1754471241 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Gatekeeper_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-29
+D g DESIGNED c "Firm whoosh that suggests access being granted." d "Firm whoosh that suggests access being granted." s 96000
+D n 2 r 9:02.528 l 0:23.320 i 24
+D m 0 j "mime:image/jpeg offset:13433359 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Metal Core_B00M_CIDS.wav" 18327516 0 1754471545 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Metal Core_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-11
+D g DESIGNED c "Powerful whoosh with a metallic edge, signifying strength." d "Powerful whoosh with a metallic edge, signifying strength." s 96000
+D n 2 r 1:13:32.800 l 0:30.500 i 24
+D m 0 j "mime:image/jpeg offset:17568876 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Nail Bomb_B00M_CIDS.wav" 15788198 0 1754471684 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Nail Bomb_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-29
+D g DESIGNED c "Explosive whoosh suggesting impending chaos." d "Explosive whoosh suggesting impending chaos." s 96000
+D n 2 r 10:19.526 l 0:26.091 i 24
+D m 0 j "mime:image/jpeg offset:15029709 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Rage_B00M_CIDS.wav" 17239730 0 1754471601 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Rage_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-03
+D g DESIGNED c "Intense, aggressive whoosh filled with fury and power." d "Intense, aggressive whoosh filled with fury and power." s 96000
+D n 2 r 3:19.000 l 0:28.611 i 24
+D m 0 j "mime:image/jpeg offset:16481258 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Savage_B00M_CIDS.wav" 18544136 0 1754470515 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Savage_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-03
+D g DESIGNED c "Wild, chaotic whoosh conveying untamed energy." d "Wild, chaotic whoosh conveying untamed energy." s 96000
+D n 2 r 2:43.000 l 0:30.876 i 24
+D m 0 j "mime:image/jpeg offset:17785688 length:201411"
+F "DSGNImpt_WHOOSH HIT AGGRESSIVE-Swallow_B00M_CIDS.wav" 19191394 0 1754471647 0
+D t "DSGNImpt_WHOOSH HIT AGGRESSIVE-Swallow_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-23
+D g DESIGNED c "Deep whoosh that evokes the feeling of engulfing movement." d "Deep whoosh that evokes the feeling of engulfing movement." s 96000
+D n 2 r 5:52.865 l 0:32.000 i 24
+D m 0 j "mime:image/jpeg offset:18432849 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Aurora_B00M_CIDS.wav" 17271980 0 1754471687 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Aurora_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-28
+D g DESIGNED c "Gentle whoosh reminiscent of northern lights, soft and soothing." d "Gentle whoosh reminiscent of northern lights, soft and soothing." s 96000
+D n 2 r 0:03.268 l 0:28.667 i 24
+D m 0 j "mime:image/jpeg offset:16513496 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Blurred Lines_B00M_CIDS.wav" 14986524 0 1754471456 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Blurred Lines_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-17
+D g DESIGNED c "Soft, indistinct whoosh that suggests ambiguity." d "Soft, indistinct whoosh that suggests ambiguity." s 96000
+D n 2 r 1:06:04.500 l 0:24.700 i 24
+D m 0 j "mime:image/jpeg offset:14228039 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Breeze By_B00M_CIDS.wav" 13834446 0 1754471248 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Breeze By_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-05
+D g DESIGNED c "Light, airy whoosh mimicking a gentle wind." d "Light, airy whoosh mimicking a gentle wind." s 96000
+D n 2 r 1:03:24.300 l 0:22.700 i 24
+D m 0 j "mime:image/jpeg offset:13076054 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Clash_B00M_CIDS.wav" 20849154 0 1754469178 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Clash_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-12
+D g DESIGNED c "Soft, resonating whoosh that suggests a subtle confrontation." d "Soft, resonating whoosh that suggests a subtle confrontation." s 96000
+D n 2 r 7:07.259 l 0:34.878 i 24
+D m 0 j "mime:image/jpeg offset:20090722 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Distant Breath_B00M_CIDS.wav" 22762432 0 1754471641 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Distant Breath_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Faint whoosh echoing a far-off sigh." d "Faint whoosh echoing a far-off sigh." s 96000
+D n 2 r 1:04:01.800 l 0:38.200 i 24
+D m 0 j "mime:image/jpeg offset:22004028 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Echoing Thunder_B00M_CIDS.wav" 21005840 0 1754471622 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Echoing Thunder_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-19
+D g DESIGNED c "Low, resonant whoosh evoking thunderÕs soft aftermath." d "Low, resonant whoosh evoking thunderÕs soft aftermath." s 96000
+D n 2 l 0:35.150 i 24 m 0
+D j "mime:image/jpeg offset:20247247 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Little Ripper_B00M_CIDS.wav" 15159372 0 1754471685 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Little Ripper_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-19
+D g DESIGNED c "Playful whoosh that suggests energetic movement." d "Playful whoosh that suggests energetic movement." s 96000
+D n 2 r 1:03:14.700 l 0:25.000 i 24
+D m 0 j "mime:image/jpeg offset:14400863 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Locker Room_B00M_CIDS.wav" 14636104 0 1754471472 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Locker Room_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-11
+D g DESIGNED c "Muffled whoosh reflecting the ambiance of a confined space." d "Muffled whoosh reflecting the ambiance of a confined space." s 96000
+D n 2 r 1:07:34.556 l 0:24.091 i 24
+D m 0 j "mime:image/jpeg offset:13877528 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Night Fall_B00M_CIDS.wav" 17255336 0 1754470262 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Night Fall_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-18
+D g DESIGNED c "Soft, enveloping whoosh that hints at darkness descending." d "Soft, enveloping whoosh that hints at darkness descending." s 96000
+D n 2 r 0:33.930 l 0:28.638 i 24
+D m 0 j "mime:image/jpeg offset:16496820 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Phantom_B00M_CIDS.wav" 18175124 0 1754471353 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Phantom_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-28
+D g DESIGNED c "Ethereal whoosh that suggests ghostly presence." d "Ethereal whoosh that suggests ghostly presence." s 96000
+D n 2 r 0:01.508 l 0:30.235 i 24
+D m 0 j "mime:image/jpeg offset:17416756 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Shadow_B00M_CIDS.wav" 16757976 0 1754471684 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Shadow_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-18
+D g DESIGNED c "Light, elusive whoosh resembling a fleeting shadow." d "Light, elusive whoosh resembling a fleeting shadow." s 96000
+D n 2 r 3:30.527 l 0:27.775 i 24
+D m 0 j "mime:image/jpeg offset:15999601 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Strike_B00M_CIDS.wav" 17901228 0 1754471638 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Strike_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-26
+D g DESIGNED c "Quick, decisive whoosh evoking sudden action." d "Quick, decisive whoosh evoking sudden action." s 96000
+D n 2 r 9:42.666 l 0:29.760 i 24
+D m 0 j "mime:image/jpeg offset:17142901 length:201411"
+F "DSGNImpt_WHOOSH HIT SOFT-Unavoidable_B00M_CIDS.wav" 18701638 0 1754471491 0
+D t "DSGNImpt_WHOOSH HIT SOFT-Unavoidable_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-29
+D g DESIGNED c "Imminent whoosh suggesting inescapable fate." d "Imminent whoosh suggesting inescapable fate." s 96000
+D n 2 l 0:31.150 i 24 m 0
+D j "mime:image/jpeg offset:17943233 length:201411"
+F "DSGNImpt_WHOOSH HIT-Behind Closed Doors_B00M_CIDS.wav" 14275334 0 1754469795 0
+D t "DSGNImpt_WHOOSH HIT-Behind Closed Doors_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-10
+D g DESIGNED c "Subdued whoosh that implies secrecy." d "Subdued whoosh that implies secrecy." s 96000
+D n 2 r 1:00:00.500 l 0:23.465 i 24
+D m 0 j "mime:image/jpeg offset:13516872 length:201411"
+F "DSGNImpt_WHOOSH HIT-Castle On A Cloud_B00M_CIDS.wav" 13604140 0 1754471673 0
+D t "DSGNImpt_WHOOSH HIT-Castle On A Cloud_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-23
+D g DESIGNED c "Dreamy whoosh evoking a whimsical atmosphere." d "Dreamy whoosh evoking a whimsical atmosphere." s 96000
+D n 2 r 1:18:26.800 l 0:22.300 i 24
+D m 0 j "mime:image/jpeg offset:12845659 length:201411"
+F "DSGNImpt_WHOOSH HIT-Clank And Clatter_B00M_CIDS.wav" 17232976 0 1754471617 0
+D t "DSGNImpt_WHOOSH HIT-Clank And Clatter_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-23
+D g DESIGNED c "Playful, soft whoosh filled with metallic echoes." d "Playful, soft whoosh filled with metallic echoes." s 96000
+D n 2 r 1:19:34.400 l 0:28.600 i 24
+D m 0 j "mime:image/jpeg offset:16474463 length:201411"
+F "DSGNImpt_WHOOSH HIT-Classic Clash_B00M_CIDS.wav" 14483464 0 1754470895 0
+D t "DSGNImpt_WHOOSH HIT-Classic Clash_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-09
+D g DESIGNED c "Familiar whoosh echoing traditional confrontations." d "Familiar whoosh echoing traditional confrontations." s 96000
+D n 2 r 1:21.482 l 0:23.826 i 24
+D m 0 j "mime:image/jpeg offset:13725039 length:201411"
+F "DSGNImpt_WHOOSH HIT-Eclipse_B00M_CIDS.wav" 19092694 0 1754471486 0
+D t "DSGNImpt_WHOOSH HIT-Eclipse_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-28
+D g DESIGNED c "Enigmatic whoosh suggesting celestial events." d "Enigmatic whoosh suggesting celestial events." s 96000
+D n 2 r 0:10.119 l 0:31.829 i 24
+D m 0 j "mime:image/jpeg offset:18334437 length:201411"
+F "DSGNImpt_WHOOSH HIT-In Isolation_B00M_CIDS.wav" 22013628 0 1754470842 0
+D t "DSGNImpt_WHOOSH HIT-In Isolation_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-17
+D g DESIGNED c "Soft whoosh evoking solitude and reflection." d "Soft whoosh evoking solitude and reflection." s 96000
+D n 2 r 1:02:40.900 l 0:36.900 i 24
+D m 0 j "mime:image/jpeg offset:21255253 length:201411"
+F "DSGNImpt_WHOOSH HIT-Platinum_B00M_CIDS.wav" 17348002 0 1754470551 0
+D t "DSGNImpt_WHOOSH HIT-Platinum_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-10
+D g DESIGNED c "Smooth, shimmering whoosh with a luxurious quality." d "Smooth, shimmering whoosh with a luxurious quality." s 96000
+D n 2 r 1:01:26.100 l 0:28.800 i 24
+D m 0 j "mime:image/jpeg offset:16589656 length:201411"
+F "DSGNImpt_WHOOSH HIT-Poltergeist Activity_B00M_CIDS.wav" 19877704 0 1754471612 0
+D t "DSGNImpt_WHOOSH HIT-Poltergeist Activity_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-19
+D g DESIGNED c "Eerie whoosh suggesting chaotic spirits." d "Eerie whoosh suggesting chaotic spirits." s 96000
+D n 2 l 0:33.191 i 24 m 0
+D j "mime:image/jpeg offset:19119233 length:201411"
+F "DSGNImpt_WHOOSH HIT-Snare Fill_B00M_CIDS.wav" 17693656 0 1754471625 0
+D t "DSGNImpt_WHOOSH HIT-Snare Fill_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-30
+D g DESIGNED c "Light, rhythmic whoosh that adds texture to a composition." d "Light, rhythmic whoosh that adds texture to a composition." s 96000
+D n 2 r 1:23:45.900 l 0:29.400 i 24
+D m 0 j "mime:image/jpeg offset:16935241 length:201411"
+F "DSGNImpt_WHOOSH HIT-Soul Grinder_B00M_CIDS.wav" 19810830 0 1754471680 0
+D t "DSGNImpt_WHOOSH HIT-Soul Grinder_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-30
+D g DESIGNED c "Heavy whoosh evoking a sense of struggle and depth." d "Heavy whoosh evoking a sense of struggle and depth." s 96000
+D n 2 r 33:41.052 l 0:33.075 i 24
+D m 0 j "mime:image/jpeg offset:19052420 length:201411"
+F "DSGNImpt_WHOOSH HIT-Super Smash_B00M_CIDS.wav" 14810344 0 1754469284 0
+D t "DSGNImpt_WHOOSH HIT-Super Smash_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-14
+D g DESIGNED c "Energetic whoosh filled with a sense of explosive impact." d "Energetic whoosh filled with a sense of explosive impact." s 96000
+D n 2 r 2:18.592 l 0:24.394 i 24
+D m 0 j "mime:image/jpeg offset:14051911 length:201411"
+F "DSGNImpt_WHOOSH HIT-Sweet Spot_B00M_CIDS.wav" 18327186 0 1754470892 0
+D t "DSGNImpt_WHOOSH HIT-Sweet Spot_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-09-10
+D g DESIGNED c "Pleasant, harmonious whoosh evoking balance." d "Pleasant, harmonious whoosh evoking balance." s 96000
+D n 2 r 1:00:33.200 l 0:30.500 i 24
+D m 0 j "mime:image/jpeg offset:17568851 length:201411"
+F "DSGNImpt_WHOOSH HIT-Vortex_B00M_CIDS.wav" 17409018 0 1754471504 0
+D t "DSGNImpt_WHOOSH HIT-Vortex_B00M_CIDS" a "BOOM Library" b "Cinematic Impacts Designed" y 2024-08-28
+D g DESIGNED c "Spiraling whoosh that suggests swirling energy." d "Spiraling whoosh that suggests swirling energy." s 96000
+D n 2 r 0:16.736 l 0:28.906 i 24
+D m 0 j "mime:image/jpeg offset:16650760 length:201411"

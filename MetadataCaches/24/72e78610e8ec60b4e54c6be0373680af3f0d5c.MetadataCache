@@ -1,0 +1,207 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Synths\BASS - Loops"
+F "KSHMR Synth Bass Loop 01 (075, Dm).wav" 2259544 0 1773258980 0
+D t "Kshmr Synth Bass Loop 01 (075, Dm)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:12.800 i 16
+D m 1
+F "KSHMR Synth Bass Loop 03 (085, C#).wav" 997768 0 1773258282 0
+D t "Kshmr Synth Bass Loop 03 (085, C#)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:05.647 i 16
+D m 3
+F "KSHMR Synth Bass Loop 04 (090, D#).wav" 942424 0 1773258282 0
+D t "Kshmr Synth Bass Loop 04 (090, D#)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:05.333 i 16
+D m 4
+F "KSHMR Synth Bass Loop 05 (090, E Phrygian).wav" 1883232 0 1773258282 0
+D t "Kshmr Synth Bass Loop 05 (090, E Phrygian)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:10.666 i 16
+D m 5
+F "KSHMR Synth Bass Loop 06 (092, D).wav" 921970 0 1773258282 0
+D t "Kshmr Synth Bass Loop 06 (092, D)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:05.217 i 16
+D m 6
+F "KSHMR Synth Bass Loop 07 (092, F Phrygian).wav" 920392 0 1773258282 0
+D s 44100 n 2 l 0:05.217 i 16
+F "KSHMR Synth Bass Loop 08 (098, Gm).wav" 865624 0 1773258282 0
+D t "Kshmr Synth Bass Loop 07 (098, Gm)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:04.897 i 16
+D m 7
+F "KSHMR Synth Bass Loop 09 (100, D).wav" 848342 0 1773258282 0
+D t "Kshmr Synth Bass Loop 08 (100, D)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:04.800 i 16
+D m 8
+F "KSHMR Synth Bass Loop 10 (100, E Phrygian).wav" 848352 0 1773258282 0
+D t "Kshmr Synth Bass Loop 09 (100, E Phrygian)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:04.800 i 16
+D m 9
+F "KSHMR Synth Bass Loop 11 (100, E Phrygian).wav" 848356 0 1773258282 0
+D t "Kshmr Synth Bass Loop 10 (100, E Phrygian)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:04.800 i 16
+D m 10
+F "KSHMR Synth Bass Loop 12 (100, Em).wav" 848348 0 1773258282 0
+D t "Kshmr Synth Bass Loop 11 (100, Em)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:04.800 i 16
+D m 11
+F "KSHMR Synth Bass Loop 13 (102, Dm).wav" 1661864 0 1773258282 0
+D t "Kshmr Synth Bass Loop 12 (102, Dm)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:09.411 i 16
+D m 12
+F "KSHMR Synth Bass Loop 14 (105, Dm).wav" 1661864 0 1773258282 0
+D t "Kshmr Synth Bass Loop 13 (105, Dm)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:09.411 i 16
+D m 13
+F "KSHMR Synth Bass Loop 15 (110, A Phrygian).wav" 1541132 0 1773258282 0
+D t "Kshmr Synth Bass Loop 14 (110, A Phrygian)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:08.727 i 16
+D m 14
+F "KSHMR Synth Bass Loop 16 (110, A Phrygian).wav" 1541132 0 1773258286 0
+D t "Kshmr Synth Bass Loop 15 (110, A Phrygian)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:08.727 i 16
+D m 15
+F "KSHMR Synth Bass Loop 17 (110, Em).wav" 771372 0 1773258286 0
+D t "Kshmr Synth Bass Loop 16 (110, Em)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:04.363 i 16
+D m 16
+F "KSHMR Synth Bass Loop 18 (110, Em).wav" 1695068 0 1773258286 0
+D t "Kshmr Synth Bass Loop 17 (110, Em)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:09.600 i 16
+D m 17
+F "KSHMR Synth Bass Loop 19 (110, F Phrygian).wav" 1541132 0 1773258286 0
+D t "Kshmr Synth Bass Loop 18 (110, F Phrygian)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:08.727 i 16
+D m 18
+F "KSHMR Synth Bass Loop 20 (110, F Phrygian).wav" 1541132 0 1773258286 0
+D t "Kshmr Synth Bass Loop 19 (110, F Phrygian)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:08.727 i 16
+D m 19
+F "KSHMR Synth Bass Loop 21 (110, Fm).wav" 1541120 0 1773258286 0
+D t "Kshmr Synth Bass Loop 20 (110, Fm)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:08.727 i 16
+D m 20
+F "KSHMR Synth Bass Loop 22 (110, G).wav" 771374 0 1773258286 0
+D t "Kshmr Synth Bass Loop 21 (110, G)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:04.363 i 16
+D m 21
+F "KSHMR Synth Bass Loop 23 (110, G).wav" 1541118 0 1773258286 0
+D t "Kshmr Synth Bass Loop 22 (110, G)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:08.727 i 16
+D m 22
+F "KSHMR Synth Bass Loop 24 (110, Gm).wav" 386504 0 1773258286 0
+D t "Kshmr Synth Bass Loop 23 (110, Gm)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:02.181 i 16
+D m 23
+F "KSHMR Synth Bass Loop 25 (115, Em).wav" 1474188 0 1773258286 0
+D t "Kshmr Synth Bass Loop 24 (115, Em)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:08.347 i 16
+D m 24
+F "KSHMR Synth Bass Loop 26 (115, G Phrygian).wav" 1474192 0 1773258286 0
+D t "Kshmr Synth Bass Loop 25 (115, G Phrygian)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:08.347 i 16
+D m 25
+F "KSHMR Synth Bass Loop 27 (120, Gm).wav" 1412828 0 1773258286 0
+D t "Kshmr Synth Bass Loop 26 (120, Gm)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:08.000 i 16
+D m 26
+F "KSHMR Synth Bass Loop 28 (125, Atonal).wav" 679008 0 1773258286 0
+D t "Kshmr Synth Bass Loop 27 (125, Atonal)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.840 i 16
+D m 27
+F "KSHMR Synth Bass Loop 29 (125, E).wav" 679002 0 1773258286 0
+D t "Kshmr Synth Bass Loop 28 (125, E)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.840 i 16
+D m 28
+F "KSHMR Synth Bass Loop 30 (126, A).wav" 673626 0 1773259038 0
+D t "Kshmr Synth Bass Loop 29 (126, A)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.809 i 16
+D m 29
+F "KSHMR Synth Bass Loop 31 (128, Am).wav" 663128 0 1773259038 0
+D t "Kshmr Synth Bass Loop 30 (128, Am)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.750 i 16
+D m 30
+F "KSHMR Synth Bass Loop 32 (128, Am).wav" 663128 0 1773259038 0
+D t "Kshmr Synth Bass Loop 31 (128, Am)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.750 i 16
+D m 31
+F "KSHMR Synth Bass Loop 33 (128, G) - PSY.wav" 661546 0 1773259038 0
+D s 44100 n 2 l 0:03.750 i 16
+F "KSHMR Synth Bass Loop 34 (128, Gm).wav" 1324640 0 1773259038 0
+D t "Kshmr Synth Bass Loop 33 (128, Gm)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:07.500 i 16
+D m 33
+F "KSHMR Synth Bass Loop 35 (130, E).wav" 652950 0 1773259038 0
+D t "Kshmr Synth Bass Loop 34 (130, E)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.692 i 16
+D m 34
+F "KSHMR Synth Bass Loop 36 (135, F#) - Melbourne.wav" 313646 0 1773259038 0
+D s 44100 n 2 l 0:01.777 i 16
+F "KSHMR Synth Bass Loop 37 (138, D).wav" 615194 0 1773259038 0
+D t "Kshmr Synth Bass Loop 36 (138, D)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.478 i 16
+D m 36
+F "KSHMR Synth Bass Loop 38 (138, G).wav" 1228758 0 1773259038 0
+D t "Kshmr Synth Bass Loop 37 (138, G)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:06.956 i 16
+D m 37
+F "KSHMR Synth Bass Loop 39 (140, E).wav" 606426 0 1773259038 0
+D t "Kshmr Synth Bass Loop 38 (140, E)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.428 i 16
+D m 38
+F "KSHMR Synth Bass Loop 40 (140, F#).wav" 1211228 0 1773259038 0
+D t "Kshmr Synth Bass Loop 39 (140, F#)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:06.857 i 16
+D m 39
+F "KSHMR Synth Bass Loop 41 (145, Dm).wav" 1169520 0 1773259038 0
+D t "Kshmr Synth Bass Loop 40 (145, Dm)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:06.620 i 16
+D m 40
+F "KSHMR Synth Bass Loop 42 (145, E).wav" 585574 0 1773259038 0
+D t "Kshmr Synth Bass Loop 41 (145, E)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.310 i 16
+D m 41
+F "KSHMR Synth Bass Loop 43 (145, E).wav" 585574 0 1773259038 0
+D t "Kshmr Synth Bass Loop 42 (145, E)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.310 i 16
+D m 42
+F "KSHMR Synth Bass Loop 44 (146, E).wav" 581574 0 1773259038 0
+D t "Kshmr Synth Bass Loop 43 (146, E)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.287 i 16
+D m 43
+F "KSHMR Synth Bass Loop 45 (150, D).wav" 566106 0 1773259038 0
+D t "Kshmr Synth Bass Loop 44 (150, D)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.200 i 16
+D m 44
+F "KSHMR Synth Bass Loop 46 (150, D).wav" 1130586 0 1773259038 0
+D t "Kshmr Synth Bass Loop 45 (150, D)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:06.400 i 16
+D m 45
+F "KSHMR Synth Bass Loop 47 (150, E).wav" 283866 0 1773259038 0
+D t "Kshmr Synth Bass Loop 46 (150, E)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:01.600 i 16
+D m 46
+F "KSHMR Synth Bass Loop 48 (150, E).wav" 566106 0 1773259038 0
+D t "Kshmr Synth Bass Loop 47 (150, E)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.200 i 16
+D m 47
+F "KSHMR Synth Bass Loop 49 (150, Em).wav" 566108 0 1773259038 0
+D t "Kshmr Synth Bass Loop 48 (150, Em)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.200 i 16
+D m 48
+F "KSHMR Synth Bass Loop 50 (160, G).wav" 530826 0 1773259038 0
+D t "Kshmr Synth Bass Loop 49 (160, G)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:03.000 i 16
+D m 49
+F "KSHMR Synth Bass Loop 51 (170, D#).wav" 499700 0 1773259038 0
+D t "Kshmr Synth Bass Loop 50 (170, D#)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:02.823 i 16
+D m 50
+F "KSHMR Synth Bass Loop 52 (170, E).wav" 997770 0 1773259038 0
+D t "Kshmr Synth Bass Loop 51 (170, E)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:05.647 i 16
+D m 51
+F "KSHMR Synth Bass Loop 53 (170, Em).wav" 1993912 0 1773259038 0
+D t "Kshmr Synth Bass Loop 52 (170, Em)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:11.294 i 16
+D m 52
+F "KSHMR Synth Bass Loop 54 (175, C).wav" 485470 0 1773258164 0
+D t "Kshmr Synth Bass Loop 53 (175, C)" a Bass b Loops d Bass
+D s 44100 n 2 l 0:02.742 i 16
+D m 53

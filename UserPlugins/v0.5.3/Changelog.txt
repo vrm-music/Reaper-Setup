@@ -1,0 +1,191 @@
+v0.5.3
+https://youtu.be/wmejYeOlruw
+
+[NEW]
+
+- Category tab colors — right-click in Edit → Color to choose a preset or custom color. Subcategories inherit the color in search. Reset to default restores the theme color
+- Movable and resizable picker — drag the top handle to move (double-click to center) or the bottom-right corner to resize. Position and size are saved relative to the monitor
+- Drag plugins onto FX slots in the TCP or mixer to insert at a specific chain position. Supports empty FX slots in REAPER 7.75+
+- Drag-and-drop category reordering and nesting in Edit. Move categories before, after, or inside others. Subcategories can be moved or promoted to top-level with their plugins
+- Category hotkeys — 10 assignable action slots to open specific categories or subcategories. Assign via Edit → right-click → Hotkey slot, then bind in REAPER's Action List. Press again to close or another slot to switch. Assignments persist after renaming or reordering
+
+[IMPROVEMENTS]
+
+- Added padding to lists in category editors and Settings to prevent clipping
+- Instruments now insert at the start of the FX chain by default (configurable in Settings)
+- Adjustable scrollbar width for touchscreen use
+- Default picker size reduced to 70% of the screen; Reset to Defaults also centers it
+- Footer hints hide when the window is too narrow
+- Improved Auto theme colors for low-contrast REAPER themes
+- Clicking empty space returns focus to search
+- Drop a category below the list in Edit to move it to the end
+- Colored markers on category and subcategory headers in the plugin grid
+
+[FIXES]
+
+- Switching categories now resets the plugin grid scroll position
+- Fixed routing loss when inserting multitrack templates
+- Linux (KDE Plasma / Wayland): fixed keyboard focus on open and unwanted taskbar entry
+- Linux: fixed automatic screenshot capture when adding plugins
+
+v0.5.2
+
+[FIXES]
+- Fixed a REAPER crash when clicking "Rescan" in the plugin adding window.
+
+[IMPROVEMENTS]
+- Improved the window appearance on Windows. The window border now follows your theme instead of always using a gray color.
+
+[NEW]
+- Added automatic theme matching with your current REAPER theme.
+- Added a REAPER theme palette with draggable color swatches that can be dropped onto theme color parameters.
+- Added Brightness and Contrast controls for theme adjustment.
+
+v0.5.1
+
+[IMPROVEMENTS]
+
+- Removed the legacy "Edit Plugin Order..."
+- Newly inserted plugin windows now receive focus
+
+[FIXES]
+
+- Fixed plugin reordering after subcategory deletion (Note: If plugin ordering appears incorrect after deleting a subcategory, simply drag any plugin once to automatically repair the stored order data.)
+
+v0.5.0
+
+[NEW]
+
+- "Show plugin as" setting — choose how an inserted plugin appears: floating window (default), FX chain, or REAPER's own default
+- "Insert to selected tracks" — context menu item and Ctrl/Cmd+click on a plugin now insert it into every selected track at once
+- "Set image..." in the plugin context menu — pick a PNG/JPG and run it through the same blur-and-fit pipeline as screenshots; useful for FX chains and track templates that can't be screenshotted
+- Enter in the search field inserts the top match result and closes the picker
+
+[IMPROVEMENTS]
+
+- "Rescan" button in Add Plugin view re-reads installed FX, FX chains, and track templates without restarting REAPER
+- Multi-track .RTrackTemplate files now insert all tracks instead of silently dropping everything past the first
+- Removed the legacy "Edit Plugin Order..."
+
+[FIXES]
+
+- Fixed plugin sometimes landing on the wrong track when REAPER autosaved between the click and the insert
+- Fixed a rare REAPER crash when manually using Capture screenshot
+
+v0.4.2
+
+[NEW]
+
+- Subcategory dropdown on category tabs — tabs with subcategories now show a small chevron that opens a popup listing them; selecting a subcategory jumps the grid to its header
+- "Show categories on multiple rows" setting (enabled by default) — wraps category tabs across multiple rows instead of a single horizontally-scrollable strip
+
+[IMPROVEMENTS]
+
+- `!`-search now shows subcategories as "Parent > Child" so identically named subcategories under different parents are distinguishable
+- Rounded window corners on Windows 11, matching the native macOS look
+- Dropping a plugin onto a subcategory header pins it to the top of that subgroup
+
+[FIXES]
+
+- Fixed `!`-search subcategory selection — selecting a subcategory now correctly selects the parent and scrolls the grid to the subcategory header
+- Fixed category drag-and-drop reorder placing tabs at wrong positions when subcategories existed
+- Fixed cross-category plugin drops landing the dragged plugin to the right of the target — now the source takes the target's slot and the target shifts to the next position, regardless of drag direction
+
+v0.4.1
+
+[IMPROVEMENTS]
+
+- Subcategory names are now unique per parent, so Synths → Analog and Compressors → Analog can coexist
+
+[FIXES]
+
+- Fixed stale input state leaking between overlay sessions — most notably, pressing a key mid-drag could leave the picker "stuck", auto-inserting a plugin every time it was opened until REAPER was restarted; also fixes a rarer double-insert from a leftover click event
+
+v0.4.0
+https://www.youtube.com/watch?v=zxB5A20s_QU
+
+[NEW]
+
+- Subcategories support — nested grouping inside a parent category (2-level hierarchy)
+- Plugin rename — right-click → Rename, custom display name stored separately from the original
+- EasyMotion-style keyboard navigation — press ` in the search field to label visible plugins with letters; press a letter to insert the plugin
+
+[IMPROVEMENTS]
+
+- Rewritten search with fuzzy ranking — queries like "oz dy" match "Ozone Dynamics", typos are tolerated; exact, prefix, and substring matches are prioritized
+- Search results are now sorted purely by relevance, ignoring the active sort mode
+- Plugin ordering is now maintained per category for plugins assigned to multiple categories
+- Rounded drop-target highlight on plugin cards
+- Context menu reworked — split into "Remove from <subcategory>", "Remove from <category>", and "Remove plugin" for clear separation between unlinking and deletion
+- FX Chains now insert at the end of the track FX list instead of always landing at position 2
+- Newly created tracks by the picker are now automatically selected
+
+[FIXES]
+
+- Fixed a rare issue where plugins could be inserted into the wrong (or a newly created) track — target track is now captured at click time before focus changes
+- Fixed a rare issue where the shortcut could re-insert the last instrument instead of opening the picker — added a mouse-down guard that waits for all buttons to be released
+- Lowered minimum macOS version to 12.3 (previously 14.0), with fallbacks for older screen capture APIs
+
+v0.3.0
+https://www.youtube.com/watch?v=3UFyvPxbsNM
+
+[NEW]
+
+- Automatic screenshot capture when adding a plugin
+- Group by Category mode — plugins are grouped by categories with headers; 
+  scrollspy highlights the active category while scrolling, clicking a tab scrolls to the corresponding group
+- Portable installations support — data is now stored in <ResourcePath>/PluginPicker/ instead of AppData 
+  (migration is performed automatically)
+- Added Open Data Folder button in Settings
+- Multi-select categories — Ctrl+click on tabs to filter by multiple categories
+- Category tab reordering — Ctrl+Drag to change order with auto-scroll at edges
+- Drag & Drop onto items — plugins can be added to items as take FX, not only to tracks
+- Close (×) button in the top bar
+- Master Track support — insert plugins into the selected master track without drag & drop
+- Added "Reset to All category on reopen" setting (disabled by default)
+- macOS binaries are now signed and notarized — no need to remove quarantine
+
+[IMPROVEMENTS]
+
+- Improved performance of the plugin list in the Add Plugin menu — only visible items are rendered
+
+[FIXES]
+
+Windows:
+- Fixed an issue where keyboard input and UI could freeze when closing a plugin
+- Fixed screenshot bounds detection — window shadow is no longer included (Windows 10)
+
+macOS:
+- Fixed plugin screenshots with scaling (e.g. UAD)
+- Fixed an ImGUI issue where text input fields could lose focus
+
+
+v0.2.0
+https://www.youtube.com/watch?v=0hLRbw37a5g
+
+[NEW]
+
+- Added Settings interface (accessible via the Settings button)
+- Added theme manager with 9 built-in themes and support for custom themes
+- Added update manager — the plugin now notifies you when a new version is available
+- Added plugin sorting modes: Most Used, Recently Added, Alphabetical and Manual
+- In Manual mode, plugin order can be changed with Ctrl/CMD + Drag; a dedicated order manager is also available in Settings
+- Added category quick search using ! with instant selection via Enter
+- Added silent plugin insertion from the context menu without closing the picker
+- Added track template support — templates can be added to the picker and inserted as new tracks
+
+[IMPROVEMENTS]
+
+- The main screen now shows all plugins instead of only the last 50
+- When switching to a category, search now filters within that category
+- Plugin protocol prefixes (VST, VST3, etc.) are now removed from plugin names
+- Improved GUI layout — some buttons have been moved to more convenient positions
+- Added Unicode symbol support in plugin names
+- Optimized for large plugin collections — significantly reduced video memory usage
+
+[FIXES]
+
+- Fixed drag & drop issues — plugins now correctly insert into tracks and FX Chains without creating extra tracks
+- Fixed Retina / HiDPI scaling issues
+- Fixed global shortcut blocking issues on macOS
+- Fixed a crash when using many columns (10+)

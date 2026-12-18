@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Dam 01 0m"
+F "Dam 01 0m FOA.wav" 3974032 0 1784713166 0
+D t "Dam 01 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big concrete dam between mountains. Position on top. Dense early reflections followed by two staggered late echos. Ambisonics B-Format 1st order." d "Big concrete dam between mountains. Position on top. Dense early reflections followed by two staggered late echos. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:05.841 i 24 m 0
+D j "mime:image/jpeg offset:3365741 length:160272"
+F "Dam 01 0m HOA3.wav" 14068662 0 1784713121 0
+D t "Dam 01 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big concrete dam between mountains. Position on top. Dense early reflections followed by two staggered late echos. Ambisonics B-Format 3rd order, TOA." d "Big concrete dam between mountains. Position on top. Dense early reflections followed by two staggered late echos. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:05.841 i 24 m 0
+D j "mime:image/jpeg offset:13460255 length:160272"
+F "Dam 01 0m Quad.wav" 3973928 0 1784713167 0
+D t "Dam 01 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big concrete dam between mountains. Position on top. Dense early reflections followed by two staggered late echos. Quadrophonic 4.0." d "Big concrete dam between mountains. Position on top. Dense early reflections followed by two staggered late echos. Quadrophonic 4.0." s 48000
+D n 4 l 0:05.841 i 24 m 0
+D j "mime:image/jpeg offset:3365729 length:160272"
+F "Dam 01 0m Stereo.wav" 2291476 0 1784713168 0
+D t "Dam 01 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big concrete dam between mountains. Position on top. Dense early reflections followed by two staggered late echos. Stereo 2.0." d "Big concrete dam between mountains. Position on top. Dense early reflections followed by two staggered late echos. Stereo 2.0." s 48000
+D n 2 l 0:05.841 i 24 m 0
+D j "mime:image/jpeg offset:1683307 length:160272"

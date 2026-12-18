@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\City 04 50m"
+F "City 04 50m FOA.wav" 6119710 0 1784713225 0
+D t "City 04 50m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Empty street between town houses. Hard early reflection followed by a long diffuse tail. Ambisonics B-Format 1st order." d "Empty street between town houses. Hard early reflection followed by a long diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:09.671 i 24 m 0
+D j "mime:image/jpeg offset:5571461 length:143973"
+F "City 04 50m HOA3.wav" 22831572 0 1784713280 0
+D t "City 04 50m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Empty street between town houses. Hard early reflection followed by a long diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Empty street between town houses. Hard early reflection followed by a long diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:09.671 i 24 m 0
+D j "mime:image/jpeg offset:22283207 length:143973"
+F "City 04 50m Quad.wav" 6119606 0 1784713204 0
+D t "City 04 50m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Empty street between town houses. Hard early reflection followed by a long diffuse tail. Quadrophonic 4.0." d "Empty street between town houses. Hard early reflection followed by a long diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:09.671 i 24 m 0
+D j "mime:image/jpeg offset:5571449 length:143973"
+F "City 04 50m Stereo.wav" 3334282 0 1784713207 0
+D t "City 04 50m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Empty street between town houses. Hard early reflection followed by a long diffuse tail. Stereo 2.0." d "Empty street between town houses. Hard early reflection followed by a long diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:09.671 i 24 m 0
+D j "mime:image/jpeg offset:2786155 length:143973"

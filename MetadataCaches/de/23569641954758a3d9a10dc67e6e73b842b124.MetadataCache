@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Vocals\Vocal Tools\Crowd FX"
+F "KSHMR Crowd FX - Buzzer (D).wav" 1016438 0 1773258698 0
+D s 44100 n 2 l 0:05.761 i 16
+F "KSHMR Crowd FX - Cheering Loop Bright.wav" 742786 0 1773258698 0
+D s 44100 n 2 l 0:04.210 i 16
+F "KSHMR Crowd FX - Cheering Loop Dark.wav" 705646 0 1773258698 0
+D s 44100 n 2 l 0:04.000 i 16
+F "KSHMR Crowd FX - Claps 114BPM.wav" 742786 0 1773258698 0
+D s 44100 n 2 l 0:04.210 i 16
+F "KSHMR Crowd FX - Hey (F).wav" 970244 0 1773258698 0
+D s 44100 n 2 l 0:05.500 i 16
+F "KSHMR Crowd FX - Roar Long.wav" 2194330 0 1773258698 0
+D s 44100 n 2 l 0:12.439 i 16
+F "KSHMR Crowd FX - Roar Quick.wav" 647282 0 1773258698 0
+D t Goal! a "Crowd Roar 03" b Crowd d "Crowd Roar 03"
+D s 44100 n 2 l 0:03.660 i 16
+D m 3
+F "KSHMR Crowd FX - Whoa.wav" 1151782 0 1773258698 0
+D t Woah! a "Crowd Roar 05" b Crowd d "Crowd Roar 05"
+D s 44100 n 2 l 0:06.520 i 16
+D m 5

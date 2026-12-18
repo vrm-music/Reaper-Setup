@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Village River 02 10m"
+F "Village River 02 10m FOA.wav" 8707960 0 1784713280 0
+D t "Village River 02 10m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Multiple different shaped houses at the forested shore. Short early reflections with loud diffuse reverberation. Ambisonics B-Format 1st order." d "Multiple different shaped houses at the forested shore. Short early reflections with loud diffuse reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:14.213 i 24 m 0
+D j "mime:image/jpeg offset:8188106 length:136238"
+F "Village River 02 10m HOA3.wav" 33269648 0 1784713280 0
+D t "Village River 02 10m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Multiple different shaped houses at the forested shore. Short early reflections with loud diffuse reverberation. Ambisonics B-Format 3rd order, TOA." d "Multiple different shaped houses at the forested shore. Short early reflections with loud diffuse reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:14.213 i 24 m 0
+D j "mime:image/jpeg offset:32749688 length:136238"
+F "Village River 02 10m Quad.wav" 8707846 0 1784713252 0
+D t "Village River 02 10m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Multiple different shaped houses at the forested shore. Short early reflections with loud diffuse reverberation. Quadrophonic 4.0." d "Multiple different shaped houses at the forested shore. Short early reflections with loud diffuse reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:14.213 i 24 m 0
+D j "mime:image/jpeg offset:8188094 length:136238"
+F "Village River 02 10m Stereo.wav" 4614224 0 1784713281 0
+D t "Village River 02 10m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Multiple different shaped houses at the forested shore. Short early reflections with loud diffuse reverberation. Stereo 2.0." d "Multiple different shaped houses at the forested shore. Short early reflections with loud diffuse reverberation. Stereo 2.0." s 48000
+D n 2 l 0:14.213 i 24 m 0
+D j "mime:image/jpeg offset:4094494 length:136238"

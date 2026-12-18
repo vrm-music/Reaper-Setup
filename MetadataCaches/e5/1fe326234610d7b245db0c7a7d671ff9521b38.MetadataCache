@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Mountain 03 10m"
+F "Mountain 03 10m FOA.wav" 2059200 0 1784713007 0
+D t "Mountain 03 10m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through mountain range with grainy surface. Bright and smooth reverberation quickly fading. Ambisonics B-Format 1st order." d "Road through mountain range with grainy surface. Bright and smooth reverberation quickly fading. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:02.951 i 24 m 0
+D j "mime:image/jpeg offset:1700681 length:91938"
+F "Mountain 03 10m HOA3.wav" 7158678 0 1784713240 0
+D t "Mountain 03 10m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through mountain range with grainy surface. Bright and smooth reverberation quickly fading. Ambisonics B-Format 3rd order, TOA." d "Road through mountain range with grainy surface. Bright and smooth reverberation quickly fading. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:02.951 i 24 m 0
+D j "mime:image/jpeg offset:6800051 length:91938"
+F "Mountain 03 10m Quad.wav" 2059096 0 1784713007 0
+D t "Mountain 03 10m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through mountain range with grainy surface. Bright and smooth reverberation quickly fading. Quadrophonic 4.0." d "Road through mountain range with grainy surface. Bright and smooth reverberation quickly fading. Quadrophonic 4.0." s 48000
+D n 4 l 0:02.951 i 24 m 0
+D j "mime:image/jpeg offset:1700669 length:91938"
+F "Mountain 03 10m Stereo.wav" 1209168 0 1784713278 0
+D t "Mountain 03 10m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through mountain range with grainy surface. Bright and smooth reverberation quickly fading. Stereo 2.0." d "Road through mountain range with grainy surface. Bright and smooth reverberation quickly fading. Stereo 2.0." s 48000
+D n 2 l 0:02.951 i 24 m 0
+D j "mime:image/jpeg offset:850771 length:91938"

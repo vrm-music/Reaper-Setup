@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Town 01 0m"
+F "Town 01 0m FOA.wav" 2270048 0 1784713216 0
+D t "Town 01 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding alley. Subtle early reflections with bright and smooth reverberation. Ambisonics B-Format 1st order." d "Small alpine town by a lake, winding alley. Subtle early reflections with bright and smooth reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:02.843 i 24 m 0
+D j "mime:image/jpeg offset:1639018 length:166512"
+F "Town 01 0m HOA3.wav" 7184520 0 1784713279 0
+D t "Town 01 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding alley. Subtle early reflections with bright and smooth reverberation. Ambisonics B-Format 3rd order, TOA." d "Small alpine town by a lake, winding alley. Subtle early reflections with bright and smooth reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:02.843 i 24 m 0
+D j "mime:image/jpeg offset:6553384 length:166512"
+F "Town 01 0m Quad.wav" 2269934 0 1784713008 0
+D t "Town 01 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding alley. Subtle early reflections with bright and smooth reverberation. Quadrophonic 4.0." d "Small alpine town by a lake, winding alley. Subtle early reflections with bright and smooth reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:02.843 i 24 m 0
+D j "mime:image/jpeg offset:1639006 length:166512"
+F "Town 01 0m Stereo.wav" 1450848 0 1784713008 0
+D t "Town 01 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding alley. Subtle early reflections with bright and smooth reverberation. Stereo 2.0." d "Small alpine town by a lake, winding alley. Subtle early reflections with bright and smooth reverberation. Stereo 2.0." s 48000
+D n 2 l 0:02.843 i 24 m 0
+D j "mime:image/jpeg offset:819942 length:166512"

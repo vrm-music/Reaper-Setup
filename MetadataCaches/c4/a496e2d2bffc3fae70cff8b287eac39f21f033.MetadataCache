@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Village River 01 0m"
+F "Village River 01 0m FOA.wav" 5864348 0 1784713112 0
+D t "Village River 01 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Calm river with wooden cottages at the forested shore. Short early reflections followed by slightly delayed diffuse tail. Ambisonics B-Format 1st order." d "Calm river with wooden cottages at the forested shore. Short early reflections followed by slightly delayed diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:09.045 i 24 m 0
+D j "mime:image/jpeg offset:5211034 length:172444"
+F "Village River 01 0m HOA3.wav" 21494796 0 1784713280 0
+D t "Village River 01 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Calm river with wooden cottages at the forested shore. Short early reflections followed by slightly delayed diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Calm river with wooden cottages at the forested shore. Short early reflections followed by slightly delayed diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:09.045 i 24 m 0
+D j "mime:image/jpeg offset:20841376 length:172444"
+F "Village River 01 0m Quad.wav" 5864234 0 1784713127 0
+D t "Village River 01 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Calm river with wooden cottages at the forested shore. Short early reflections followed by slightly delayed diffuse tail. Quadrophonic 4.0." d "Calm river with wooden cottages at the forested shore. Short early reflections followed by slightly delayed diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:09.045 i 24 m 0
+D j "mime:image/jpeg offset:5211022 length:172444"
+F "Village River 01 0m Stereo.wav" 3259152 0 1784713128 0
+D t "Village River 01 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Calm river with wooden cottages at the forested shore. Short early reflections followed by slightly delayed diffuse tail. Stereo 2.0." d "Calm river with wooden cottages at the forested shore. Short early reflections followed by slightly delayed diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:09.045 i 24 m 0
+D j "mime:image/jpeg offset:2605962 length:172444"

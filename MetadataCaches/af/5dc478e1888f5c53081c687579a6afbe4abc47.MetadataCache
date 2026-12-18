@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Town 02 24m"
+F "Town 02 24m FOA.wav" 3914794 0 1784713278 0
+D t "Town 02 24m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, market square. Strongly diffused and bright reverberation. Ambisonics B-Format 1st order." d "Small alpine town by a lake, market square. Strongly diffused and bright reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.018 i 24 m 0
+D j "mime:image/jpeg offset:3467308 length:116159"
+F "Town 02 24m HOA3.wav" 14314196 0 1784713278 0
+D t "Town 02 24m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, market square. Strongly diffused and bright reverberation. Ambisonics B-Format 3rd order, TOA." d "Small alpine town by a lake, market square. Strongly diffused and bright reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.018 i 24 m 0
+D j "mime:image/jpeg offset:13866598 length:116159"
+F "Town 02 24m Quad.wav" 3914686 0 1784713179 0
+D t "Town 02 24m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, market square. Strongly diffused and bright reverberation. Quadrophonic 4.0." d "Small alpine town by a lake, market square. Strongly diffused and bright reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.018 i 24 m 0
+D j "mime:image/jpeg offset:3467296 length:116159"
+F "Town 02 24m Stereo.wav" 2181438 0 1784713179 0
+D t "Town 02 24m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, market square. Strongly diffused and bright reverberation. Stereo 2.0." d "Small alpine town by a lake, market square. Strongly diffused and bright reverberation. Stereo 2.0." s 48000
+D n 2 l 0:06.018 i 24 m 0
+D j "mime:image/jpeg offset:1734078 length:116159"

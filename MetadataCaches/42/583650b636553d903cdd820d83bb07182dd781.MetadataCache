@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Metropole 01 40m"
+F "Metropole 01 40m FOA.wav" 6974746 0 1784713283 0
+D t "Metropole 01 40m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Crossroads downtown surrounded by high buildings. Multiple very distant and strongly diffused echos. Ambisonics B-Format 1st order." d "Crossroads downtown surrounded by high buildings. Multiple very distant and strongly diffused echos. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:11.142 i 24 m 0
+D j "mime:image/jpeg offset:6418702 length:146031"
+F "Metropole 01 40m HOA3.wav" 26228276 0 1784713283 0
+D t "Metropole 01 40m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Crossroads downtown surrounded by high buildings. Multiple very distant and strongly diffused echos. Ambisonics B-Format 3rd order, TOA." d "Crossroads downtown surrounded by high buildings. Multiple very distant and strongly diffused echos. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:11.142 i 24 m 0
+D j "mime:image/jpeg offset:25672120 length:146031"
+F "Metropole 01 40m Quad.wav" 6974638 0 1784713279 0
+D t "Metropole 01 40m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Crossroads downtown surrounded by high buildings. Multiple very distant and strongly diffused echos. Quadrophonic 4.0." d "Crossroads downtown surrounded by high buildings. Multiple very distant and strongly diffused echos. Quadrophonic 4.0." s 48000
+D n 4 l 0:11.142 i 24 m 0
+D j "mime:image/jpeg offset:6418690 length:146031"
+F "Metropole 01 40m Stereo.wav" 3765702 0 1784713118 0
+D t "Metropole 01 40m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Crossroads downtown surrounded by high buildings. Multiple very distant and strongly diffused echos. Stereo 2.0." d "Crossroads downtown surrounded by high buildings. Multiple very distant and strongly diffused echos. Stereo 2.0." s 48000
+D n 2 l 0:11.142 i 24 m 0
+D j "mime:image/jpeg offset:3209784 length:146031"

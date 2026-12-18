@@ -1,0 +1,93 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Synths\SYNTH - Lo-Fi Loops"
+F "KSHMR Lo-Fi Loop 01 (75, C) - Chords.wav" 2257966 0 1773258759 0
+D s 44100 n 2 l 0:12.800 i 16
+F "KSHMR Lo-Fi Loop 01 (75, C) - Lead.wav" 2257966 0 1773258759 0
+D s 44100 n 2 l 0:12.800 i 16
+F "KSHMR Lo-Fi Loop 02 (75, D#) (Ultra Vibey).wav" 2260094 0 1773258759 0
+D t "Kshmr Lo-Fi Loop 02" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:12.803 i 16
+D m 2
+F "KSHMR Lo-Fi Loop 02 (75, D#).wav" 2260104 0 1773258759 0
+D t "Kshmr Lo-Fi Loop 02 (75, D#)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:12.803 i 16
+D m 2
+F "KSHMR Lo-Fi Loop 03 (80, Am).wav" 4235556 0 1773258195 0
+D t "Kshmr Lo-Fi Loop 03 (80, Am)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:24.001 i 16
+D m 3
+F "KSHMR Lo-Fi Loop 04 (82, Bm).wav" 2092944 0 1773258195 0
+D t "Kshmr Lo-Fi Loop 04 (82, Bm)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:11.855 i 16
+D m 4
+F "KSHMR Lo-Fi Loop 05 (84, A).wav" 2017622 0 1773258195 0
+D t "Kshmr Lo-Fi Loop 05 (84, A)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:11.428 i 16
+D m 5
+F "KSHMR Lo-Fi Loop 06 (84, G).wav" 2017622 0 1773258195 0
+D t "Kshmr Lo-Fi Loop 06 (84, G)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:11.428 i 16
+D m 6
+F "KSHMR Lo-Fi Loop 07 (85, C).wav" 1993906 0 1773258195 0
+D t "Kshmr Lo-Fi Loop 07 (85, C)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:11.294 i 16
+D m 7
+F "KSHMR Lo-Fi Loop 08 (85, D#m).wav" 3985944 0 1773258195 0
+D t "Kshmr Lo-Fi Loop 08 (85, D#M)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:22.586 i 16
+D m 8
+F "KSHMR Lo-Fi Loop 09 (85, Em).wav" 1993904 0 1773258040 0
+D t "Kshmr Lo-Fi Loop 09 (85, Em)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:11.294 i 16
+D m 9
+F "KSHMR Lo-Fi Loop 10 (85, Fm) (Ultra Vibey).wav" 1994398 0 1773258040 0
+D t "Kshmr Lo-Fi Loop 10" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:11.296 i 16
+D m 10
+F "KSHMR Lo-Fi Loop 10 (85, Fm).wav" 1993912 0 1773258040 0
+D t "Kshmr Lo-Fi Loop 10 (85, Fm)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:11.294 i 16
+D m 10
+F "KSHMR Lo-Fi Loop 11 (85, F#m).wav" 3985688 0 1773258040 0
+D t "Kshmr Lo-Fi Loop 11 (85, F#M)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:22.585 i 16
+D m 11
+F "KSHMR Lo-Fi Loop 12 (88, Dm) - Chords.wav" 1924410 0 1773258040 0
+D s 44100 n 2 l 0:10.909 i 16
+F "KSHMR Lo-Fi Loop 12 (88, Dm) - Lead.wav" 1924410 0 1773258040 0
+D s 44100 n 2 l 0:10.909 i 16
+F "KSHMR Lo-Fi Loop 13 (88, G#m) - Chords.wav" 1924410 0 1773258040 0
+D s 44100 n 2 l 0:10.909 i 16
+F "KSHMR Lo-Fi Loop 14 (88, G#m) - Lead.wav" 1924410 0 1773258361 0
+D s 44100 n 2 l 0:10.909 i 16
+F "KSHMR Lo-Fi Loop 15 (90, B).wav" 3764398 0 1773258361 0
+D t "Kshmr Lo-Fi Loop 15 (90, B)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:21.330 i 16
+D m 15
+F "KSHMR Lo-Fi Loop 16 (90, Fm) - Chords.wav" 1881646 0 1773258361 0
+D s 44100 n 2 l 0:10.666 i 16
+F "KSHMR Lo-Fi Loop 17 (90, Fm) - Lead.wav" 1881646 0 1773258361 0
+D s 44100 n 2 l 0:10.666 i 16
+F "KSHMR Lo-Fi Loop 18 (91, C).wav" 1862550 0 1773258361 0
+D t "Kshmr Lo-Fi Loop 18 (91, C)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:10.549 i 16
+D m 18
+F "KSHMR Lo-Fi Loop 19 (100, Dm).wav" 1694804 0 1773258361 0
+D t "Kshmr Lo-Fi Loop 19 (100, Dm)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:09.598 i 16
+D m 19
+F "KSHMR Lo-Fi Loop 20 (110, C).wav" 3080566 0 1773258361 0
+D t "Kshmr Lo-Fi Loop 20 (110, C)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:17.454 i 16
+D m 20
+F "KSHMR Lo-Fi Loop 21 (128, C).wav" 1324628 0 1773258361 0
+D t "Kshmr Lo-Fi Loop 21 (128, C)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:07.500 i 16
+D m 21
+F "KSHMR Lo-Fi Loop 22 (130, Cm).wav" 1304276 0 1773258283 0
+D t "Kshmr Lo-Fi Loop 22 (130, Cm)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:07.384 i 16
+D m 22
+F "KSHMR Lo-Fi Loop 23 (140, Fm).wav" 2420828 0 1773258283 0
+D t "Kshmr Lo-Fi Loop 23 (140, Fm)" a Synth b "Lo-Fi Loops" d Synth
+D s 44100 n 2 l 0:13.714 i 16
+D m 23

@@ -1,0 +1,29 @@
+C10018 "D:\samples\ADSR Label Sampler\Unmute Free Orchestral Mini Pack\VIOLON PIZZ AND STACC"
+F "100 Bpm - Arabic Desert Chords _A.wav" 3812042 0 1748958882 0
+D s 44100 n 2 l 0:14.406 i 24
+F "119 Bpm - Long Pizz Chords_F#min.mid" 580 0 1748958882 0
+D t "AAS Lounge Lizard 3 1" p 118.9999 n 1 l 0:15.489
+F "119 Bpm - Long Pizz Chords_F#min.wav" 4804390 0 1748958882 0
+D p 118.965608 s 44100 n 2 l 0:18.156
+D i 24
+F "140 Bpm - Stacc Violons Progression_A#min.mid" 1071 0 1748958882 0
+D t "sforzando #2 1" p 140.0001 n 1 l 0:16.005
+F "140 Bpm - Stacc Violons Progression_A#min.wav" 4083760 0 1748958882 0
+D p 139.959477 s 44100 n 2 l 0:15.433
+D i 24
+F "140 Bpm - Violons Stacc 1_A#.mid" 1055 0 1748958883 0
+D t "sforzando #2 1" p 140.0001 n 1 l 0:15.697
+F "140 Bpm - Violons Stacc 1_A#.wav" 3970360 0 1748958883 0
+D p 139.958319 s 44100 n 2 l 0:15.004
+D i 24
+F "150 Bpm - Halloween Party Pizz_ Amin.mid" 604 0 1748958883 0
+D t "sforzando 1" p 150 n 1 l 0:16.656
+F "150 Bpm - Halloween Party Pizz_ Amin.wav" 4023170 0 1748958883 0
+D s 44100 n 2 l 0:15.204 i 24
+F "150 Bpm - Speed Arp Progression_Amin.mid" 877 0 1748958883 0
+D t "sforzando 1" p 150 n 1 l 0:17.197
+F "150 Bpm - Speed Arp Progression_Amin.wav" 4234850 0 1748958884 0
+D s 44100 n 2 l 0:16.004 i 24
+F "80 Bpm - Violon Sampling_Bmin.wav" 1589848 0 1748958884 0
+D p 79.895827 s 44100 n 2 l 0:06.007
+D i 24

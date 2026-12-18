@@ -1,0 +1,13 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Pop\KSHMR Pop SS - Guitar Boys (90, C)"
+F "KSHMR Pop SS - Guitar Boys (90, C) - Guitar.mid" 700 0 1773258101 0
+D n 1 l 0:16.000
+F "KSHMR Pop SS - Guitar Boys (90, C) - Guitar.wav" 3764794 0 1773258903 0
+D t "Kshmr Ss2 90 Guitar Boys Guitar Chords C" a Pop b "Guitar Boys (90, C)" d Pop
+D s 44100 n 2 l 0:21.333 i 16
+D m 90
+F "KSHMR Pop SS - Guitar Boys (90, C) - Melody.mid" 639 0 1773258903 0
+D n 1 l 0:15.505
+F "KSHMR Pop SS - Guitar Boys (90, C) - Melody.wav" 3764794 0 1773258903 0
+D t "Kshmr Ss2 90 Guitar Boys Guitar Melody C" a Pop b "Guitar Boys (90, C)" d Pop
+D s 44100 n 2 l 0:21.333 i 16
+D m 90

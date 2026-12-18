@@ -1,0 +1,32 @@
+; ============================================
+; SIMPLE OUTPUT KEYMAP
+; Format: <midi_note> <articulation_name>
+; Minimal articulations to demonstrate fallback
+; ============================================
+
+; ==================== KICK ====================
+36 Kick
+
+; ==================== SNARE ====================
+38 Snare
+
+; ==================== HI-HAT ====================
+42 Hi-Hat Closed
+44 Hi-Hat Open
+45 Hi-Hat Pedal
+
+; ==================== TOMS ====================
+41 Tom Low
+45 Tom Mid
+48 Tom High
+43 Floor Tom
+
+; ==================== CYMBALS ====================
+49 Crash Left
+51 Crash Right
+55 Ride
+57 Ride Bell
+56 China
+
+; ==================== PERC ====================
+75 Perc

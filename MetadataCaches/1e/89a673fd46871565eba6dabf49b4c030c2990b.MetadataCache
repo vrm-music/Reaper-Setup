@@ -1,0 +1,33 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Synths\BASS - Shots\Slap House"
+F "KSHMR Slap House Bass 01 (A).wav" 183300 0 1773258164 0
+D t "Kshmr Slap House Bass 01 (A)" a Bass b "Slap House" d Bass
+D s 44100 n 2 l 0:01.029 i 16
+D m 1
+F "KSHMR Slap House Bass 02 (D).wav" 183064 0 1773258164 0
+D t "Kshmr Slap House Bass 02 (D)" a Bass b "Slap House" d Bass
+D s 44100 n 2 l 0:01.028 i 16
+D m 2
+F "KSHMR Slap House Bass 03 (D#).wav" 170940 0 1773258164 0
+D t "Kshmr Slap House Bass 03 (D#)" a Bass b "Slap House" d Bass
+D s 44100 n 2 l 0:00.959 i 16
+D m 3
+F "KSHMR Slap House Bass 04 (E).wav" 190684 0 1773258164 0
+D t "Kshmr Slap House Bass 04 (E)" a Bass b "Slap House" d Bass
+D s 44100 n 2 l 0:01.071 i 16
+D m 4
+F "KSHMR Slap House Bass 05 (F).wav" 169744 0 1773258164 0
+D t "Kshmr Slap House Bass 05 (F)" a Bass b "Slap House" d Bass
+D s 44100 n 2 l 0:00.953 i 16
+D m 5
+F "KSHMR Slap House Bass 06 (G).wav" 192108 0 1773258164 0
+D t "Kshmr Slap House Bass 06 (G)" a Bass b "Slap House" d Bass
+D s 44100 n 2 l 0:01.079 i 16
+D m 6
+F "KSHMR Slap House Bass 07 (D#) - Reverse.wav" 190486 0 1773258164 0
+D s 44100 n 2 l 0:01.079 i 16
+F "KSHMR Slap House Bass 08 (E) - Reverse.wav" 176574 0 1773258164 0
+D s 44100 n 2 l 0:01.000 i 16
+F "KSHMR Slap House Bass 09 (F) - Reverse.wav" 205294 0 1773258164 0
+D s 44100 n 2 l 0:01.163 i 16
+F "KSHMR Slap House Bass 10 (F) - Reverse.wav" 176738 0 1773258164 0
+D s 44100 n 2 l 0:01.001 i 16

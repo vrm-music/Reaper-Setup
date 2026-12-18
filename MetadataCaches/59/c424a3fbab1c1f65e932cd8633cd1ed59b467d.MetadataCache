@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Fortress 05 0m"
+F "Fortress 05 0m FOA.wav" 2235360 0 1784712968 0
+D t "Fortress 05 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small closed medieval courtyard in a stone fortress. Strongly diffused, bright and very smooth reverberation. Ambisonics B-Format 1st order." d "Small closed medieval courtyard in a stone fortress. Strongly diffused, bright and very smooth reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:02.910 i 24 m 0
+D j "mime:image/jpeg offset:1677521 length:146711"
+F "Fortress 05 0m HOA3.wav" 7265316 0 1784713295 0
+D t "Fortress 05 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small closed medieval courtyard in a stone fortress. Strongly diffused, bright and very smooth reverberation. Ambisonics B-Format 3rd order, TOA." d "Small closed medieval courtyard in a stone fortress. Strongly diffused, bright and very smooth reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:02.910 i 24 m 0
+D j "mime:image/jpeg offset:6707375 length:146711"
+F "Fortress 05 0m Quad.wav" 2235242 0 1784712993 0
+D t "Fortress 05 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small closed medieval courtyard in a stone fortress. Strongly diffused, bright and very smooth reverberation. Quadrophonic 4.0." d "Small closed medieval courtyard in a stone fortress. Strongly diffused, bright and very smooth reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:02.910 i 24 m 0
+D j "mime:image/jpeg offset:1677509 length:146711"
+F "Fortress 05 0m Stereo.wav" 1396908 0 1784712994 0
+D t "Fortress 05 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small closed medieval courtyard in a stone fortress. Strongly diffused, bright and very smooth reverberation. Stereo 2.0." d "Small closed medieval courtyard in a stone fortress. Strongly diffused, bright and very smooth reverberation. Stereo 2.0." s 48000
+D n 2 l 0:02.910 i 24 m 0
+D j "mime:image/jpeg offset:839197 length:146711"

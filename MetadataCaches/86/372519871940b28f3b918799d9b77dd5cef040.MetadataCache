@@ -1,0 +1,102 @@
+C10018 "D:\samples\Cymatics - CHAOS Beta Pack (MIDI + Stems)\MIDI"
+F "Cymatics - Alive - 150 BPM F Min.mid" 435 0 1593198362 0
+D n 1 l 0:16.005
+F "Cymatics - Angels - 147 BPM G Min.mid" 296 0 1595699094 0
+D t "Cymatics - Angels - 147 BPM G Min" n 1 l 0:08.005
+F "Cymatics - Aquamarine - 160 BPM C Min (MoogOne+SubPhatty).mid" 398 0 1596058397 0
+D t "Cymatics - Aquamarine - 160 BPM B Min (MoogOne+SubPhatty)" n 1 l 0:16.005
+F "Cymatics - Ares - 118 BPM D Min.mid" 232 0 1595629463 0
+D t "Cymatics - Orchestral Loop - Ares - 118 BPM D Min" n 1 l 0:04.005
+F "Cymatics - Around The World - 87 BPM D# Min.mid" 239 0 1595630547 0
+D t "Cymatics - R&B Loop - Around The World - 87 BPM B Min" n 1 l 0:04.005
+F "Cymatics - Bae - 110 BPM E Min.mid" 224 0 1595630556 0
+D t "Cymatics - R&B Loop - Bae - 110 BPM E Min" n 1 l 0:16.021
+F "Cymatics - Balaclava - 143 BPM C# Min.mid" 215 0 1595953602 0
+D n 1 l 0:16.005
+F "Cymatics - Blue Faces - 101 BPM D Min.mid" 438 0 1595710263 0
+D t "Cymatics - Blue Faces - 101 BPM A Min" n 1 l 0:08.005
+F "Cymatics - Bone To Pick - 151 BPM C Min.mid" 764 0 1595979642 0
+D t "Cymatics - Bone To Pick - 151 B" d "Yamaha Grand Piano" p 151 k Cm
+D n 1 l 1:52.501
+F "Cymatics - Broken Record - 85 BPM A Min.mid" 551 0 1596060342 0
+D n 1 l 0:08.005
+F "Cymatics - Can't Die - 142 BPM D# Min.mid" 911 0 1595964278 0
+D n 1 l 0:16.005
+F "Cymatics - Code Of Honor - 150 BPM C# Min.mid" 550 0 1596058873 0
+D t "Cymatics - Code Of Honor - 150 BPM C# Min" n 1 l 0:32.005
+F "Cymatics - Cult - 127 BPM D Min.mid" 622 0 1595699462 0
+D t "Cymatics - Cult - 127 BPM D Min" n 1 l 0:08.005
+F "Cymatics - Cyprus - 110 BPM G Min.mid" 256 0 1596060923 0
+D t "Cymatics - Cyprus - 110 BPM G Min" n 1 l 0:08.005
+F "Cymatics - Dead Inside - 110 BPM G# Min.mid" 1231 0 1596067224 0
+D n 1 l 0:16.005
+F "Cymatics - Deep End - 126 BPM C Phrygian.mid" 449 0 1595623760 0
+D t "Cymatics - Dark Loop - Deep End - 126 BPM C Phrygian" n 1 l 0:16.005
+F "Cymatics - Desires - 97 BPM G Min.mid" 256 0 1595630603 0
+D t "Cymatics - R&B Loop - Desires - 97 BPM D# Min" n 1 l 0:04.005
+F "Cymatics - Different - 130 BPM A# Min.mid" 875 0 1595623797 0
+D t "Cymatics - Dark Loop - Different - 130 BPM A# Min" n 1 l 0:32.005
+F "Cymatics - Domination - 155 BPM F Min.mid" 1295 0 1596064318 0
+D n 1 l 0:15.755
+F "Cymatics - Dope - 95 BPM D# Min.mid" 550 0 1595710433 0
+D t "Cymatics - Dope - 95 BPM D# Min" n 1 l 0:08.005
+F "Cymatics - Dreamland - 90 BPM G# Maj.mid" 743 0 1595946979 0
+D n 1 l 0:08.005
+F "Cymatics - Dystopia - 95 BPM A Min (MTRON+OB6).mid" 695 0 1595776906 0
+D n 1 l 0:16.005
+F "Cymatics - Good Vibes - 148 BPM G# Min.mid" 414 0 1595627845 0
+D t "Cymatics - Nostalgic Loop - Good Vibes - 148 BPM E Min" n 1 l 0:08.005
+F "Cymatics - Green Fields - 140 BPM C Maj.mid" 229 0 1595862588 0
+D t "Cymatics - Green Fields - 140BPM C Maj" n 1 l 0:07.630
+F "Cymatics - Hands Down - 130 BPM C# Min.mid" 910 0 1596060182 0
+D t "Cymatics - Hands Down - 130 BPM" n 1 l 0:16.000
+F "Cymatics - Hearteater - 148 BPM A# Min.mid" 370 0 1595627866 0
+D t "Cymatics - Nostalgic Loop - Hearteater - 148 BPM A# Min" n 1 l 0:08.005
+F "Cymatics - High Ground - 144 BPM E Min.mid" 250 0 1595624831 0
+D t "Cymatics - Dark Loop - High Ground - 144 BPM G# Min" n 1 l 0:08.005
+F "Cymatics - Holy Lands - 164 BPM A Min.mid" 228 0 1595862614 0
+D t "Cymatics - Holy Lands - 164 BPM A Min" n 1 l 0:04.005
+F "Cymatics - Horoscopes - 164 BPM B Min (MoogOne).mid" 612 0 1596058653 0
+D t "Cymatics - Horoscopes - 164 BPM B Min (MoogOne)" n 1 l 0:15.990
+F "Cymatics - Istanbul - 104 BPM A Maj.mid" 3155 0 1595700453 0
+D t "Cymatics - Instanbul - 104 BPM A Maj" n 1 l 0:31.974
+F "Cymatics - Kaleidoscope - 140 BPM C# Min (ARP2600+OB6+P6).mid" 551 0 1595898461 0
+D n 1 l 0:16.005
+F "Cymatics - Life - 132 BPM F Min.mid" 440 0 1596060259 0
+D t "Cymatics - Life - 132 BPM F Min" n 1 l 0:08.005
+F "Cymatics - Lotus - 74 BPM C Maj.mid" 257 0 1595772543 0
+D n 1 l 0:08.005
+F "Cymatics - Manifest - 140 BPM A Min (OB6+P6).mid" 687 0 1595899880 0
+D n 1 l 0:15.880
+F "Cymatics - Merciless - 140 BPM D Min.mid" 607 0 1596059194 0
+D t "Cymatics - Merciless - 140 BPM D Min" n 1 l 0:16.005
+F "Cymatics - Neptune - 120 BPM C# Minor.mid" 1674 0 1595864715 0
+D t "Cymatics - Neptune - 120 BPM C# Minor" n 1 l 0:48.005
+F "Cymatics - Origins - 120 BPM D Min.mid" 2243 0 1595701001 0
+D t "Cymatics - Origins - 120 BPM A Min" n 1 l 0:32.005
+F "Cymatics - Oxytocine - 110 BPM D# Min.mid" 267 0 1595630792 0
+D t "Cymatics - R&B Loop - Oxytocine - 110 BPM D# Min" n 1 l 0:08.005
+F "Cymatics - Paranoia - 144 BPM F# Min.mid" 847 0 1595625088 0
+D t "Cymatics - Dark Loop - Paranoia - 144 BPM F# Min" n 1 l 0:31.755
+F "Cymatics - Rome - 143 BPM C# Min.mid" 393 0 1595629897 0
+D t "Cymatics - Orchestral Loop - Rome - 143 BPM C# Min Strings" n 1 l 0:08.005
+F "Cymatics - Santa Monica - 107 BPM G Min.mid" 535 0 1595710583 0
+D t "Cymatics - Santa Monica - 107 BPM G Min" n 1 l 0:08.005
+F "Cymatics - Soul Food - 86 BPM D# Maj.mid" 692 0 1595626873 0
+D t "Cymatics - Classic Loop - Soul Food - 86 BPM D# Maj" n 1 l 0:07.708
+F "Cymatics - Space Party - 150 BPM E Min.mid" 536 0 1594053400 0
+D n 1 l 0:08.005
+F "Cymatics - Sucker Punch - 143 BPM C Min.mid" 257 0 1595864790 0
+D t "Cymatics - Sucker Punch - 143 BPM C Min" n 1 l 0:08.005
+F "Cymatics - Tantra - 145 BPM G# Min.mid" 767 0 1596077068 0
+D n 1 l 0:16.005
+F "Cymatics - Twilight Zone - 140 BPM E Min.mid" 307 0 1596124001 0
+D t "Cymatics - Twilight Zone - 140 BPM E Min" n 1 l 0:08.005
+F "Cymatics - Voices In My Head - 136 BPM G# Min.mid" 2364 0 1596060165 0
+D t "Cymatics - Voices In My Head - 136 BPM G# Min" n 1 l 0:16.005
+F "Cymatics - Void - 120 BPM F Min.mid" 274 0 1595873374 0
+D t "Cymatics - Void - 120 BPM F Min" n 1 l 0:08.005
+F "Cymatics - Vortex - 80 BPM C# Min.mid" 289 0 1595697169 0
+D n 1 l 0:08.005
+F "Cymatics - Waveracer - 158 BPM A# Min.mid" 358 0 1595862887 0
+D t "Cymatics - Waveracer - 158 BPM A# Min" n 1 l 0:08.005

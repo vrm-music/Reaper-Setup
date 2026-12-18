@@ -1,0 +1,20 @@
+C10018 E:\REAPER\samples\foley
+F 181161__martian__motorbike-hornet-600-onboardclip-0005n3f.wav 13603306 0 1784717898 0
+D s 48000 n 1 l 2:21.658 i 16
+F 211668__sclolex__kawasakizx6rstart.wav 3243308 0 1784721162 0
+D s 48000 n 2 l 0:16.892 i 16
+F 541921__didi0508__bike-helmet-visor.wav 15603802 0 1784728720 0
+D y 2020-11-02 s 48000 n 2 l 0:54.177
+D i 24
+F 541922__didi0508__bike-helmet-fastener.wav 5180566 0 1784726959 0
+D y 2020-11-02 s 48000 n 2 l 0:17.985
+D i 24
+F 641223__alexanderche__bike-ignition-start-idle-working-rev-bmw-f800gs.wav 61761152 0 1784719970 0
+D s 48000 n 2 l 3:34.440 i 24
+F 737778__vrymaa__motorcycle-benelli.wav 3908420 0 1784721024 0
+D t "Motorcycle Start - Benelli" a "Paul Couture" s 48000 n 1
+D l 0:40.710 i 16
+F 790044__ishaanbidaye01__drinking-water.mp3 143002 0 1784719425 0
+D s 44100 n 2 l 0:05.848 i 196k
+F "ceiling fan.wav" 1425454 0 1784715470 0
+D s 44100 n 1 l 0:16.161 i 16

@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Vocals\Ethnic and World\Vintage"
+F "KSHMR Vintage Vocal Melody 01 (90, Fm).wav" 3764878 0 1773258148 0
+D t "Kshmr Vintage Vocal Melody 01 (90, Fm)" a "Ethnic And World" b Vintage d "Ethnic And World"
+D s 44100 n 2 l 0:21.333 i 16
+D m 1
+F "KSHMR Vintage Vocal Melody 02 (90, Fm).wav" 1883278 0 1773258749 0
+D t "Kshmr Vintage Vocal Melody 02 (90, Fm)" a "Ethnic And World" b Vintage d "Ethnic And World"
+D s 44100 n 2 l 0:10.666 i 16
+D m 2
+F "KSHMR Vintage Vocal Melody 03 (100, Cm).wav" 1695118 0 1773258749 0
+D t "Kshmr Vintage Vocal Melody 03 (100, Cm)" a "Ethnic And World" b Vintage d "Ethnic And World"
+D s 44100 n 2 l 0:09.600 i 16
+D m 3
+F "KSHMR Vintage Vocal Melody 04 (125, Em).wav" 1356428 0 1773258749 0
+D t "Kshmr Vintage Vocal Loop 02 (125, Em)" a "Ethnic And World" b Vintage d "Ethnic And World"
+D s 44100 n 2 l 0:07.680 i 16
+D m 2
+F "KSHMR Vintage Vocal Melody 05 (125, Em).wav" 1356428 0 1773258749 0
+D t "Kshmr Vintage Vocal Loop 01 (125, Em)" a "Ethnic And World" b Vintage d "Ethnic And World"
+D s 44100 n 2 l 0:07.680 i 16
+D m 1

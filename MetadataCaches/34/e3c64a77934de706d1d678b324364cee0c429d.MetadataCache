@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Forest Dense Short 0m"
+F "Forest Dense Short 0m FOA.wav" 1807180 0 1784713209 0
+D t "Forest Dense Short 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Dense forest with thick foliage close by. Soft moving diffused tail quickly fading into distance. Ambisonics B-Format 1st order." d "Dense forest with thick foliage close by. Soft moving diffused tail quickly fading into distance. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:01.860 i 24 m 0
+D j "mime:image/jpeg offset:1072464 length:194595"
+F "Forest Dense Short 0m HOA3.wav" 5021982 0 1784713179 0
+D t "Forest Dense Short 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Dense forest with thick foliage close by. Soft moving diffused tail quickly fading into distance. Ambisonics B-Format 3rd order, TOA." d "Dense forest with thick foliage close by. Soft moving diffused tail quickly fading into distance. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:01.860 i 24 m 0
+D j "mime:image/jpeg offset:4287162 length:194595"
+F "Forest Dense Short 0m Quad.wav" 1807064 0 1784713209 0
+D t "Forest Dense Short 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Dense forest with thick foliage close by. Soft moving diffused tail quickly fading into distance. Quadrophonic 4.0." d "Dense forest with thick foliage close by. Soft moving diffused tail quickly fading into distance. Quadrophonic 4.0." s 48000
+D n 4 l 0:01.860 i 24 m 0
+D j "mime:image/jpeg offset:1072452 length:194595"
+F "Forest Dense Short 0m Stereo.wav" 1271256 0 1784713209 0
+D t "Forest Dense Short 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Dense forest with thick foliage close by. Soft moving diffused tail quickly fading into distance. Stereo 2.0." d "Dense forest with thick foliage close by. Soft moving diffused tail quickly fading into distance. Stereo 2.0." s 48000
+D n 2 l 0:01.860 i 24 m 0
+D j "mime:image/jpeg offset:536666 length:194595"

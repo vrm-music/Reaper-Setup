@@ -1,0 +1,65 @@
+C10018 "D:\Music\Production\REAPER Media\SWS\Media"
+F 02-260519_2142.wav 6395262 0 1779207209 0
+D y 2026-05-19 s 44100 n 1 l 0:48.333
+D i 24
+F 02-260519_2202-glued.wav 1216046 0 1779208355 0
+D y 2026-05-19 s 44100 n 1 r 0:36.000
+D l 0:09.166 i 24
+F 02-260519_2309.wav 15087102 0 1779212493 0
+D y 2026-05-19 s 44100 n 1 r 46:04.800
+D l 1:54.031 i 24
+F 02-260520_1229.wav 2826942 0 1779260422 0
+D y 2026-05-20 s 44100 n 1 r 0:45.714
+D l 0:21.362 i 24
+F 02-260521_2327.wav 7858020 0 1779386313 0
+D y 2026-05-21 s 44100 n 1 r 1:09.545
+D l 0:59.390 i 24
+F 02-260521_2333.wav 3573732 0 1779386636 0
+D y 2026-05-21 s 44100 n 1 r 2:02.727
+D l 0:27.007 i 24
+F 02-260522_0003.wav 3687282 0 1779388434 0
+D y 2026-05-22 s 44100 n 1 r 2:01.363
+D l 0:27.865 i 24
+F "Besitos - Pierce The Veil.flac" 35929263 0 1771532150 0
+D t Besitos a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 4:24.657
+D i 16 m 1
+F "Caraphernelia - Pierce The Veil.flac" 35181182 0 1771532274 0
+D t Caraphernelia a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 4:28.480
+D i 16 m 4
+F "Disasterology - Pierce The Veil.flac" 27902503 0 1771532437 0
+D t Disasterology a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 3:26.933
+D i 16 m 10
+F "Fast Times at Clairemont High - Pierce The Veil.flac" 31861066 0 1771532302 0
+D t "Fast Times at Clairemont High" a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 4:01.666
+D i 16 m 5
+F "I Don't Care If You're Contagious - Pierce The Veil.flac" 28319840 0 1771532410 0
+D t "I Don't Care If You're Contagious" a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 3:25.315
+D i 16 m 9
+F "Million Dollar Houses (The Painter) - Pierce The Veil.flac" 31239815 0 1771532484 0
+D t "Million Dollar Houses (The Painter)" a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 4:01.400
+D i 16 m 11
+F "Southern Constellations - Pierce The Veil.flac" 5995838 0 1771532167 0
+D t "Southern Constellations" a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 1:05.197
+D i 16 m 2
+F "SWS_freeze_Kontakt Portable.wav" 4057944 0 1779209119 0
+D y 2026-05-19 s 44100 n 2 r 0:34.666
+D l 0:11.500 i 32
+F "The Boy Who Could Fly - Pierce The Veil.flac" 38985831 0 1771532217 0
+D t "The Boy Who Could Fly" a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 5:07.786
+D i 16 m 3
+F "The New National Anthem - Pierce The Veil.flac" 29869210 0 1771532330 0
+D t "The New National Anthem" a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 3:59.573
+D i 16 m 6
+F "The Sky Under the Sea - Pierce The Veil.flac" 34210915 0 1771532516 0
+D t "The Sky Under the Sea" a "Pierce The Veil" b "Selfish Machines" y 2010-06-21
+D d https://github.com/afkarxyz/SpotiFLAC s 44100 n 2 l 4:34.878
+D i 16 m 12

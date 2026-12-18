@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Canyon 01 Echo 170m"
+F "Canyon 01 Echo 170m FOA.wav" 6691722 0 1784713272 0
+D t "Canyon 01 Echo 170m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large canyon with plateaus and steep cliffs. One loud muffled echo with long diffuse tail. Ambisonics B-Format 1st order." d "Large canyon with plateaus and steep cliffs. One loud muffled echo with long diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:10.483 i 24 m 0
+D j "mime:image/jpeg offset:6039159 length:172266"
+F "Canyon 01 Echo 170m HOA3.wav" 24806638 0 1784713178 0
+D t "Canyon 01 Echo 170m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large canyon with plateaus and steep cliffs. One loud muffled echo with long diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Large canyon with plateaus and steep cliffs. One loud muffled echo with long diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:10.483 i 24 m 0
+D j "mime:image/jpeg offset:24153969 length:172266"
+F "Canyon 01 Echo 170m Quad.wav" 6691608 0 1784713273 0
+D t "Canyon 01 Echo 170m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large canyon with plateaus and steep cliffs. One loud muffled echo with long diffuse tail. Quadrophonic 4.0." d "Large canyon with plateaus and steep cliffs. One loud muffled echo with long diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:10.483 i 24 m 0
+D j "mime:image/jpeg offset:6039147 length:172266"
+F "Canyon 01 Echo 170m Stereo.wav" 3672448 0 1784713075 0
+D t "Canyon 01 Echo 170m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large canyon with plateaus and steep cliffs. One loud muffled echo with long diffuse tail. Stereo 2.0." d "Large canyon with plateaus and steep cliffs. One loud muffled echo with long diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:10.483 i 24 m 0
+D j "mime:image/jpeg offset:3020009 length:172266"

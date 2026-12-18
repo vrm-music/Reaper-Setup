@@ -1,0 +1,23 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Retro\KSHMR Retro SS - Hazy Reflections (90, D)"
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Ambient FX.wav" 5649888 0 1773257981 0
+D s 44100 n 2 l 0:21.333 i 24
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Bass.mid" 361 0 1773257802 0
+D n 1 l 0:16.005
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Bass.wav" 5649888 0 1773257802 0
+D s 44100 n 2 l 0:21.333 i 24
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Drums.wav" 5649888 0 1773257802 0
+D s 44100 n 2 l 0:21.333 i 24
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Guitar.mid" 197 0 1773257802 0
+D n 1 l 0:15.984
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Guitar.wav" 5649888 0 1773257888 0
+D s 44100 n 2 l 0:21.333 i 24
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Lead.mid" 268 0 1773257888 0
+D n 1 l 0:16.005
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Lead.wav" 5649888 0 1773257888 0
+D s 44100 n 2 l 0:21.333 i 24
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Synth.mid" 350 0 1773257888 0
+D t "KSHMR - Hazy Reflections - Synth (90, D)" n 1 l 0:14.630
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Synth.wav" 5649888 0 1773257888 0
+D s 44100 n 2 l 0:21.333 i 24
+F "KSHMR Retro SS - Hazy Reflections (90, D) - Top Loop.wav" 5649888 0 1773257980 0
+D s 44100 n 2 l 0:21.333 i 24

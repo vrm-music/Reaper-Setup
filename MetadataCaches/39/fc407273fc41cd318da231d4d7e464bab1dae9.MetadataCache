@@ -1,0 +1,7 @@
+C10018 "E:\REAPER\samples\Reapertips - Metronome Sounds\DAWs\Pro Tools\Marimba"
+F Metronome.wav 34234 0 1768207735 0
+D y 2012-01-18 s 44100 n 2 r 0:01.000
+D l 0:00.125 i 24
+F MetronomeUp.wav 34234 0 1768207736 0
+D y 2012-01-18 s 44100 n 2 r 0:00.500
+D l 0:00.125 i 24

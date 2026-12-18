@@ -1,0 +1,8 @@
+desc:Test MIDI Plugin
+
+@MIDI
+midisend(midisend_flags(0), midimsg);
+
+@gfx 100 50
+gfx_r=0; gfx_g=0; gfx_b=0;
+gfx_rect(0,0,100,50);

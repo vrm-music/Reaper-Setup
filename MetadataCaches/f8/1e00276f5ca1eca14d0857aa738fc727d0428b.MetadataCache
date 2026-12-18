@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Forest Road 02 0m"
+F "Forest Road 02 0m FOA.wav" 4531810 0 1784713179 0
+D t "Forest Road 02 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through a large forest area with tall deciduous trees. Diffused sequential road and foliage reflection with smooth tail. Ambisonics B-Format 1st order." d "Road through a large forest area with tall deciduous trees. Diffused sequential road and foliage reflection with smooth tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.767 i 24 m 0
+D j "mime:image/jpeg offset:3898920 length:167083"
+F "Forest Road 02 0m HOA3.wav" 16225910 0 1784713187 0
+D t "Forest Road 02 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through a large forest area with tall deciduous trees. Diffused sequential road and foliage reflection with smooth tail. Ambisonics B-Format 3rd order, TOA." d "Road through a large forest area with tall deciduous trees. Diffused sequential road and foliage reflection with smooth tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.767 i 24 m 0
+D j "mime:image/jpeg offset:15592914 length:167083"
+F "Forest Road 02 0m Quad.wav" 4531696 0 1784713179 0
+D t "Forest Road 02 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through a large forest area with tall deciduous trees. Diffused sequential road and foliage reflection with smooth tail. Quadrophonic 4.0." d "Road through a large forest area with tall deciduous trees. Diffused sequential road and foliage reflection with smooth tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.767 i 24 m 0
+D j "mime:image/jpeg offset:3898908 length:167083"
+F "Forest Road 02 0m Stereo.wav" 2582672 0 1784713179 0
+D t "Forest Road 02 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road through a large forest area with tall deciduous trees. Diffused sequential road and foliage reflection with smooth tail. Stereo 2.0." d "Road through a large forest area with tall deciduous trees. Diffused sequential road and foliage reflection with smooth tail. Stereo 2.0." s 48000
+D n 2 l 0:06.767 i 24 m 0
+D j "mime:image/jpeg offset:1949906 length:167083"

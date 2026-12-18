@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Metropole 02 40m"
+F "Metropole 02 40m FOA.wav" 5746428 0 1784713049 0
+D t "Metropole 02 40m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big street downtown with high tower buildings. Long and very diffuse echoing fading into the distance. Ambisonics B-Format 1st order." d "Big street downtown with high tower buildings. Long and very diffuse echoing fading into the distance. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:08.917 i 24 m 0
+D j "mime:image/jpeg offset:5137368 length:160528"
+F "Metropole 02 40m HOA3.wav" 21155950 0 1784713280 0
+D t "Metropole 02 40m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big street downtown with high tower buildings. Long and very diffuse echoing fading into the distance. Ambisonics B-Format 3rd order, TOA." d "Big street downtown with high tower buildings. Long and very diffuse echoing fading into the distance. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:08.917 i 24 m 0
+D j "mime:image/jpeg offset:20546778 length:160528"
+F "Metropole 02 40m Quad.wav" 5746320 0 1784713246 0
+D t "Metropole 02 40m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big street downtown with high tower buildings. Long and very diffuse echoing fading into the distance. Quadrophonic 4.0." d "Big street downtown with high tower buildings. Long and very diffuse echoing fading into the distance. Quadrophonic 4.0." s 48000
+D n 4 l 0:08.917 i 24 m 0
+D j "mime:image/jpeg offset:5137356 length:160528"
+F "Metropole 02 40m Stereo.wav" 3178052 0 1784713247 0
+D t "Metropole 02 40m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big street downtown with high tower buildings. Long and very diffuse echoing fading into the distance. Stereo 2.0." d "Big street downtown with high tower buildings. Long and very diffuse echoing fading into the distance. Stereo 2.0." s 48000
+D n 2 l 0:08.917 i 24 m 0
+D j "mime:image/jpeg offset:2569118 length:160528"

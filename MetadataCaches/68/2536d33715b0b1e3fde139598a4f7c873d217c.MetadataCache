@@ -1,0 +1,30 @@
+C10018 "C:\Users\Admin\Documents\REAPER Media\hyper pop\Media"
+F classic-amen-breakbeat_181bpm_A#_minor.wav 943366 0 1734633448 0
+D c "Downloaded from Samplefocus.com" s 44100 n 2 l 0:05.347
+D i 16
+F "Cymatics - Euphoria Vocal Ambience 4 - 150 BPM G#.wav" 2540204 0 1573225840 0
+D s 44100 n 2 l 0:09.600 i 24
+F "Cymatics - Euphoria Vocal Chop 8 - 128 BPM D# Min.wav" 3969044 0 1573054761 0
+D s 44100 n 2 l 0:15.000 i 24
+F "EV_RISER - ELECTRO FINISH.wav" 3888988 0 1760031747 0
+D a "BYTHESUN SAMPLES" b "BTS - KRATOS" y 2021-02-02 c "BTS, KRATOS, SFX, ONE SHOT, Riser, Organic, Metal, Intense, Long, Orchestral, Trailer, SFX, Tonal Rise"
+D d "BTS, KRATOS, SFX, ONE SHOT, Riser, Organic, Metal, Intense, Long, Orchestral, Trailer, SFX, Tonal Rise" s 48000 n 2 l 0:13.440
+D i 24
+F "hyper pop_freeze.wav" 4869384 0 1765991752 0
+D y 2025-12-17 s 44100 n 2 l 0:13.800
+D i 32
+F "hyper pop_freeze_Real Fake Instrumental.wav" 4869384 0 1765993825 0
+D y 2025-12-17 s 44100 n 2 r 0:12.800
+D l 0:13.800 i 32
+F "hyper pop_stems.wav" 9949704 0 1765989532 0
+D y 2025-12-17 s 44100 n 2 l 0:28.200
+D i 32
+F "hyper pop_stems_classic-amen-breakbeat_181bpm_A#_minor - stem.wav" 9949704 0 1765988793 0
+D y 2025-12-17 s 44100 n 2 l 0:28.200
+D i 32
+F "hyper pop_stems_classic-amen-breakbeat_181bpm_A#_minor-001.wav" 9949704 0 1765988799 0
+D y 2025-12-17 s 44100 n 2 l 0:28.200
+D i 32
+F "hyper pop_stems_classic-amen-breakbeat_181bpm_A#_minor.wav" 9949704 0 1765988783 0
+D y 2025-12-17 s 44100 n 2 l 0:28.200
+D i 32

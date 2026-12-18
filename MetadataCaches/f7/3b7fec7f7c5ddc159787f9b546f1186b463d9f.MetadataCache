@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Canyon 02 Soft 30m"
+F "Canyon 02 Soft 30m FOA.wav" 5327306 0 1784713280 0
+D t "Canyon 02 Soft 30m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medium-sized canyon with steep rock faces. Long, bright and diffused tail evenly fading into distance. Ambisonics B-Format 1st order." d "Medium-sized canyon with steep rock faces. Long, bright and diffused tail evenly fading into distance. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:07.744 i 24 m 0
+D j "mime:image/jpeg offset:4461782 length:230597"
+F "Canyon 02 Soft 30m HOA3.wav" 18710056 0 1784713280 0
+D t "Canyon 02 Soft 30m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medium-sized canyon with steep rock faces. Long, bright and diffused tail evenly fading into distance. Ambisonics B-Format 3rd order, TOA." d "Medium-sized canyon with steep rock faces. Long, bright and diffused tail evenly fading into distance. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:07.744 i 24 m 0
+D j "mime:image/jpeg offset:17844428 length:230597"
+F "Canyon 02 Soft 30m Quad.wav" 5327190 0 1784713179 0
+D t "Canyon 02 Soft 30m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medium-sized canyon with steep rock faces. Long, bright and diffused tail evenly fading into distance. Quadrophonic 4.0." d "Medium-sized canyon with steep rock faces. Long, bright and diffused tail evenly fading into distance. Quadrophonic 4.0." s 48000
+D n 4 l 0:07.744 i 24 m 0
+D j "mime:image/jpeg offset:4461770 length:230597"
+F "Canyon 02 Soft 30m Stereo.wav" 3096724 0 1784713004 0
+D t "Canyon 02 Soft 30m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medium-sized canyon with steep rock faces. Long, bright and diffused tail evenly fading into distance. Stereo 2.0." d "Medium-sized canyon with steep rock faces. Long, bright and diffused tail evenly fading into distance. Stereo 2.0." s 48000
+D n 2 l 0:07.744 i 24 m 0
+D j "mime:image/jpeg offset:2231326 length:230597"

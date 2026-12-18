@@ -1,0 +1,10 @@
+C10018 "C:\Users\Admin\Documents\REAPER Media\1-09-2026\Media"
+F "02-Kontakt Portable-MIDI render 001.wav" 88301536 0 1767986906 0
+D y 2026-01-10 s 44100 n 64 r 0:12.000
+D l 0:10.428 i 24
+F 1-09-2026_stems_Bass-001.wav 10383144 0 1767987240 0
+D y 2026-01-10 s 44100 n 2 l 0:29.428
+D i 32
+F 1-09-2026_stems_Bass-002.wav 10030344 0 1768158381 0
+D y 2026-01-12 s 44100 n 2 l 0:28.428
+D i 32

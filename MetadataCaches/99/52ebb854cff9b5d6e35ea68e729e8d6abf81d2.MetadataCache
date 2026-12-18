@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Plane Grass 02 10m"
+F "Plane Grass 02 10m FOA.wav" 4652032 0 1784713280 0
+D t "Plane Grass 02 10m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat and plain landscape with sparse grass. Very short and smooth reflections with slightly muffled timbre. Ambisonics B-Format 1st order." d "Mostly flat and plain landscape with sparse grass. Very short and smooth reflections with slightly muffled timbre. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.889 i 24 m 0
+D j "mime:image/jpeg offset:3968978 length:180554"
+F "Plane Grass 02 10m HOA3.wav" 16556342 0 1784713280 0
+D t "Plane Grass 02 10m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat and plain landscape with sparse grass. Very short and smooth reflections with slightly muffled timbre. Ambisonics B-Format 3rd order, TOA." d "Mostly flat and plain landscape with sparse grass. Very short and smooth reflections with slightly muffled timbre. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.889 i 24 m 0
+D j "mime:image/jpeg offset:15873176 length:180554"
+F "Plane Grass 02 10m Quad.wav" 4651924 0 1784712999 0
+D t "Plane Grass 02 10m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat and plain landscape with sparse grass. Very short and smooth reflections with slightly muffled timbre. Quadrophonic 4.0." d "Mostly flat and plain landscape with sparse grass. Very short and smooth reflections with slightly muffled timbre. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.889 i 24 m 0
+D j "mime:image/jpeg offset:3968966 length:180554"
+F "Plane Grass 02 10m Stereo.wav" 2667858 0 1784713006 0
+D t "Plane Grass 02 10m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat and plain landscape with sparse grass. Very short and smooth reflections with slightly muffled timbre. Stereo 2.0." d "Mostly flat and plain landscape with sparse grass. Very short and smooth reflections with slightly muffled timbre. Stereo 2.0." s 48000
+D n 2 l 0:06.889 i 24 m 0
+D j "mime:image/jpeg offset:1984930 length:180554"

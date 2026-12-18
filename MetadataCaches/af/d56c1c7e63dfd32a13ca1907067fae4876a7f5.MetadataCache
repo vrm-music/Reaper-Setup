@@ -1,0 +1,17 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Orchestral\KSHMR Orchestral SS - Storch Flute (81, Fm)"
+F "KSHMR Orchestral SS - Storch Flute (81, Fm) - Drums.wav" 2092290 0 1773259066 0
+D t "Kshmr Ss2 81 Storch Flute Drums Fm" a Orchestral b "Storch Flute (81, Fm)" d Orchestral
+D s 44100 n 2 l 0:11.851 i 16
+D m 81
+F "KSHMR Orchestral SS - Storch Flute (81, Fm) - Flute.mid" 671 0 1773259066 0
+D n 1 l 0:08.005
+F "KSHMR Orchestral SS - Storch Flute (81, Fm) - Flute.wav" 2092290 0 1773259066 0
+D t "Kshmr Ss2 81 Storch Flute Flute Fm" a Orchestral b "Storch Flute (81, Fm)" d Orchestral
+D s 44100 n 2 l 0:11.851 i 16
+D m 81
+F "KSHMR Orchestral SS - Storch Flute (81, Fm) - Strings.mid" 498 0 1773259066 0
+D n 1 l 0:08.005
+F "KSHMR Orchestral SS - Storch Flute (81, Fm) - Strings.wav" 2092292 0 1773259066 0
+D t "Kshmr Ss2 81 Storch Flute Strings Fm" a Orchestral b "Storch Flute (81, Fm)" d Orchestral
+D s 44100 n 2 l 0:11.851 i 16
+D m 81

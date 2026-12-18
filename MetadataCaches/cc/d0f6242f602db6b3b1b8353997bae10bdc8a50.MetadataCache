@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Town 03 13m"
+F "Town 03 13m FOA.wav" 3429460 0 1784713249 0
+D t "Town 03 13m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding open road. Hollow diffuse and bright reverberation. Ambisonics B-Format 1st order." d "Small alpine town by a lake, winding open road. Hollow diffuse and bright reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:04.687 i 24 m 0
+D j "mime:image/jpeg offset:2700689 length:193220"
+F "Town 03 13m HOA3.wav" 11529006 0 1784713179 0
+D t "Town 03 13m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding open road. Hollow diffuse and bright reverberation. Ambisonics B-Format 3rd order, TOA." d "Small alpine town by a lake, winding open road. Hollow diffuse and bright reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:04.687 i 24 m 0
+D j "mime:image/jpeg offset:10800119 length:193220"
+F "Town 03 13m Quad.wav" 3429356 0 1784713251 0
+D t "Town 03 13m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding open road. Hollow diffuse and bright reverberation. Quadrophonic 4.0." d "Small alpine town by a lake, winding open road. Hollow diffuse and bright reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:04.687 i 24 m 0
+D j "mime:image/jpeg offset:2700677 length:193220"
+F "Town 03 13m Stereo.wav" 2079418 0 1784713281 0
+D t "Town 03 13m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding open road. Hollow diffuse and bright reverberation. Stereo 2.0." d "Small alpine town by a lake, winding open road. Hollow diffuse and bright reverberation. Stereo 2.0." s 48000
+D n 2 l 0:04.687 i 24 m 0
+D j "mime:image/jpeg offset:1350769 length:193220"

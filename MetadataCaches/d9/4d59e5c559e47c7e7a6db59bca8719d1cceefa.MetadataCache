@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Alley 05 30m"
+F "Alley 05 30m FOA.wav" 2101076 0 1784713218 0
+D t "Alley 05 30m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from very closely-built houses. Hollow sounding short and diffuse reflections. Ambisonics B-Format 1st order." d "Small alley with high walls from very closely-built houses. Hollow sounding short and diffuse reflections. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:02.966 i 24 m 0
+D j "mime:image/jpeg offset:1709760 length:101176"
+F "Alley 05 30m HOA3.wav" 7227766 0 1784713218 0
+D t "Alley 05 30m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from very closely-built houses. Hollow sounding short and diffuse reflections. Ambisonics B-Format 3rd order, TOA." d "Small alley with high walls from very closely-built houses. Hollow sounding short and diffuse reflections. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:02.966 i 24 m 0
+D j "mime:image/jpeg offset:6836346 length:101176"
+F "Alley 05 30m Quad.wav" 2100960 0 1784713294 0
+D t "Alley 05 30m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from very closely-built houses. Hollow sounding short and diffuse reflections. Quadrophonic 4.0." d "Small alley with high walls from very closely-built houses. Hollow sounding short and diffuse reflections. Quadrophonic 4.0." s 48000
+D n 4 l 0:02.966 i 24 m 0
+D j "mime:image/jpeg offset:1709748 length:101176"
+F "Alley 05 30m Stereo.wav" 1246504 0 1784713294 0
+D t "Alley 05 30m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alley with high walls from very closely-built houses. Hollow sounding short and diffuse reflections. Stereo 2.0." d "Small alley with high walls from very closely-built houses. Hollow sounding short and diffuse reflections. Stereo 2.0." s 48000
+D n 2 l 0:02.966 i 24 m 0
+D j "mime:image/jpeg offset:855314 length:101176"

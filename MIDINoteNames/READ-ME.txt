@@ -1,0 +1,24 @@
+Drum maps for REAPER prepared by mister happy 
+--originally posted September 02, 2024
+--revision posted June 12, 2025
+--revision posted June 16, 2025 to reverse line order
+
+Hi,
+ This General-MIDI-GM-drum-map-pack-for-REAPER.zip file contains three variants of a General MIDI drum map. The mapping is the same in each, but the labeling varies to help with different workflows.
+
+ One version displays just the percussion names, a second presents the percussion names and the MIDI note numbers, while the third exhibits both the percussion and piano note names.
+
+
+ You can load one or another depending on how you are working.
+
+--  GM-drum-map.txt  --  is useful when writing drum parts in the Piano Roll.
+
+--  GM-drum-map-with-note-numbers.txt  --  might be useful when playing the drums on a beat pad.
+
+--  GM-drum-map-with-note-names.txt  --  can be helpful when playing the drums on a piano keyboard.
+
+
+
+I hope you find these General MIDI GM drum maps helpful.
+
+ 

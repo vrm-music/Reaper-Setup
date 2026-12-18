@@ -1,0 +1,23 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Orchestral"
+F "KSHMR Orchestral SS - Ascension (128, Cm) - Full.wav" 5293620 0 1773259042 0
+D t "Kshmr Ss2 128 Ascension Full Cm" a Orchestral b "Ss2 Ascension (128, Cm)" d Orchestral
+D s 44100 n 2 l 0:30.000 i 16
+D m 128
+F "KSHMR Orchestral SS - Christmas Hellz Bells (99, Am) - Full.wav" 3434300 0 1773258689 0
+D t "Kshmr Ss2 99 Christmas Hellz Bells Update Full Mix" a Orchestral b "Christmas Hellz Bells (99, Am)" d Orchestral
+D s 44100 n 2 l 0:19.459 i 16
+D m 99
+F "KSHMR Orchestral SS - Devils Lair (135, Cm) - Full.wav" 2508844 0 1773257582 0
+D s 44100 n 2 l 0:14.222 i 16
+F "KSHMR Orchestral SS - India Palace (100, Cm) - Full.wav" 3387454 0 1773258388 0
+D s 44100 n 2 l 0:19.202 i 16
+F "KSHMR Orchestral SS - Innocence Lost (85, A#m) - Full.wav" 3986202 0 1773258477 0
+D t "Kshmr Ss2 85 Innocense Lost Update Full Mix" a Orchestral b "Innocence Lost (85, A#M)" d Orchestral
+D s 44100 n 2 l 0:22.588 i 16
+D m 85
+F "KSHMR Orchestral SS - Menace (85, Em) - Full.wav" 1992328 0 1773258299 0
+D s 44100 n 2 l 0:11.294 i 16
+F "KSHMR Orchestral SS - Storch Flute (81, Fm) - Full.wav" 2092288 0 1773259066 0
+D t "Kshmr Ss2 81 Storch Flute Full Fm" a Orchestral b "Storch Flute (81, Fm)" d Orchestral
+D s 44100 n 2 l 0:11.851 i 16
+D m 81

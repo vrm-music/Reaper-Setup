@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Mountain 01 0m"
+F "Mountain 01 0m FOA.wav" 10087310 0 1784713279 0
+D t "Mountain 01 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Middle of a big lake surrounded by high mountain chains. Very short early reflections followed by late diffused echos. Ambisonics B-Format 1st order." d "Middle of a big lake surrounded by high mountain chains. Very short early reflections followed by late diffused echos. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:16.401 i 24 m 0
+D j "mime:image/jpeg offset:9448142 length:168735"
+F "Mountain 01 0m HOA3.wav" 38429104 0 1784713296 0
+D t "Mountain 01 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Middle of a big lake surrounded by high mountain chains. Very short early reflections followed by late diffused echos. Ambisonics B-Format 3rd order, TOA." d "Middle of a big lake surrounded by high mountain chains. Very short early reflections followed by late diffused echos. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:16.401 i 24 m 0
+D j "mime:image/jpeg offset:37789832 length:168735"
+F "Mountain 01 0m Quad.wav" 10087194 0 1784713280 0
+D t "Mountain 01 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Middle of a big lake surrounded by high mountain chains. Very short early reflections followed by late diffused echos. Quadrophonic 4.0." d "Middle of a big lake surrounded by high mountain chains. Very short early reflections followed by late diffused echos. Quadrophonic 4.0." s 48000
+D n 4 l 0:16.401 i 24 m 0
+D j "mime:image/jpeg offset:9448130 length:168735"
+F "Mountain 01 0m Stereo.wav" 5363546 0 1784713280 0
+D t "Mountain 01 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Middle of a big lake surrounded by high mountain chains. Very short early reflections followed by late diffused echos. Stereo 2.0." d "Middle of a big lake surrounded by high mountain chains. Very short early reflections followed by late diffused echos. Stereo 2.0." s 48000
+D n 2 l 0:16.401 i 24 m 0
+D j "mime:image/jpeg offset:4724512 length:168735"

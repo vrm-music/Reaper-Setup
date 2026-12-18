@@ -1,0 +1,45 @@
+C10018 "D:\REAPER Media\Beat battle 3\Media"
+F 808s.ogg 11200 0 1777309324 0
+D s 44100 n 1 l 0:01.821 i 49k
+F claps-imported.ogg 5585 0 1777310924 0
+D s 44100 n 1 l 0:00.214 i 209k
+F claps.ogg 8163 0 1777309322 0
+D s 44100 n 1 l 0:00.535 i 122k
+F fx-imported.ogg 9701 0 1777310926 0
+D s 44100 n 1 l 0:00.548 i 141k
+F fx.ogg 13799 0 1777309325 0
+D s 44100 n 1 l 0:01.224 i 90k
+F hihats.ogg 4629 0 1777309323 0
+D s 44100 n 1 l 0:00.107 i 346k
+F kicks-imported.ogg 5834 0 1777310928 0
+D y 2026 s 44100 n 1 l 0:00.339
+D i 137k
+F kicks.ogg 4901 0 1777309325 0
+D d "Recorded on 10/5/2023 in Edison." s 44100 n 1 l 0:00.300
+D i 130k
+F openhats.ogg 11374 0 1777309323 0
+D s 44100 n 1 l 0:00.750 i 121k
+F percs-imported.ogg 15748 0 1777310926 0
+D t "@PRODBY.XERO 1000+  Clams Casino Kit" a "@PRODBY.XERO 1000+  Clams Casino Kit" b "@PRODBY.XERO 1000+  Clams Casino Kit" y "@PRODBY.XERO 1000+  Clams Casino Kit"
+D g "@PRODBY.XERO 1000+  Clams Casino Kit" d "@PRODBY.XERO 1000+  Clams Casino Kit" s 44100 n 1
+D l 0:01.022 i 123k m "@PRODBY.XERO 1000+  Clams Casino Kit"
+F percs.ogg 5891 0 1777309324 0
+D s 44100 n 1 l 0:00.321 i 147k
+F snares-imported.ogg 5203 0 1777310924 0
+D t instagram.com/virion.flac a instagram.com/virion.flac b instagram.com/virion.flac d instagram.com/virion.flac
+D s 44100 n 1 l 0:00.142 i 291k
+F snares.ogg 12002 0 1777309322 0
+D y 2024-06-05 s 44100 n 1 r 1:00:24.226
+D l 0:01.209 i 79k
+F synth1.ogg 15584 0 1777309319 0
+D t "DOXX 2 MULTI KIT" a "@CURLYGOTCHA + @D9.MB" b "DOXX 2 MULTI KIT" d T.ME/D9_MB
+D s 44100 n 1 l 0:01.896 i 66k
+F synth2.ogg 36595 0 1777309319 0
+D s 44100 n 1 l 0:09.247 i 32k
+F synth3.ogg 21895 0 1777309319 0
+D d "Recorded on 06/05/2020 in Edison." s 44100 n 1 l 0:03.289
+D i 53k
+F Vox-imported.ogg 6313 0 1777310927 0
+D s 44100 n 1 l 0:00.408 i 124k
+F Vox.ogg 11237 0 1777309325 0
+D s 44100 n 1 l 0:01.492 i 60k

@@ -1,0 +1,115 @@
+C10018 "D:\samples\ADSR Label Sampler\Audentity"
+F "1.BassLoop D.wav" 3970834 0 1748958653 0
+D t Untitled1 s 44100 n 2 l 0:15.000
+D i 24
+F "10.Bassloop G +sub.wav" 1986340 0 1748958653 0
+D t 1-02 s 44100 n 2 r 1:03.750
+D l 0:07.500 i 24
+F "10.Bassloop G.wav" 1986340 0 1748958654 0
+D t 1-02 s 44100 n 2 r 1:03.750
+D l 0:07.500 i 24
+F "11.Bassloop D.wav" 3970834 0 1748958654 0
+D t Untitled1 s 44100 n 2 l 0:15.000
+D i 24
+F "11.Bassloop F.wav" 3970830 0 1748958654 0
+D t 2 s 44100 n 2 r 0:11.250
+D l 0:15.000 i 24
+F "11.Bassloop G (2).wav" 3970830 0 1748958654 0
+D t 3 s 44100 n 2 r 0:11.250
+D l 0:15.000 i 24
+F "11.Bassloop G.wav" 3970834 0 1748958654 0
+D t Untitled1 s 44100 n 2 l 0:15.000
+D i 24
+F 124-1.wav 512210 0 1748958654 0
+D s 44100 n 2 l 0:01.935 i 24
+F 124-10.wav 512210 0 1748958654 0
+D s 44100 n 2 l 0:01.935 i 24
+F 124-11.wav 512210 0 1748958654 0
+D s 44100 n 2 l 0:01.935 i 24
+F 124-2.wav 512210 0 1748958654 0
+D s 44100 n 2 l 0:01.935 i 24
+F 124-3.wav 1365760 0 1748958655 0
+D s 44100 n 2 l 0:07.741 i 16
+F 124-4.wav 2048600 0 1748958655 0
+D s 44100 n 2 l 0:07.741 i 24
+F 124-5.wav 512210 0 1748958655 0
+D s 44100 n 2 l 0:01.935 i 24
+F 124-6.wav 512210 0 1748958655 0
+D s 44100 n 2 l 0:01.935 i 24
+F 124-7.wav 512210 0 1748958655 0
+D s 44100 n 2 l 0:01.935 i 24
+F 124-8.wav 512210 0 1748958655 0
+D s 44100 n 2 l 0:01.935 i 24
+F 124-9.wav 512210 0 1748958655 0
+D s 44100 n 2 l 0:01.935 i 24
+F "2.BassLoop D.wav" 3970834 0 1748958655 0
+D t Untitled1 s 44100 n 2 l 0:15.000
+D i 24
+F 3.Bassloop.wav 994084 0 1748958655 0
+D t Untitled1 s 44100 n 2 l 0:03.750
+D i 24
+F "4.BassLoop D.wav" 3970834 0 1748958655 0
+D t Untitled1 s 44100 n 2 l 0:15.000
+D i 24
+F "5.BassLoop D.wav" 3970840 0 1748958656 0
+D t "bas heavy" s 44100 n 2 r 1:03.750
+D l 0:15.000 i 24
+F "5.Bassloop G (5).wav" 497982 0 1748958656 0
+D t "AFROJACK4 compressed-01" s 44100 n 2 r 0:45.000
+D l 0:01.875 i 24
+F "6.BassLoop G.wav" 3970844 0 1748958656 0
+D t "nmr2 edwdfntrl-0tttt" s 44100 n 2 l 0:15.000
+D i 24
+F "7.Bassloop A.wav" 3970844 0 1748958656 0
+D t "nmr2 edwdfntrl-0tttt" s 44100 n 2 l 0:15.000
+D i 24
+F "8.Bassloop G.wav" 1986334 0 1748958656 0
+D t Untitled1 s 44100 n 2 l 0:07.500
+D i 24
+F "9.BassLoop D.wav" 1986334 0 1748958656 0
+D t Untitled1 s 44100 n 2 l 0:07.500
+D i 24
+F "Layered Loop 1.wav" 2032172 0 1748958656 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 10.wav" 2032172 0 1748958657 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 11.wav" 2032172 0 1748958657 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 12.wav" 2016044 0 1748958657 0
+D s 44100 n 2 l 0:07.619 i 24
+F "Layered Loop 13.wav" 2032172 0 1748958657 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 14.wav" 2010668 0 1748958657 0
+D s 44100 n 2 l 0:07.598 i 24
+F "Layered Loop 15.wav" 2032172 0 1748958657 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 16.wav" 2032172 0 1748958657 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 17.wav" 6096428 0 1748958657 0
+D s 44100 n 2 l 0:23.040 i 24
+F "Layered Loop 18.wav" 2032172 0 1748958657 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 19.wav" 2032172 0 1748958658 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 2.wav" 2032172 0 1748958658 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 20.wav" 2032172 0 1748958658 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 21.wav" 2032172 0 1748958658 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 22.wav" 2032172 0 1748958658 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 3.wav" 2032172 0 1748958658 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 4.wav" 2032172 0 1748958659 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 5.wav" 2032172 0 1748958659 0
+D s 44100 n 2 l 0:07.680 i 24
+F "Layered Loop 6.wav" 4064300 0 1748958659 0
+D s 44100 n 2 l 0:15.360 i 24
+F "Layered Loop 7.wav" 4064300 0 1748958659 0
+D s 44100 n 2 l 0:15.360 i 24
+F "Layered Loop 8.wav" 2016044 0 1748958660 0
+D s 44100 n 2 l 0:07.619 i 24
+F "Layered Loop 9.wav" 2032172 0 1748958660 0
+D s 44100 n 2 l 0:07.680 i 24

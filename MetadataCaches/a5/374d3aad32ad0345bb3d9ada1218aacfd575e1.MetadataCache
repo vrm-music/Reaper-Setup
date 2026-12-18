@@ -1,0 +1,59 @@
+C10018 "C:\Users\Admin\Documents\REAPER Media\beat2\Media"
+F 04-251213_2236-jsfx.wav 696296 0 1765645575 0
+D y 2025-12-13 s 44100 n 2 l 0:01.971
+D i 32
+F 195514__tuxnani__nouka-charithamu-glued.wav 203902 0 1765642189 0
+D t "నౌకా చరితం" a "నూకల గోపాలరత్నం" b "నౌకా చరితం" y 2025-12-13
+D s 44100 n 1 r 0:20.755 l 0:02.267
+D i 16
+F 195514__tuxnani__nouka-charithamu.mp3 55752554 0 1765640449 0
+D t "నౌకా చరితం" a "నూకల గోపాలరత్నం" b "నౌకా చరితం" s 44100
+D n 1 l 58:12.441 i 128k
+F 20251213160451-f89bdf069b-20251213160045-840c2c78ee-21-savage-redrum-official-music-video_roformer_karaoke_mt_6_vocals-lead_[mvsep.com].mp3 10646509 0 1765642035 0
+D s 44100 n 2 l 4:26.100 i 320k
+F 20251213160539-fe81641f99-beat2-stems-pulling-a-blank-ab-minor-173-bpm-001_bs_roformer_mt_81_vocals_[mvsep.com]-glued-01.wav 4464576 0 1765642607 0
+D y 2025-12-13 s 44100 n 2 r 0:09.418
+D l 0:25.290 i 16
+F 20251213160539-fe81641f99-beat2-stems-pulling-a-blank-ab-minor-173-bpm-001_bs_roformer_mt_81_vocals_[mvsep.com]-glued.wav 4462016 0 1765642390 0
+D y 2025-12-13 s 44100 n 2 r 0:09.418
+D l 0:25.290 i 16
+F ADSR_Percussion_01.wav 648566 0 1748958622 0
+D k All s 44100 n 2 l 0:02.400
+D i 24
+F "ADSR_Percussion_05 - Em.wav" 436878 0 1748958631 0
+D k Em s 44100 n 2 l 0:01.600
+D i 24
+F ADSR_Sub_08_C.wav 435782 0 1748958632 0
+D s 44100 n 2 l 0:01.600 i 24
+F beat2_freeze.wav 784288 0 1765642357 0
+D y 2025-12-13 s 44100 n 2 l 0:02.220
+D i 32
+F "Cymatics - Duppy Drum Loop - 100 BPM Percussion 1.wav" 2765004 0 1702329143 0
+D s 48000 n 2 l 0:09.600 i 24
+F "Cymatics - Humble Closed Hihat 8.wav" 61944 0 1719060344 0
+D y 2018-11-30 s 44100 n 2 r 1:00:34.340
+D l 0:00.229 i 24
+F "Cymatics - Kick (Anvil).wav" 35462 0 1702398912 0
+D y 2023-12-12 s 44100 n 2 l 0:00.131
+D i 24
+F "Cymatics - Percussion (Market).wav" 33194 0 1702398856 0
+D y 2023-12-12 s 44100 n 2 l 0:00.122
+D i 24
+F "Cymatics - Sizzle Hihat Loop 9 - 135 BPM.wav" 1881644 0 1719060423 0
+D s 44100 n 2 l 0:07.111 i 24
+F "LORDAMERCI KICK.wav" 51598 0 1287578777 0
+D s 44100 n 2 l 0:00.194 i 24
+F "Midnight Kick 1.wav" 91918 0 1287578490 0
+D s 44100 n 2 l 0:00.346 i 24
+F "OVO Clap 03.wav" 232514 0 1748958683 0
+D y 2016-04-12 s 44100 n 2 r 1:00:00.000
+D l 0:00.874 i 24
+F "Perc 5.wav" 289802 0 1748958649 0
+D k All s 44100 n 2 l 0:01.090
+D i 24
+F "Percussion - Dm.wav" 254432 0 1748958650 0
+D y 2016-06-29 k Dm s 44100 n 2
+D r 1:00:35.045 l 0:00.954 i 24
+F "reaper_stems_Pulling a blank Ab Minor 173 BPM.wav" 30230664 0 1765641458 0
+D y 2025-12-13 s 44100 n 2 l 1:25.685
+D i 32

@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Industrial District 0m"
+F "Industrial District 0m FOA.wav" 3876826 0 1784713266 0
+D t "Industrial District 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Industrial city outskirts, warehouses and workshops. Multiple fast reflections merging and fading with diffuse tail. Ambisonics B-Format 1st order." d "Industrial city outskirts, warehouses and workshops. Multiple fast reflections merging and fading with diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.101 i 24 m 0
+D j "mime:image/jpeg offset:3515108 length:93032"
+F "Industrial District 0m HOA3.wav" 14419502 0 1784713283 0
+D t "Industrial District 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Industrial city outskirts, warehouses and workshops. Multiple fast reflections merging and fading with diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Industrial city outskirts, warehouses and workshops. Multiple fast reflections merging and fading with diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.101 i 24 m 0
+D j "mime:image/jpeg offset:14057678 length:93032"
+F "Industrial District 0m Quad.wav" 3876712 0 1784713267 0
+D t "Industrial District 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Industrial city outskirts, warehouses and workshops. Multiple fast reflections merging and fading with diffuse tail. Quadrophonic 4.0." d "Industrial city outskirts, warehouses and workshops. Multiple fast reflections merging and fading with diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.101 i 24 m 0
+D j "mime:image/jpeg offset:3515096 length:93032"
+F "Industrial District 0m Stereo.wav" 2119592 0 1784713201 0
+D t "Industrial District 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Industrial city outskirts, warehouses and workshops. Multiple fast reflections merging and fading with diffuse tail. Stereo 2.0." d "Industrial city outskirts, warehouses and workshops. Multiple fast reflections merging and fading with diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:06.101 i 24 m 0
+D j "mime:image/jpeg offset:1757998 length:93032"

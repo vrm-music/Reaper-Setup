@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Stone Quarry 02 0m"
+F "Stone Quarry 02 0m FOA.wav" 6169940 0 1784713296 0
+D t "Stone Quarry 02 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large stone quarry with very high walls. Multiple distant sequential echos within long and diffuse reverb. Ambisonics B-Format 1st order." d "Large stone quarry with very high walls. Multiple distant sequential echos within long and diffuse reverb. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:09.395 i 24 m 0
+D j "mime:image/jpeg offset:5412534 length:200783"
+F "Stone Quarry 02 0m HOA3.wav" 22404936 0 1784713282 0
+D t "Stone Quarry 02 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large stone quarry with very high walls. Multiple distant sequential echos within long and diffuse reverb. Ambisonics B-Format 3rd order, TOA." d "Large stone quarry with very high walls. Multiple distant sequential echos within long and diffuse reverb. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:09.395 i 24 m 0
+D j "mime:image/jpeg offset:21647424 length:200783"
+F "Stone Quarry 02 0m Quad.wav" 6169826 0 1784713290 0
+D t "Stone Quarry 02 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large stone quarry with very high walls. Multiple distant sequential echos within long and diffuse reverb. Quadrophonic 4.0." d "Large stone quarry with very high walls. Multiple distant sequential echos within long and diffuse reverb. Quadrophonic 4.0." s 48000
+D n 4 l 0:09.395 i 24 m 0
+D j "mime:image/jpeg offset:5412522 length:200783"
+F "Stone Quarry 02 0m Stereo.wav" 3463986 0 1784713291 0
+D t "Stone Quarry 02 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large stone quarry with very high walls. Multiple distant sequential echos within long and diffuse reverb. Stereo 2.0." d "Large stone quarry with very high walls. Multiple distant sequential echos within long and diffuse reverb. Stereo 2.0." s 48000
+D n 2 l 0:09.395 i 24 m 0
+D j "mime:image/jpeg offset:2706704 length:200783"

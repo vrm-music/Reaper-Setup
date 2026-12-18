@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Forest 03 Long 60m"
+F "Forest 03 Long 60m FOA.wav" 6308694 0 1784713008 0
+D t "Forest 03 Long 60m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large forest area on hills with tall trees and undergrowth. Long, diffused and muffled tail. Distinct tonal character. Ambisonics B-Format 1st order." d "Large forest area on hills with tall trees and undergrowth. Long, diffused and muffled tail. Distinct tonal character. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:09.360 i 24 m 0
+D j "mime:image/jpeg offset:5392614 length:244133"
+F "Forest 03 Long 60m HOA3.wav" 22483894 0 1784713278 0
+D t "Forest 03 Long 60m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large forest area on hills with tall trees and undergrowth. Long, diffused and muffled tail. Distinct tonal character. Ambisonics B-Format 3rd order, TOA." d "Large forest area on hills with tall trees and undergrowth. Long, diffused and muffled tail. Distinct tonal character. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:09.360 i 24 m 0
+D j "mime:image/jpeg offset:21567708 length:244133"
+F "Forest 03 Long 60m Quad.wav" 6308580 0 1784713281 0
+D t "Forest 03 Long 60m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large forest area on hills with tall trees and undergrowth. Long, diffused and muffled tail. Distinct tonal character. Quadrophonic 4.0." d "Large forest area on hills with tall trees and undergrowth. Long, diffused and muffled tail. Distinct tonal character. Quadrophonic 4.0." s 48000
+D n 4 l 0:09.360 i 24 m 0
+D j "mime:image/jpeg offset:5392602 length:244133"
+F "Forest 03 Long 60m Stereo.wav" 3612706 0 1784713281 0
+D t "Forest 03 Long 60m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large forest area on hills with tall trees and undergrowth. Long, diffused and muffled tail. Distinct tonal character. Stereo 2.0." d "Large forest area on hills with tall trees and undergrowth. Long, diffused and muffled tail. Distinct tonal character. Stereo 2.0." s 48000
+D n 2 l 0:09.360 i 24 m 0
+D j "mime:image/jpeg offset:2696750 length:244133"

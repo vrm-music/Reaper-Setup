@@ -1,0 +1,22 @@
+C10018 "D:\samples\ADSR Label Sampler\Unmute Free Orchestral Mini Pack\1 Mini KIT Filmscore Orchestral"
+F "100 Bpm - Chords Violon Quartett_A#min.mid" 451 0 1748958869 0
+D t "reFX Nexus 1" p 100 n 1 l 0:24.005
+F "100 Bpm - Chords Violon Quartett_A#min.wav" 11273794 0 1748958869 0
+D p 99.985311 s 44100 n 2 l 0:42.606
+D i 24
+F "100 Bpm - Percs Reverb.wav" 11273794 0 1748958870 0
+D p 99.985311 s 44100 n 2 l 0:42.606
+D i 24
+F "100 Bpm - Stacc Trumpet_A#min.mid" 2916 0 1748958870 0
+D t "sforzando 1" p 100 n 1 l 0:29.880
+F "100 Bpm - Stacc Trumpet_A#min.wav" 10162474 0 1748958870 0
+D p 99.983704 s 44100 n 2 l 0:38.406
+D i 24
+F "100 Bpm - Violon Lead_A#min.mid" 229 0 1748958870 0
+D t "sforzando #4 1" p 100 n 1 l 0:30.005
+F "100 Bpm - Violon Lead_A#min.wav" 10797514 0 1748958871 0
+D p 99.984663 s 44100 n 2 l 0:40.806
+D i 24
+F "Filmscore Orchestral Demo.mp3" 1730421 0 1748958871 0
+D y 2016 p 100 s 44100 n 2
+D l 0:43.259 i 320k

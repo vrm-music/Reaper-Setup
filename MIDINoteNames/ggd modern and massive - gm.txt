@@ -1,0 +1,19 @@
+# MIDI note/CC name map
+58 Hat - Open0
+57 Crash R - Crash
+56 Hat - Ching
+55 Splash - Main Hit
+54 Hat - Closed
+53 Ride - Bell
+52 China - Main Hit
+51 Ride - Tip
+50 Rack Tom
+49 Crash L - Crash
+48 Floor Tom 1
+46 Hat - Open1
+44 Hat - Pedal Chick
+43 Floor Tom 1
+42 Hat - Tight
+41 Floor Tom 2
+38 Snare - Hit
+36 Kick

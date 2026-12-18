@@ -1,0 +1,21 @@
+C10018 "D:\samples\2019 - 808 Mafia - Southside Drum Kit (THP)\2019 - 808 Mafia _ Southside Drum Kit (THP)\808 Mafia Drum Kit - Official 2019 Kit\808 Mafia Trap Bellz"
+F "Waka - CHURCH BELL 1.wav" 1401712 0 1362367698 0
+D p 143.482579 s 44100 n 2 l 0:07.945
+D i 16
+F "Waka - ORGANBELL.wav" 527790 0 1362367698 0
+D t Keys s 44100 n 2 l 0:02.990
+D i 16
+F "Waka - TUBULAR BELL 2.wav" 300020 0 1362367698 0
+D t untitled y 0000-01-01 s 44100 n 2
+D l 0:01.700 i 16
+F "Waka - TUBULAR BELL.wav" 908168 0 1362367698 0
+D s 44100 n 2 l 0:05.147 i 16
+F "Waka- CHUCH BELL 2.wav" 953000 0 1362367698 0
+D s 44100 n 2 l 0:05.402 i 16
+F "Waka- SMALL TRAP BELL 3.wav" 113644 0 1362367698 0
+D s 44100 n 1 l 0:01.242 i 16
+F "Waka- SMALL TRAP BELL.wav" 354036 0 1362367698 0
+D s 44100 n 2 l 0:01.002 i 32
+F "Waka- TUBULAR BELL SIDE2SIDE.wav" 588118 0 1362367698 0
+D c "Made with Sony ACID 4" p 144 s 44100 n 2
+D l 0:03.333 i 16

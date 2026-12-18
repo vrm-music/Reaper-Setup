@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Underpass 02 7m"
+F "Underpass 02 7m FOA.wav" 2816310 0 1784713276 0
+D t "Underpass 02 7m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road in a concrete underpass with solid walls on both sides. Simple, diffuse and bright reverberation. Ambisonics B-Format 1st order." d "Road in a concrete underpass with solid walls on both sides. Simple, diffuse and bright reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:04.418 i 24 m 0
+D j "mime:image/jpeg offset:2545907 length:68123"
+F "Underpass 02 7m HOA3.wav" 10451446 0 1784713176 0
+D t "Underpass 02 7m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road in a concrete underpass with solid walls on both sides. Simple, diffuse and bright reverberation. Ambisonics B-Format 3rd order, TOA." d "Road in a concrete underpass with solid walls on both sides. Simple, diffuse and bright reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:04.418 i 24 m 0
+D j "mime:image/jpeg offset:10180937 length:68123"
+F "Underpass 02 7m Quad.wav" 2816196 0 1784713276 0
+D t "Underpass 02 7m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road in a concrete underpass with solid walls on both sides. Simple, diffuse and bright reverberation. Quadrophonic 4.0." d "Road in a concrete underpass with solid walls on both sides. Simple, diffuse and bright reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:04.418 i 24 m 0
+D j "mime:image/jpeg offset:2545895 length:68123"
+F "Underpass 02 7m Stereo.wav" 1543666 0 1784713276 0
+D t "Underpass 02 7m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Road in a concrete underpass with solid walls on both sides. Simple, diffuse and bright reverberation. Stereo 2.0." d "Road in a concrete underpass with solid walls on both sides. Simple, diffuse and bright reverberation. Stereo 2.0." s 48000
+D n 2 l 0:04.418 i 24 m 0
+D j "mime:image/jpeg offset:1273387 length:68123"

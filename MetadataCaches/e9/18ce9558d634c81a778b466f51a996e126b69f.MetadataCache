@@ -1,0 +1,21 @@
+C10018 "C:\Users\Admin\Documents\REAPER Media\acoustic\Media"
+F "ADSR_Hat_01 - C#m.wav" 436880 0 1748958627 0
+D k C#m s 44100 n 2 l 0:01.600
+D i 24
+F "Cymatics - 9God FX 7 - Vocal-glued.wav" 1614796 0 1765824575 0
+D y 2025-12-16 s 44100 n 2 r 0:06.200
+D l 0:06.100 i 24
+F "Cymatics - Cobra Open Hihat 13.wav" 152702 0 1567216431 0
+D s 44100 n 2 l 0:00.576 i 24
+F "Cymatics - Euphoria Vocal Chop 27 - 160 BPM A# Maj.wav" 1058444 0 1573051034 0
+D s 44100 n 2 l 0:06.000 i 16
+F "Cymatics - Yummy Kick - F#.wav" 62060 0 1605711440 0
+D s 44100 n 2 l 0:00.234 i 24
+F "Doddakannelli 62 - Downloads.flac" 2506937 0 1765822766 0
+D t "Doddakannelli 62" a Downloads c "fre:ac - free audio converter <https://www.freac.org/>" s 48000
+D n 1 l 1:14.944 i 16
+F "Hi Hat.wav" 289802 0 1748958648 0
+D k All s 44100 n 2 l 0:01.090
+D i 24
+F "Recruit Drum Kit - Clap (4).wav" 151346 0 1719319716 0
+D s 44100 n 2 l 0:00.857 i 16

@@ -1,0 +1,7 @@
+pyproject.toml
+src/julius.py
+src/julius.egg-info/PKG-INFO
+src/julius.egg-info/SOURCES.txt
+src/julius.egg-info/dependency_links.txt
+src/julius.egg-info/requires.txt
+src/julius.egg-info/top_level.txt

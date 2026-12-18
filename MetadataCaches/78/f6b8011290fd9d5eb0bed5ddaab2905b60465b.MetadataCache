@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Metropole 02 17m"
+F "Metropole 02 17m FOA.wav" 5822850 0 1784713149 0
+D t "Metropole 02 17m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big street downtown with high tower buildings. Multiple distant and strongly diffused echos. Ambisonics B-Format 1st order." d "Big street downtown with high tower buildings. Multiple distant and strongly diffused echos. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:09.050 i 24 m 0
+D j "mime:image/jpeg offset:5213870 length:160528"
+F "Metropole 02 17m HOA3.wav" 21461908 0 1784713226 0
+D t "Metropole 02 17m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big street downtown with high tower buildings. Multiple distant and strongly diffused echos. Ambisonics B-Format 3rd order, TOA." d "Big street downtown with high tower buildings. Multiple distant and strongly diffused echos. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:09.050 i 24 m 0
+D j "mime:image/jpeg offset:20852816 length:160528"
+F "Metropole 02 17m Quad.wav" 5822742 0 1784713150 0
+D t "Metropole 02 17m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big street downtown with high tower buildings. Multiple distant and strongly diffused echos. Quadrophonic 4.0." d "Big street downtown with high tower buildings. Multiple distant and strongly diffused echos. Quadrophonic 4.0." s 48000
+D n 4 l 0:09.050 i 24 m 0
+D j "mime:image/jpeg offset:5213858 length:160528"
+F "Metropole 02 17m Stereo.wav" 3216218 0 1784713006 0
+D t "Metropole 02 17m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big street downtown with high tower buildings. Multiple distant and strongly diffused echos. Stereo 2.0." d "Big street downtown with high tower buildings. Multiple distant and strongly diffused echos. Stereo 2.0." s 48000
+D n 2 l 0:09.050 i 24 m 0
+D j "mime:image/jpeg offset:2607364 length:160528"

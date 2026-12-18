@@ -1,0 +1,35 @@
+# MIDI note/CC name map
+73 Bell choke
+72 Bell
+71 Splash Right choke
+70 Splash Right
+69 Splash Left choke
+68 Splash Left
+67 Stack
+66 China Right choke
+65 China Right
+64 China Left choke
+63 China Left
+62 Big Crash choke
+61 Big Crash
+60 Ride crash
+59 Ride bell
+58 Ride tip
+57 Crash Right choke
+56 Crash Right
+55 Crash Left choke
+54 Crash Left
+53 HH Pedal
+52 HH Closed edge
+51 HH Closed tip
+50 HH open 1
+49 HH open 2
+48 HH open 3
+47 TOM 1
+45 TOM 2
+43 TOM 3
+41 TOM 4
+39 Snare flam
+38 Snare
+36 Kick R
+35 Kick L

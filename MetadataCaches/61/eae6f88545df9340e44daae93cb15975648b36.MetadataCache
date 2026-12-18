@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Metropole 05 0m"
+F "Metropole 05 0m FOA.wav" 3075528 0 1784713163 0
+D t "Metropole 05 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Long street with very high reaching buildings in a modern city. Diffuse early reflections followed by long and smooth tail. Ambisonics B-Format 1st order." d "Long street with very high reaching buildings in a modern city. Diffuse early reflections followed by long and smooth tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:04.221 i 24 m 0
+D j "mime:image/jpeg offset:2432432 length:169412"
+F "Metropole 05 0m HOA3.wav" 10370176 0 1784713162 0
+D t "Metropole 05 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Long street with very high reaching buildings in a modern city. Diffuse early reflections followed by long and smooth tail. Ambisonics B-Format 3rd order, TOA." d "Long street with very high reaching buildings in a modern city. Diffuse early reflections followed by long and smooth tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:04.221 i 24 m 0
+D j "mime:image/jpeg offset:9726974 length:169412"
+F "Metropole 05 0m Quad.wav" 3075414 0 1784713205 0
+D t "Metropole 05 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Long street with very high reaching buildings in a modern city. Diffuse early reflections followed by long and smooth tail. Quadrophonic 4.0." d "Long street with very high reaching buildings in a modern city. Diffuse early reflections followed by long and smooth tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:04.221 i 24 m 0
+D j "mime:image/jpeg offset:2432420 length:169412"
+F "Metropole 05 0m Stereo.wav" 1859632 0 1784713206 0
+D t "Metropole 05 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Long street with very high reaching buildings in a modern city. Diffuse early reflections followed by long and smooth tail. Stereo 2.0." d "Long street with very high reaching buildings in a modern city. Diffuse early reflections followed by long and smooth tail. Stereo 2.0." s 48000
+D n 2 l 0:04.221 i 24 m 0
+D j "mime:image/jpeg offset:1216660 length:169412"

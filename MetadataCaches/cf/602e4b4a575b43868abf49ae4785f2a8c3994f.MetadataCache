@@ -1,0 +1,43 @@
+C10018 "D:\samples\ADSR Label Sampler\Mind Flux"
+F "01(c)-Drum Loop-124bpm.wav" 2048564 0 1748958687 0
+D s 44100 n 2 l 0:07.741 i 24
+F "01-FX Loop-125bpm.wav" 2032172 0 1748958687 0
+D s 44100 n 2 l 0:07.680 i 24
+F "012-Vocal Loop-122bpm.wav" 2082140 0 1748958688 0
+D s 44100 n 2 l 0:07.868 i 24
+F "02-Bass Loop-122bpm-Am.wav" 2082140 0 1748958688 0
+D s 44100 n 2 l 0:07.868 i 24
+F "02-Bass Loops-124bpm G#m.wav" 2048564 0 1748958688 0
+D s 44100 n 2 l 0:07.741 i 24
+F "02-FX Loop-124bpm.wav" 2048558 0 1748958688 0
+D s 44100 n 2 l 0:07.741 i 24
+F "020-Bass Loops-125bpm G#m.wav" 2032172 0 1748958688 0
+D s 44100 n 2 l 0:07.680 i 24
+F "03(b)-Drum Loops-125bpm.wav" 2032172 0 1748958688 0
+D s 44100 n 2 l 0:07.680 i 24
+F "06(a)-Synth Loop-124bpm Cm.wav" 2048558 0 1748958688 0
+D s 44100 n 2 l 0:07.741 i 24
+F "06-Bass Loop-124bpm Cm.wav" 2048558 0 1748958689 0
+D s 44100 n 2 l 0:07.741 i 24
+F "08-Synth Loop-122bpm-Dm.wav" 2082140 0 1748958689 0
+D s 44100 n 2 l 0:07.868 i 24
+F "08-Synth Loops-124bpm C#m.wav" 2048564 0 1748958689 0
+D s 44100 n 2 l 0:07.741 i 24
+F "09(b)_Drum Loops_124bpm.wav" 2048564 0 1748958689 0
+D s 44100 n 2 l 0:07.741 i 24
+F "MF-TC1-045-Chord Loops-125bpm Am.wav" 2032172 0 1748958689 0
+D s 44100 n 2 l 0:07.680 i 24
+F "MF-TC1-048-Chord Loops-125bpm Em.wav" 2032172 0 1748958689 0
+D s 44100 n 2 l 0:07.680 i 24
+F "MF-WHTNO1-016(a)-Drum Loop-124bpm.wav" 2048564 0 1748958689 0
+D s 44100 n 2 l 0:07.741 i 24
+F "MF-WHTNO1-02(b)-Drum Loop-124bpm.wav" 2048564 0 1748958690 0
+D s 44100 n 2 l 0:07.741 i 24
+F Snare-02.wav 127052 0 1748958690 0
+D s 44100 n 2 l 0:00.480 i 24
+F Snare-04.wav 127052 0 1748958690 0
+D s 44100 n 2 l 0:00.480 i 24
+F "TC-Chort Hit-01 Dm.wav" 127052 0 1748958690 0
+D s 44100 n 2 l 0:00.480 i 24
+F "TC-Chort Hit-011 Gm.wav" 190556 0 1748958690 0
+D s 44100 n 2 l 0:00.720 i 24

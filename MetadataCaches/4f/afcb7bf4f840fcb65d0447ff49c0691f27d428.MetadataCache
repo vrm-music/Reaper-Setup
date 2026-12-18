@@ -1,0 +1,189 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Synths\SYNTH - Lead Loops"
+F "KSHMR Synth Lead Loop 01 (70, Em).wav" 1209644 0 1773258045 0
+D s 44100 n 2 l 0:06.857 i 16
+F "KSHMR Synth Lead Loop 02 (72, F Phrygian).wav" 1176044 0 1773258045 0
+D s 44100 n 2 l 0:06.666 i 16
+F "KSHMR Synth Lead Loop 03 (75, D Phyrgian).wav" 2259556 0 1773258045 0
+D t "Kshmr Synth Lead Loop 01 (75, D Phyrgian)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:12.800 i 16
+D m 1
+F "KSHMR Synth Lead Loop 04 (80, Fm).wav" 2118428 0 1773258772 0
+D t "Kshmr Synth Lead Loop 02 (80, Fm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:12.000 i 16
+D m 2
+F "KSHMR Synth Lead Loop 05 (85, Em).wav" 3986196 0 1773258772 0
+D t "Kshmr Synth Lead Loop 03 (85, Em)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:22.588 i 16
+D m 3
+F "KSHMR Synth Lead Loop 06 (89, G Phrygian).wav" 477322 0 1773258772 0
+D t "Kshmr Synth Lead Loop 04 (89, G Phryg)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:02.696 i 16
+D m 4
+F "KSHMR Synth Lead Loop 07 (90, E Phrygian) - High.wav" 1881646 0 1773258772 0
+D s 44100 n 2 l 0:10.666 i 16
+F "KSHMR Synth Lead Loop 08 (90, E Phrygian) - Low.wav" 1881646 0 1773258772 0
+D s 44100 n 2 l 0:10.666 i 16
+F "KSHMR Synth Lead Loop 09 (90, E Phrygian).wav" 1883236 0 1773258772 0
+D t "Kshmr Synth Lead Loop 07 (90, E Phrygian)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:10.666 i 16
+D m 7
+F "KSHMR Synth Lead Loop 10 (90, Fm).wav" 942428 0 1773258772 0
+D t "Kshmr Synth Lead Loop 08 (90, Fm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:05.333 i 16
+D m 8
+F "KSHMR Synth Lead Loop 11 (90, G) - Damage.wav" 1881646 0 1773258772 0
+D s 44100 n 2 l 0:10.666 i 16
+F "KSHMR Synth Lead Loop 12 (93, Am).wav" 910496 0 1773258772 0
+D s 44100 n 2 l 0:05.161 i 16
+F "KSHMR Synth Lead Loop 13 (95, Em).wav" 1784204 0 1773259061 0
+D t "Kshmr Synth Lead Loop 10 (95, Em)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:10.105 i 16
+D m 10
+F "KSHMR Synth Lead Loop 14 (95, Fm).wav" 1784204 0 1773259061 0
+D t "Kshmr Synth Lead Loop 11 (95, Fm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:10.105 i 16
+D m 11
+F "KSHMR Synth Lead Loop 15 (95, G Phrygian).wav" 1782616 0 1773259061 0
+D s 44100 n 2 l 0:10.105 i 16
+F "KSHMR Synth Lead Loop 16 (96, Em).wav" 882044 0 1773259061 0
+D s 44100 n 2 l 0:05.000 i 16
+F "KSHMR Synth Lead Loop 17 (100, Am).wav" 1695074 0 1773259061 0
+D t "Kshmr Synth Lead Loop 12 (100, Am)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 12
+F "KSHMR Synth Lead Loop 18 (100, Am).wav" 1695074 0 1773259061 0
+D t "Kshmr Synth Lead Loop 13 (100, Am)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 13
+F "KSHMR Synth Lead Loop 19 (100, Em).wav" 1695074 0 1773259061 0
+D t "Kshmr Synth Lead Loop 15 (100, Em)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 15
+F "KSHMR Synth Lead Loop 20 (100, Em).wav" 3388514 0 1773259061 0
+D t "Kshmr Synth Lead Loop 14 (100, Em)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:19.200 i 16
+D m 14
+F "KSHMR Synth Lead Loop 21 (100, Fm).mid" 374 0 1773259061 0
+D n 1 l 0:07.916
+F "KSHMR Synth Lead Loop 22 (100, Fm).wav" 3386924 0 1773259061 0
+D s 44100 n 2 l 0:19.200 i 16
+F "KSHMR Synth Lead Loop 23 (100, Fm).wav" 1695074 0 1773259061 0
+D t "Kshmr Synth Lead Loop 16 (100, Fm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:09.600 i 16
+D m 16
+F "KSHMR Synth Lead Loop 24 (100, Fm).wav" 848354 0 1773258164 0
+D t "Kshmr Synth Lead Loop 17 (100, Fm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:04.800 i 16
+D m 17
+F "KSHMR Synth Lead Loop 25 (104, Em).wav" 1629942 0 1773258164 0
+D t "Kshmr Synth Lead Loop 18 (104, Em)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:09.230 i 16
+D m 18
+F "KSHMR Synth Lead Loop 26 (105, D#m).wav" 1614434 0 1773258164 0
+D t "Kshmr Synth Lead Loop 19 (105, D#M)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:09.142 i 16
+D m 19
+F "KSHMR Synth Lead Loop 27 (108, G).mid" 231 0 1773258164 0
+D n 1 l 0:07.942
+F "KSHMR Synth Lead Loop 28 (108, G).wav" 1569638 0 1773258164 0
+D t "Kshmr Synth Lead Loop 21 (108, G Major)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:08.888 i 16
+D m 21
+F "KSHMR Synth Lead Loop 29 (110, Bm).wav" 771382 0 1773258164 0
+D t "Kshmr Synth Lead Loop 22 (110, Bm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:04.363 i 16
+D m 22
+F "KSHMR Synth Lead Loop 30 (110, Cm).wav" 1541126 0 1773258164 0
+D t "Kshmr Synth Lead Loop 23 (110, Cm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:08.727 i 16
+D m 23
+F "KSHMR Synth Lead Loop 31 (110, Dm).wav" 769792 0 1773258164 0
+D s 44100 n 2 l 0:04.363 i 16
+F "KSHMR Synth Lead Loop 32 (120, F Phyrgian).wav" 707242 0 1773258164 0
+D t "Kshmr Synth Lead Loop 25 (120, F Phyrgian)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:04.000 i 16
+D m 25
+F "KSHMR Synth Lead Loop 33 (120, F Phyrgian).wav" 1412842 0 1773258164 0
+D t "Kshmr Synth Lead Loop 24 (120, F Phyrgian)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:08.000 i 16
+D m 24
+F "KSHMR Synth Lead Loop 34 (120, F#m).wav" 1412834 0 1773258164 0
+D t "Kshmr Synth Lead Loop 26 (120, F#M)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:08.000 i 16
+D m 26
+F "KSHMR Synth Lead Loop 35 (125, Dm).mid" 190 0 1773258164 0
+D n 1 l 0:03.854
+F "KSHMR Synth Lead Loop 36 (125, Dm).wav" 677420 0 1773258164 0
+D s 44100 n 2 l 0:03.840 i 16
+F "KSHMR Synth Lead Loop 37 (125, Fm).mid" 318 0 1773258164 0
+D n 1 l 0:07.734
+F "KSHMR Synth Lead Loop 38 (125, Fm).wav" 1354796 0 1773258164 0
+D s 44100 n 2 l 0:07.680 i 16
+F "KSHMR Synth Lead Loop 39 (128, Am).mid" 341 0 1773258164 0
+D t "Jungle Anthem" n 1 l 0:08.005
+F "KSHMR Synth Lead Loop 40 (128, Am).wav" 1984544 0 1773258164 0
+D s 44100 n 2 l 0:07.500 i 24
+F "KSHMR Synth Lead Loop 41 (128, Am).wav" 2647634 0 1773258144 0
+D t "Kshmr Synth Lead Loop 27 (128, Am)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:15.000 i 16
+D m 27
+F "KSHMR Synth Lead Loop 42 (128, Em).mid" 262 0 1773258144 0
+D n 1 l 0:08.359
+F "KSHMR Synth Lead Loop 43 (128, Em).wav" 1323044 0 1773258144 0
+D s 44100 n 2 l 0:07.500 i 16
+F "KSHMR Synth Lead Loop 44 (128, Em).mid" 270 0 1773258144 0
+D n 1 l 0:08.005
+F "KSHMR Synth Lead Loop 45 (128, Em).wav" 1323044 0 1773258144 0
+D s 44100 n 2 l 0:07.500 i 16
+F "KSHMR Synth Lead Loop 46 (128, E Phrygian).mid" 310 0 1773258144 0
+D n 1 l 0:07.953
+F "KSHMR Synth Lead Loop 46 (128, E Phrygian).wav" 1323044 0 1773258144 0
+D s 44100 n 2 l 0:07.500 i 16
+F "KSHMR Synth Lead Loop 47 (130, E Phrygian).wav" 750942 0 1773258144 0
+D t "Kshmr Synth Lead Loop 29 (130, E Phrygian)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:04.247 i 16
+D m 29
+F "KSHMR Synth Lead Loop 48 (130, Fm).wav" 1304282 0 1773258144 0
+D t "Kshmr Synth Lead Loop 31 (130, Fm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:07.384 i 16
+D m 31
+F "KSHMR Synth Lead Loop 49 (130, F#m).wav" 1304282 0 1773258144 0
+D t "Kshmr Synth Lead Loop 30 (130, F#M)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:07.384 i 16
+D m 30
+F "KSHMR Synth Lead Loop 50 (140, Em).wav" 1211234 0 1773258144 0
+D t "Kshmr Synth Lead Loop 32 (140, Em)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:06.857 i 16
+D m 32
+F "KSHMR Synth Lead Loop 51 (140, Em).wav" 1211234 0 1773258144 0
+D t "Kshmr Synth Lead Loop 33 (140, Em)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:06.857 i 16
+D m 33
+F "KSHMR Synth Lead Loop 52 (140, Fm).mid" 294 0 1773258144 0
+D n 1 l 0:07.812
+F "KSHMR Synth Lead Loop 53 (140, Fm).wav" 1209644 0 1773258144 0
+D s 44100 n 2 l 0:06.857 i 16
+F "KSHMR Synth Lead Loop 54 (140, Fm).wav" 2420654 0 1773258759 0
+D t "Kshmr Synth Lead Loop 34 (140, Fm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:13.713 i 16
+D m 34
+F "KSHMR Synth Lead Loop 55 (140, Fm).wav" 1209644 0 1773258759 0
+D s 44100 n 2 l 0:06.857 i 16
+F "KSHMR Synth Lead Loop 56 (146, Em).wav" 2321418 0 1773258759 0
+D t "Kshmr Synth Lead Loop 35 (146, Em)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:13.150 i 16
+D m 35
+F "KSHMR Synth Lead Loop 57 (150, Fm).wav" 1129004 0 1773258759 0
+D s 44100 n 2 l 0:06.400 i 16
+F "KSHMR Synth Lead Loop 58 (150, Fm).wav" 566114 0 1773258759 0
+D t "Kshmr Synth Lead Loop 36 (150, Fm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:03.200 i 16
+D m 36
+F "KSHMR Synth Lead Loop 59 (150, Fm).wav" 2259554 0 1773258759 0
+D t "Kshmr Synth Lead Loop 37 (150, Fm)" a Synth b "Lead Loops" d Synth
+D s 44100 n 2 l 0:12.800 i 16
+D m 37
+F "KSHMR Synth Lead Loop 60 (150, Gm).mid" 278 0 1773258759 0
+D n 1 l 0:07.812
+F "KSHMR Synth Lead Loop 61 (150, Gm).wav" 1129004 0 1773258759 0
+D s 44100 n 2 l 0:06.400 i 16

@@ -1,0 +1,84 @@
+C10018 "D:\samples\Cymatics2020MelodyCollection-v1-b7y\Cymatics - 2020 Melody Collection"
+F "Cymatics - 2020 Classic Melody Loop 1 - 90 BPM D Maj.wav" 1881644 0 1719118920 0
+D s 44100 n 2 l 0:10.667 i 16
+F "Cymatics - 2020 Classic Melody Loop 2 - 155 BPM D# Min.wav" 4370212 0 1719118918 0
+D s 44100 n 2 l 0:24.774 i 16
+F "Cymatics - 2020 Classic Melody Loop 3 - 160 BPM A Min.wav" 1058444 0 1719118918 0
+D s 44100 n 2 l 0:06.000 i 16
+F "Cymatics - 2020 Classic Melody Loop 4 - 165 BPM D# Min.wav" 3079028 0 1719118919 0
+D s 44100 n 2 l 0:11.636 i 24
+F "Cymatics - 2020 Dark Melody Loop 1 - 83 BPM C Min.wav" 19893584 0 1719118918 0
+D y 2019-12-11 s 44100 n 2 r 1:00:00.000
+D l 1:15.181 i 24
+F "Cymatics - 2020 Dark Melody Loop 10 - 170 BPM F# Min.wav" 2988572 0 1719118920 0
+D s 44100 n 2 l 0:11.294 i 24
+F "Cymatics - 2020 Dark Melody Loop 11 - 170 BPM F# Min.wav" 2988470 0 1719118919 0
+D s 44100 n 2 l 0:11.294 i 24
+F "Cymatics - 2020 Dark Melody Loop 12 - 170 BPM B Min.wav" 2988470 0 1719118922 0
+D s 44100 n 2 l 0:11.294 i 24
+F "Cymatics - 2020 Dark Melody Loop 2 - 100 BPM G# Min.wav" 2540204 0 1719118920 0
+D s 44100 n 2 l 0:09.600 i 24
+F "Cymatics - 2020 Dark Melody Loop 3 - 126 BPM B Min.wav" 2688198 0 1719118922 0
+D t "kookup - track 7 [126bpm, b minor] (Master)" s 44100 n 2 l 0:15.238
+D i 16
+F "Cymatics - 2020 Dark Melody Loop 4 - 128 BPM C Min.wav" 2646200 0 1719118921 0
+D t "kookup - track 10 [128bpm, c minor] (Master)" s 44100 n 2 l 0:15.000
+D i 16
+F "Cymatics - 2020 Dark Melody Loop 5 - 139 BPM A Min.wav" 3655052 0 1719118917 0
+D s 44100 n 2 l 0:13.813 i 24
+F "Cymatics - 2020 Dark Melody Loop 6 - 152 BPM D Min.wav" 6684776 0 1719118919 0
+D s 44100 n 2 l 0:25.263 i 24
+F "Cymatics - 2020 Dark Melody Loop 7 - 155 BPM A# Min.wav" 3277670 0 1719118921 0
+D s 44100 n 2 l 0:12.387 i 24
+F "Cymatics - 2020 Dark Melody Loop 8 - 156 BPM D# Min.wav" 1085584 0 1719118918 0
+D s 44100 n 2 l 0:06.154 i 16
+F "Cymatics - 2020 Dark Melody Loop 9 - 160 BPM F Min.wav" 3175244 0 1719118922 0
+D s 44100 n 2 l 0:12.000 i 24
+F "Cymatics - 2020 Lofi Melody Loop 1 - 80 BPM D# Min.wav" 2116844 0 1719118920 0
+D s 44100 n 2 l 0:12.000 i 16
+F "Cymatics - 2020 Lofi Melody Loop 2 - 90 BPM C Min.wav" 1881644 0 1719118919 0
+D s 44100 n 2 l 0:10.667 i 16
+F "Cymatics - 2020 Nostalgic Melody Loop 1 - 90 BPM E Min.wav" 1881644 0 1719118918 0
+D s 44100 n 2 l 0:10.667 i 16
+F "Cymatics - 2020 Nostalgic Melody Loop 10 - 160 BPM A Min.wav" 3175244 0 1719118921 0
+D s 44100 n 2 l 0:12.000 i 24
+F "Cymatics - 2020 Nostalgic Melody Loop 11 - 160 BPM A# Maj.wav" 1058444 0 1719118922 0
+D s 44100 n 2 l 0:06.000 i 16
+F "Cymatics - 2020 Nostalgic Melody Loop 12 - 160 BPM A# Min.wav" 1058444 0 1719118921 0
+D s 44100 n 2 l 0:06.000 i 16
+F "Cymatics - 2020 Nostalgic Melody Loop 2 - 110 BPM A# Min.wav" 4618520 0 1719118919 0
+D s 44100 n 2 l 0:17.455 i 24
+F "Cymatics - 2020 Nostalgic Melody Loop 3 - 140 BPM E Min.wav" 1209644 0 1719118922 0
+D s 44100 n 2 l 0:06.857 i 16
+F "Cymatics - 2020 Nostalgic Melody Loop 4 - 147 BPM A# Min.wav" 1152044 0 1719118919 0
+D s 44100 n 2 l 0:06.531 i 16
+F "Cymatics - 2020 Nostalgic Melody Loop 5 - 150 BPM C# Min.wav" 1129004 0 1719118922 0
+D s 44100 n 2 l 0:06.400 i 16
+F "Cymatics - 2020 Nostalgic Melody Loop 6 - 150 BPM E Min.wav" 2257964 0 1719118922 0
+D s 44100 n 2 l 0:12.800 i 16
+F "Cymatics - 2020 Nostalgic Melody Loop 7 - 150 BPM B Min.wav" 3386924 0 1719118920 0
+D s 44100 n 2 l 0:12.800 i 24
+F "Cymatics - 2020 Nostalgic Melody Loop 8 - 160 BPM G Min.wav" 3175244 0 1719118921 0
+D s 44100 n 2 l 0:12.000 i 24
+F "Cymatics - 2020 Nostalgic Melody Loop 9 - 160 BPM G# Min.wav" 3175244 0 1719118919 0
+D s 44100 n 2 l 0:12.000 i 24
+F "Cymatics - 2020 Various Melody Loop 1 - 100 BPM F Min.wav" 1693484 0 1719118920 0
+D s 44100 n 2 l 0:09.600 i 16
+F "Cymatics - 2020 Various Melody Loop 10 - 170 BPM C Min.wav" 996188 0 1719118921 0
+D s 44100 n 2 l 0:05.647 i 16
+F "Cymatics - 2020 Various Melody Loop 2 - 100 BPM A# Min.wav" 1693484 0 1719118918 0
+D s 44100 n 2 l 0:09.600 i 16
+F "Cymatics - 2020 Various Melody Loop 3 - 110 BPM G Min.wav" 3079028 0 1719118920 0
+D s 44100 n 2 l 0:17.455 i 16
+F "Cymatics - 2020 Various Melody Loop 4 - 130 BPM A Min.wav" 1302692 0 1719118920 0
+D s 44100 n 2 l 0:07.385 i 16
+F "Cymatics - 2020 Various Melody Loop 5 - 135 BPM C Min.wav" 5017644 0 1719118918 0
+D s 44100 n 2 l 0:28.444 i 16
+F "Cymatics - 2020 Various Melody Loop 6 - 145 BPM B Min.wav" 1167936 0 1719118918 0
+D s 44100 n 2 l 0:06.621 i 16
+F "Cymatics - 2020 Various Melody Loop 7 - 145 BPM F# Min.wav" 1152044 0 1719118920 0
+D s 44100 n 2 l 0:06.531 i 16
+F "Cymatics - 2020 Various Melody Loop 8 - 150 BPM C# Min.wav" 1129004 0 1719118919 0
+D s 44100 n 2 l 0:06.400 i 16
+F "Cymatics - 2020 Various Melody Loop 9 - 150 BPM F Min.wav" 1129004 0 1719118919 0
+D s 44100 n 2 l 0:06.400 i 16

@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Fortress 01 25m"
+F "Fortress 01 25m FOA.wav" 4243056 0 1784712989 0
+D t "Fortress 01 25m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Three fast sequential echos with diffuse tail.  Ambisonics B-Format 1st order." d "Medieval courtyard in a stone fortress. Three fast sequential echos with diffuse tail.  Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.479 i 24 m 0
+D j "mime:image/jpeg offset:3732800 length:133517"
+F "Fortress 01 25m HOA3.wav" 15438922 0 1784713280 0
+D t "Fortress 01 25m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Three fast sequential echos with diffuse tail.  Ambisonics B-Format 3rd order, TOA." d "Medieval courtyard in a stone fortress. Three fast sequential echos with diffuse tail.  Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.479 i 24 m 0
+D j "mime:image/jpeg offset:14928554 length:133517"
+F "Fortress 01 25m Quad.wav" 4242948 0 1784713147 0
+D t "Fortress 01 25m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Three fast sequential echos with diffuse tail.  Quadrophonic 4.0." d "Medieval courtyard in a stone fortress. Three fast sequential echos with diffuse tail.  Quadrophonic 4.0." s 48000
+D n 4 l 0:06.479 i 24 m 0
+D j "mime:image/jpeg offset:3732788 length:133517"
+F "Fortress 01 25m Stereo.wav" 2376956 0 1784713148 0
+D t "Fortress 01 25m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Three fast sequential echos with diffuse tail.  Stereo 2.0." d "Medieval courtyard in a stone fortress. Three fast sequential echos with diffuse tail.  Stereo 2.0." s 48000
+D n 2 l 0:06.479 i 24 m 0
+D j "mime:image/jpeg offset:1866826 length:133517"

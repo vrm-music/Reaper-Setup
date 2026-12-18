@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Stone Quarry 01 300m"
+F "Stone Quarry 01 300m FOA.wav" 6268694 0 1784713184 0
+D t "Stone Quarry 01 300m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large stone quarry with very high walls. Slapping echos with very diffuse and long reverberation. Ambisonics B-Format 1st order." d "Large stone quarry with very high walls. Slapping echos with very diffuse and long reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:09.508 i 24 m 0
+D j "mime:image/jpeg offset:5477771 length:210286"
+F "Stone Quarry 01 300m HOA3.wav" 22699428 0 1784713277 0
+D t "Stone Quarry 01 300m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large stone quarry with very high walls. Slapping echos with very diffuse and long reverberation. Ambisonics B-Format 3rd order, TOA." d "Large stone quarry with very high walls. Slapping echos with very diffuse and long reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:09.508 i 24 m 0
+D j "mime:image/jpeg offset:21908393 length:210286"
+F "Stone Quarry 01 300m Quad.wav" 6268586 0 1784713257 0
+D t "Stone Quarry 01 300m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large stone quarry with very high walls. Slapping echos with very diffuse and long reverberation. Quadrophonic 4.0." d "Large stone quarry with very high walls. Slapping echos with very diffuse and long reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:09.508 i 24 m 0
+D j "mime:image/jpeg offset:5477759 length:210286"
+F "Stone Quarry 01 300m Stereo.wav" 3530116 0 1784713296 0
+D t "Stone Quarry 01 300m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Large stone quarry with very high walls. Slapping echos with very diffuse and long reverberation. Stereo 2.0." d "Large stone quarry with very high walls. Slapping echos with very diffuse and long reverberation. Stereo 2.0." s 48000
+D n 2 l 0:09.508 i 24 m 0
+D j "mime:image/jpeg offset:2739319 length:210286"

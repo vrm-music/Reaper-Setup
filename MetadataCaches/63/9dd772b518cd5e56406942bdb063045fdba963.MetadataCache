@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Forest 04 10m"
+F "Forest 04 10m FOA.wav" 1930420 0 1784713281 0
+D t "Forest 04 10m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small pit with undergrowth in forest with high trees. Short, close and muffled reflections with distinct tonal character. Ambisonics B-Format 1st order." d "Small pit with undergrowth in forest with high trees. Short, close and muffled reflections with distinct tonal character. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:01.959 i 24 m 0
+D j "mime:image/jpeg offset:1129576 length:212471"
+F "Forest 04 10m HOA3.wav" 5316510 0 1784713281 0
+D t "Forest 04 10m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small pit with undergrowth in forest with high trees. Short, close and muffled reflections with distinct tonal character. Ambisonics B-Format 3rd order, TOA." d "Small pit with undergrowth in forest with high trees. Short, close and muffled reflections with distinct tonal character. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:01.959 i 24 m 0
+D j "mime:image/jpeg offset:4515562 length:212471"
+F "Forest 04 10m Quad.wav" 1930304 0 1784713281 0
+D t "Forest 04 10m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small pit with undergrowth in forest with high trees. Short, close and muffled reflections with distinct tonal character. Quadrophonic 4.0." d "Small pit with undergrowth in forest with high trees. Short, close and muffled reflections with distinct tonal character. Quadrophonic 4.0." s 48000
+D n 4 l 0:01.959 i 24 m 0
+D j "mime:image/jpeg offset:1129564 length:212471"
+F "Forest 04 10m Stereo.wav" 1365948 0 1784713179 0
+D t "Forest 04 10m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small pit with undergrowth in forest with high trees. Short, close and muffled reflections with distinct tonal character. Stereo 2.0." d "Small pit with undergrowth in forest with high trees. Short, close and muffled reflections with distinct tonal character. Stereo 2.0." s 48000
+D n 2 l 0:01.959 i 24 m 0
+D j "mime:image/jpeg offset:565230 length:212471"

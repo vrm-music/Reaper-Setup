@@ -1,0 +1,80 @@
+desc:MT Power DrumKit 2 to Myspace Kit MIDI Mapper
+// Translates MIDI notes from MT Power DrumKit 2 keymap to Myspace_Kit keymap.
+// Place this JSFX before the Myspace Kit drum sampler on the track FX chain.
+
+in_pin:none
+out_pin:none
+
+slider1:0<0,1,1{Pass Through,Block}>Unmapped Notes
+
+@init
+// Allocate 128-slot note lookup table at memory index 0
+map = 0;
+
+function init_map() local(i) (
+  // Default: -1 (unmapped)
+  i = 0;
+  loop(128,
+    map[i] = -1;
+    i += 1;
+  );
+
+  // --- Kick ---
+  map[33] = 24; // Kick -> Kick (24)
+  map[35] = 23; // Kick -> Kick (23)
+  map[36] = 24; // Kick -> Kick (24)
+
+  // --- Snare & Side-Stick ---
+  map[37] = 30; // Side-Stick -> Snare Stick (30)
+  map[38] = 26; // Snare -> Snare (26)
+  map[39] = 26; // Snare -> Snare (26)
+  map[40] = 26; // Snare -> Snare (26)
+
+  // --- Toms ---
+  map[41] = 36; // Tom Low -> F_Tom2 (36)
+  map[43] = 35; // Tom Low -> F_Tom1 (35)
+  map[45] = 34; // Tom Mid -> R_Tom2 (34)
+  map[47] = 34; // Tom Mid -> R_Tom2 (34)
+  map[48] = 33; // Tom Hi -> R_Tom1 (33)
+  map[50] = 33; // Tom Hi -> R_Tom1 (33)
+
+  // --- Hi-Hat ---
+  map[42] = 42; // Hi-Hat closed -> HH Close (42)
+  map[44] = 43; // Hi-Hat half open -> HH Loose (43)
+  map[46] = 45; // Hi-Hat open -> HH Open (45)
+  map[60] = 45; // Hi-Hat open -> HH Open (45)
+  map[61] = 43; // Hi-Hat half open -> HH Loose (43)
+  map[62] = 42; // Hi-Hat closed -> HH Close (42)
+  map[63] = 42; // Hi-Hat closed -> HH Close (42)
+  map[65] = 48; // Hi-Hat Pedal -> HH Pedal (48)
+
+  // --- Cymbals & Ride ---
+  map[49] = 56; // Crash Left -> L_Crash_Mid (56)
+  map[51] = 38; // Ride -> R_Ride (38)
+  map[52] = 65; // China -> L_China (65)
+  map[53] = 37; // Ride Bell -> R_Ride_Bell (37)
+  map[55] = 76; // Splash -> L_Splash (76)
+  map[57] = 62; // Crash Right -> R_Crash_Mid (62)
+  map[58] = 63; // Crash Right stopped -> R_Choke_Mid (63)
+);
+
+init_map();
+
+@block
+while (midirecv(offset, msg1, msg2, msg3)) (
+  status = msg1 & 0xF0;
+
+  // Translate Note On (0x90), Note Off (0x80), and Poly Aftertouch (0xA0)
+  (status == 0x90 || status == 0x80 || status == 0xA0) ? (
+    note = msg2 & 0x7F;
+    mapped = map[note];
+    mapped >= 0 ? (
+      midisend(offset, msg1, mapped, msg3);
+    ) : (
+      slider1 == 0 ? midisend(offset, msg1, msg2, msg3);
+    );
+  ) : (
+    // Pass through all other MIDI messages (CC, Pitch Bend, Program Change, etc.)
+    midisend(offset, msg1, msg2, msg3);
+  );
+);

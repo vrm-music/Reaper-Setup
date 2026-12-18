@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Hillside Dirt 40m"
+F "Hillside Dirt 40m FOA.wav" 2281264 0 1784713294 0
+D t "Hillside Dirt 40m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Hill of wet soil on an open grass field. Bright and smooth reverberation fading with soft pulsation. Ambisonics B-Format 1st order." d "Hill of wet soil on an open grass field. Bright and smooth reverberation fading with soft pulsation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:02.859 i 24 m 0
+D j "mime:image/jpeg offset:1648103 length:167280"
+F "Hillside Dirt 40m HOA3.wav" 7222988 0 1784713131 0
+D t "Hillside Dirt 40m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Hill of wet soil on an open grass field. Bright and smooth reverberation fading with soft pulsation. Ambisonics B-Format 3rd order, TOA." d "Hill of wet soil on an open grass field. Bright and smooth reverberation fading with soft pulsation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:02.859 i 24 m 0
+D j "mime:image/jpeg offset:6589721 length:167280"
+F "Hillside Dirt 40m Quad.wav" 2281150 0 1784713295 0
+D t "Hillside Dirt 40m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Hill of wet soil on an open grass field. Bright and smooth reverberation fading with soft pulsation. Quadrophonic 4.0." d "Hill of wet soil on an open grass field. Bright and smooth reverberation fading with soft pulsation. Quadrophonic 4.0." s 48000
+D n 4 l 0:02.859 i 24 m 0
+D j "mime:image/jpeg offset:1648091 length:167280"
+F "Hillside Dirt 40m Stereo.wav" 1457522 0 1784713295 0
+D t "Hillside Dirt 40m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Hill of wet soil on an open grass field. Bright and smooth reverberation fading with soft pulsation. Stereo 2.0." d "Hill of wet soil on an open grass field. Bright and smooth reverberation fading with soft pulsation. Stereo 2.0." s 48000
+D n 2 l 0:02.859 i 24 m 0
+D j "mime:image/jpeg offset:824485 length:167280"

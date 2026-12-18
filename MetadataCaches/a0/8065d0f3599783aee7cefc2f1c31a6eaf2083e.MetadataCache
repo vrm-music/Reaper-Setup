@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Hills Grass 60m"
+F "Hills Grass 60m FOA.wav" 4735196 0 1784713179 0
+D t "Hills Grass 60m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Vast landscape with soft grass hills. Very warm and diffused tail evenly fading into distance. Ambisonics B-Format 1st order." d "Vast landscape with soft grass hills. Very warm and diffused tail evenly fading into distance. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:07.427 i 24 m 0
+D j "mime:image/jpeg offset:4279143 length:118570"
+F "Hills Grass 60m HOA3.wav" 17570074 0 1784713279 0
+D t "Hills Grass 60m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Vast landscape with soft grass hills. Very warm and diffused tail evenly fading into distance. Ambisonics B-Format 3rd order, TOA." d "Vast landscape with soft grass hills. Very warm and diffused tail evenly fading into distance. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:07.427 i 24 m 0
+D j "mime:image/jpeg offset:17113905 length:118570"
+F "Hills Grass 60m Quad.wav" 4735092 0 1784713202 0
+D t "Hills Grass 60m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Vast landscape with soft grass hills. Very warm and diffused tail evenly fading into distance. Quadrophonic 4.0." d "Vast landscape with soft grass hills. Very warm and diffused tail evenly fading into distance. Quadrophonic 4.0." s 48000
+D n 4 l 0:07.427 i 24 m 0
+D j "mime:image/jpeg offset:4279131 length:118570"
+F "Hills Grass 60m Stereo.wav" 2595932 0 1784713203 0
+D t "Hills Grass 60m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Vast landscape with soft grass hills. Very warm and diffused tail evenly fading into distance. Stereo 2.0." d "Vast landscape with soft grass hills. Very warm and diffused tail evenly fading into distance. Stereo 2.0." s 48000
+D n 2 l 0:07.427 i 24 m 0
+D j "mime:image/jpeg offset:2140001 length:118570"

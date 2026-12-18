@@ -1,0 +1,47 @@
+41  41 Low Floor Tom
+62  62 Mute Hi Conga
+68  68 Low Agogo
+35  35 Acoustic Bass Drum
+48  48 Hi-Mid Tom
+77  77 Low Wood Block
+39  39 Hand Clap
+56  56 Cowbell
+61  61 Low Bongo
+51  51 Ride Cymbal 1
+54  54 Tambourine
+44  44 Pedal Hi-Hat
+37  37 Side Stick
+75  75 Claves
+46  46 Open Hi-Hat
+50  50 High Tom
+57  57 Crash Cymbal 2
+76  76 Hi Wood Block
+66  66 Low Timbale
+59  59 Ride Cymbal 2
+52  52 Chinese Cymbal
+58  58 Vibraslap
+60  60 Hi Bongo
+47  47 Low-Mid Tom
+81  81 Open Triangle
+72  72 Long Whistle
+45  45 Low Tom
+79  79 Open Cuica
+43  43 High Floor Tom
+71  71 Short Whistle
+69  69 Cabasa
+55  55 Splash Cymbal
+70  70 Maracas
+40  40 Electric Snare
+42  42 Closed Hi-Hat
+78  78 Mute Cuica
+64  64 Low Conga
+38  38 Acoustic Snare
+36  36 Bass Drum 1
+49  49 Crash Cymbal 1
+65  65 High Timbale
+80  80 Mute Triangle
+53  53 Ride Bell
+74  74 Long Guiro
+73  73 Short Guiro
+67  67 High Agogo
+63  63 Open Hi Conga

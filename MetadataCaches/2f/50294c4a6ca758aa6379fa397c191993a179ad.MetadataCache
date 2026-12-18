@@ -1,0 +1,23 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Pop\KSHMR Pop SS - Organ Pop (128, C)"
+F "KSHMR Pop SS - Organ Pop (128, C) - Bass.mid" 292 0 1773258466 0
+D n 1 l 0:16.005
+F "KSHMR Pop SS - Organ Pop (128, C) - Bass.wav" 2647584 0 1773258466 0
+D t "Kshmr Ss2 128 Organ Pop Bass C" a Pop b "Organ Pop (128, C)" d Pop
+D s 44100 n 2 l 0:15.000 i 16
+D m 128
+F "KSHMR Pop SS - Organ Pop (128, C) - Guitar.wav" 5293586 0 1773258466 0
+D t "Kshmr Ss2 128 Organ Pop Guitar C" a Pop b "Organ Pop (128, C)" d Pop
+D s 44100 n 2 l 0:30.000 i 16
+D m 128
+F "KSHMR Pop SS - Organ Pop (128, C) - Pads.mid" 1013 0 1773258426 0
+D n 1 l 0:32.005
+F "KSHMR Pop SS - Organ Pop (128, C) - Pads.wav" 5293584 0 1773258426 0
+D t "Kshmr Ss2 128 Organ Pop Pads C" a Pop b "Organ Pop (128, C)" d Pop
+D s 44100 n 2 l 0:30.000 i 16
+D m 128
+F "KSHMR Pop SS - Organ Pop (128, C) - Vocal.mid" 145 0 1773258426 0
+D n 1 l 0:15.255
+F "KSHMR Pop SS - Organ Pop (128, C) - Vocal.wav" 2647584 0 1773258426 0
+D t "Kshmr Ss2 128 Organ Pop Voice C" a Pop b "Organ Pop (128, C)" d Pop
+D s 44100 n 2 l 0:15.000 i 16
+D m 128

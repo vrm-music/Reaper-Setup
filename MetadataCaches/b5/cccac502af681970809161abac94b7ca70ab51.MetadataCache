@@ -1,0 +1,39 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Dance"
+F "KSHMR Dance SS - Adventure Unknown (134, D#m) - Full.wav" 2508846 0 1773258539 0
+D s 44100 n 2 l 0:14.222 i 16
+F "KSHMR Dance SS - Amsterdam Party (125, Fm).wav" 1354466 0 1773258233 0
+D s 44100 n 2 l 0:07.678 i 16
+F "KSHMR Dance SS - Enchanted Forest (95, Em) - Full.wav" 1782618 0 1773258233 0
+D s 44100 n 2 l 0:10.105 i 16
+F "KSHMR Dance SS - Grinder (128, Em) - Full.wav" 1324588 0 1773258233 0
+D t "Kshmr Ss2 128 Grinder Full Em" a Dance b "Grinder (128, Em)" d Dance
+D s 44100 n 2 l 0:07.500 i 16
+D m 128
+F "KSHMR Dance SS - Hate Me (120, A#m).wav" 2822446 0 1773258885 0
+D s 44100 n 2 l 0:16.000 i 16
+F "KSHMR Dance SS - Hearts Of The World (114, Am) - Full.wav" 2972560 0 1773258885 0
+D t "Kshmr Ss2 114 Hearts Of The World Full Am" a Dance b "Hearts Of The World (114, Am)" d Dance
+D s 44100 n 2 l 0:16.842 i 16
+D m 114
+F "KSHMR Dance SS - Hero's Journey (128, Em) - Full.wav" 5293604 0 1773258885 0
+D t "Kshmr Ss2 128 Hero's Journey Full Em" a Dance b "Hero's Journey (128, Em)" d Dance
+D s 44100 n 2 l 0:30.000 i 16
+D m 128
+F "KSHMR Dance SS - Hollow Thoughts (125, Em) - Full.wav" 2709548 0 1773258696 0
+D s 44100 n 2 l 0:15.360 i 16
+F "KSHMR Dance SS - Loved By You (118, B) - Full.wav" 2870284 0 1773258697 0
+D s 44100 n 2 l 0:16.271 i 16
+F "KSHMR Dance SS - Moombah Masala (110, G#m) - Full.wav" 3080588 0 1773257971 0
+D t "Kshmr Ss2 110 Moombah Masala Full G#M" a Dance b "Moombah Masala (110, G#M)" d Dance
+D s 44100 n 2 l 0:17.454 i 16
+D m 110
+F "KSHMR Dance SS - Sahara (140, Gm).wav" 2419246 0 1773258158 0
+D s 44100 n 2 l 0:13.714 i 16
+F "KSHMR Dance SS - Tru Luv (105, G) - Full.wav" 1612846 0 1773258158 0
+D s 44100 n 2 l 0:09.142 i 16
+F "KSHMR Dance SS - Whistle Wit It (128, Em).wav" 2646046 0 1773258073 0
+D s 44100 n 2 l 0:15.000 i 16
+F "KSHMR Dance SS - Wreckage (128, Em) - Full.wav" 1324592 0 1773258073 0
+D t "Kshmr Ss2 128 Wreckage Full Em" a Dance b "Wreckage (128, Em)" d Dance
+D s 44100 n 2 l 0:07.500 i 16
+D m 128

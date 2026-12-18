@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: stemwerk-core
+Version: 0.1.1
+Summary: AI stem separation engine for the flarkAUDIO ecosystem.
+Requires-Python: <3.13,>=3.10
+Requires-Dist: soundfile
+Provides-Extra: gpu
+Provides-Extra: directml
+Provides-Extra: rocm

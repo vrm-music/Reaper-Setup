@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Fortress 04 30m"
+F "Fortress 04 30m FOA.wav" 3241568 0 1784713279 0
+D t "Fortress 04 30m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small closed medieval courtyard in a stone fortress. Strongly diffused and bright reverberation. Ambisonics B-Format 1st order." d "Small closed medieval courtyard in a stone fortress. Strongly diffused and bright reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:04.657 i 24 m 0
+D j "mime:image/jpeg offset:2683793 length:146711"
+F "Fortress 04 30m HOA3.wav" 11290380 0 1784713296 0
+D t "Fortress 04 30m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small closed medieval courtyard in a stone fortress. Strongly diffused and bright reverberation. Ambisonics B-Format 3rd order, TOA." d "Small closed medieval courtyard in a stone fortress. Strongly diffused and bright reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:04.657 i 24 m 0
+D j "mime:image/jpeg offset:10732499 length:146711"
+F "Fortress 04 30m Quad.wav" 3241454 0 1784713295 0
+D t "Fortress 04 30m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small closed medieval courtyard in a stone fortress. Strongly diffused and bright reverberation. Quadrophonic 4.0." d "Small closed medieval courtyard in a stone fortress. Strongly diffused and bright reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:04.657 i 24 m 0
+D j "mime:image/jpeg offset:2683781 length:146711"
+F "Fortress 04 30m Stereo.wav" 1899978 0 1784713295 0
+D t "Fortress 04 30m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small closed medieval courtyard in a stone fortress. Strongly diffused and bright reverberation. Stereo 2.0." d "Small closed medieval courtyard in a stone fortress. Strongly diffused and bright reverberation. Stereo 2.0." s 48000
+D n 2 l 0:04.657 i 24 m 0
+D j "mime:image/jpeg offset:1342327 length:146711"

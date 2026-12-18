@@ -1,0 +1,273 @@
+C10018 "E:\REAPER\samples\Splice - KSHMR Songstarters Vol. 1\MIDI"
+F KSHMR_100_arabian_nights_flute_Cmin.mid 164 0 1773257303 0
+D t KSHMR_100_arabian_nights_flute_Cmin n 1 l 0:07.005
+F KSHMR_100_arabian_nights_strings_Cmin.mid 521 0 1773257299 0
+D t KSHMR_100_arabian_nights_strings_Cmin n 1 l 0:08.005
+F KSHMR_100_carousel_bass_A#maj.mid 340 0 1773257299 0
+D t Transport d "Hardware Interface II" p 100 n 1
+D l 0:08.000
+F KSHMR_100_carousel_guitar_A#maj.mid 393 0 1773257299 0
+D t KSHMR_100_carousel_guitar_A#maj n 1 l 0:07.973
+F KSHMR_100_carousel_synth_A#maj.mid 223 0 1773257303 0
+D t KSHMR_100_carousel_synth_A#maj n 1 l 0:07.630
+F KSHMR_100_catching_up_bass_C#min.mid 319 0 1773257300 0
+D t Transport d "Hardware Interface II" p 100 n 1
+D l 0:08.000
+F KSHMR_100_catching_up_lead_C#min.mid 303 0 1773257300 0
+D t KSHMR_100_catching_up_lead_C#min n 1 l 0:08.005
+F KSHMR_100_catching_up_synth_piano_C#min.mid 574 0 1773257299 0
+D t KSHMR_100_catching_up_synth_piano_C#min n 1 l 0:08.005
+F KSHMR_100_crystal_skies_arpeggio_Dmin.mid 232 0 1773257303 0
+D t KSHMR_100_crystal_skies_arpeggio_Dmin n 1 l 0:08.005
+F KSHMR_100_crystal_skies_bass_Dmin.mid 134 0 1773257303 0
+D t KSHMR_100_crystal_skies_bass_Dmin n 1 l 0:08.005
+F KSHMR_100_crystal_skies_lead_Dmin.mid 464 0 1773257299 0
+D t KSHMR_100_crystal_skies_lead_Dmin n 1 l 0:08.005
+F KSHMR_100_farther_bells_F#maj.mid 356 0 1773257299 0
+D t KSHMR_100_farther_bells_F#maj n 1 l 0:07.630
+F KSHMR_100_farther_chords_F#maj.mid 577 0 1773257299 0
+D t KSHMR_100_farther_chords_F#maj n 1 l 0:08.005
+F KSHMR_100_farther_piano_F#maj.mid 576 0 1773257299 0
+D t KSHMR_100_farther_piano_F#maj n 1 l 0:08.005
+F KSHMR_100_farther_strings_F#maj.mid 334 0 1773257300 0
+D t KSHMR_100_farther_strings_F#maj n 1 l 0:03.880
+F KSHMR_100_lonely_lullaby_lead_Fmin.mid 307 0 1773257300 0
+D t KSHMR_100_lonely_lullaby_lead_Fmin n 1 l 0:07.885
+F KSHMR_100_mexican_spaghetti_guitar_01_Cmin.mid 945 0 1773257299 0
+D t KSHMR_100_mexican_spaghetti_guitar_01_Cmin n 1 l 0:13.973
+F KSHMR_100_mexican_spaghetti_guitar_02_Cmin.mid 1180 0 1773257299 0
+D t Transport d "Hardware Interface II" p 100 n 1
+D l 0:16.000
+F KSHMR_100_mexican_spaghetti_trumpet_Cmin.mid 380 0 1773257299 0
+D t KSHMR_100_mexican_spaghetti_trumpet_Cmin n 1 l 0:07.927
+F KSHMR_100_palm_trees_bass_Gmin.mid 252 0 1773257303 0
+D t KSHMR_100_palm_trees_bass_Gmin n 1 l 0:08.005
+F KSHMR_100_palm_trees_chords_Gmin.mid 315 0 1773257300 0
+D t KSHMR_100_palm_trees_chords_Gmin n 1 l 0:07.630
+F KSHMR_100_palm_trees_guitar_01_Gmin.mid 258 0 1773257303 0
+D t KSHMR_100_palm_trees_guitar_01_Gmin n 1 l 0:07.854
+F KSHMR_100_palm_trees_guitar_02_Gmin.mid 383 0 1773257299 0
+D t KSHMR_100_palm_trees_guitar_02_Gmin n 1 l 0:07.875
+F KSHMR_100_palm_trees_lead_Gmin.mid 248 0 1773257303 0
+D t KSHMR_100_palm_trees_lead_Gmin n 1 l 0:07.859
+F KSHMR_100_shades_of_blue_bass_Dmin.mid 227 0 1773257303 0
+D t KSHMR_100_shades_of_blue_bass_Dmin n 1 l 0:08.005
+F KSHMR_100_shades_of_blue_guitar_Dmin.mid 419 0 1773257299 0
+D t KSHMR_100_shades_of_blue_guitar_Dmin n 1 l 0:08.005
+F KSHMR_100_shades_of_blue_pads_Dmin.mid 205 0 1773257303 0
+D t KSHMR_100_shades_of_blue_pads_Dmin n 1 l 0:08.005
+F KSHMR_100_shades_of_blue_synth_Dmin.mid 149 0 1773257303 0
+D t KSHMR_100_shades_of_blue_synth_Dmin n 1 l 0:06.500
+F KSHMR_100_the_moment_bass_D#min.mid 220 0 1773257303 0
+D t KSHMR_100_the_moment_bass_D#min n 1 l 0:08.005
+F KSHMR_100_the_moment_guitar_D#min.mid 226 0 1773257303 0
+D t KSHMR_100_the_moment_guitar_D#min n 1 l 0:08.005
+F KSHMR_105_galaxies_away_arpeggio_Cmaj.mid 260 0 1773257303 0
+D t KSHMR_105_galaxies_away_arpeggio_Cmaj n 1 l 0:04.005
+F KSHMR_105_galaxies_away_bass_Cmaj.mid 660 0 1773257299 0
+D t KSHMR_105_galaxies_away_bass_Cmaj n 1 l 0:32.005
+F KSHMR_105_galaxies_away_chords_01_Cmaj.mid 281 0 1773257302 0
+D t KSHMR_105_galaxies_away_chords_01_Cmaj n 1 l 0:16.005
+F KSHMR_105_galaxies_away_chords_02_Cmaj.mid 297 0 1773257300 0
+D t KSHMR_105_galaxies_away_chords_02_Cmaj n 1 l 0:16.005
+F KSHMR_105_galaxies_away_chords_03_Cmaj.mid 2077 0 1773257298 0
+D t KSHMR_105_galaxies_away_chords_03_Cmaj n 1 l 0:16.005
+F KSHMR_105_galaxies_away_lead_Cmaj.mid 265 0 1773257303 0
+D t KSHMR_105_galaxies_away_lead_Cmaj n 1 l 0:16.005
+F KSHMR_105_vhs_fantasies_arpeggio_01_Bmaj.mid 567 0 1773257299 0
+D t KSHMR_105_vhs_fantasies_arpeggio_01_Bmaj n 1 l 0:07.942
+F KSHMR_105_vhs_fantasies_arpeggio_02_Bmaj.mid 215 0 1773257303 0
+D t KSHMR_105_vhs_fantasies_arpeggio_02_Bmaj n 1 l 0:01.005
+F KSHMR_105_vhs_fantasies_bass_Bmaj.mid 208 0 1773257303 0
+D t KSHMR_105_vhs_fantasies_bass_Bmaj n 1 l 0:08.005
+F KSHMR_105_vhs_fantasies_chords_01_Bmaj.mid 477 0 1773257299 0
+D t KSHMR_105_vhs_fantasies_chords_01_Bmaj n 1 l 0:08.005
+F KSHMR_105_vhs_fantasies_chords_02_Bmaj.mid 477 0 1773257299 0
+D t KSHMR_105_vhs_fantasies_chords_02_Bmaj n 1 l 0:08.005
+F KSHMR_105_vhs_fantasies_chords_03_Bmaj.mid 469 0 1773257299 0
+D t KSHMR_105_vhs_fantasies_chords_03_Bmaj n 1 l 0:08.005
+F KSHMR_108_all_tied_up_chords_Cmin.mid 223 0 1773257303 0
+D t KSHMR_108_all_tied_up_chords_Cmin n 1 l 0:07.255
+F KSHMR_108_all_tied_up_guitar_Cmin.mid 328 0 1773257300 0
+D t KSHMR_108_all_tied_up_guitar_Cmin n 1 l 0:08.005
+F KSHMR_108_kaleidoscope_eyes_bass_Gmin.mid 208 0 1773257303 0
+D t KSHMR_108_kaleidoscope_eyes_bass_Gmin n 1 l 0:07.880
+F KSHMR_108_kaleidoscope_eyes_chords_Gmin.mid 282 0 1773257302 0
+D t KSHMR_108_kaleidoscope_eyes_chords_Gmin n 1 l 0:07.880
+F KSHMR_108_twilight_gardens_bass_A#min.mid 340 0 1773257299 0
+D t KSHMR_108_twilight_gardens_bass_A#min n 1 l 0:07.880
+F KSHMR_108_twilight_gardens_chords_A#min.mid 290 0 1773257300 0
+D t KSHMR_108_twilight_gardens_chords_A#min n 1 l 0:08.005
+F KSHMR_108_twilight_gardens_guitar_A#min.mid 286 0 1773257302 0
+D t KSHMR_108_twilight_gardens_guitar_A#min n 1 l 0:08.005
+F KSHMR_113_digital_love_bass_Bmin.mid 884 0 1773257299 0
+D t KSHMR_113_digital_love_bass_Bmin n 1 l 0:16.255
+F KSHMR_113_digital_love_lead_Bmin.mid 475 0 1773257299 0
+D t KSHMR_113_digital_love_lead_Bmin n 1 l 0:14.364
+F KSHMR_113_dusty_keys_piano_Cmin.mid 744 0 1773257299 0
+D t KSHMR_113_dusty_keys_piano_Cmin n 1 l 0:15.953
+F KSHMR_122_castaway_bass_01_A#maj.mid 255 0 1773257303 0
+D t KSHMR_122_castaway_bass_01_A#maj n 1 l 0:08.005
+F KSHMR_122_castaway_bass_02_A#maj.mid 181 0 1773257303 0
+D t KSHMR_122_castaway_bass_02_A#maj n 1 l 0:08.005
+F KSHMR_122_castaway_chords_A#maj.mid 244 0 1773257303 0
+D t KSHMR_122_castaway_chords_A#maj n 1 l 0:08.005
+F KSHMR_122_castaway_lead_A#maj.mid 264 0 1773257303 0
+D t KSHMR_122_castaway_lead_A#maj n 1 l 0:16.005
+F KSHMR_122_castaway_piano_A#maj.mid 1365 0 1773257298 0
+D t KSHMR_122_castaway_piano_A#maj n 1 l 0:15.942
+F KSHMR_124_neon_lights_bass_Fmaj.mid 162 0 1773257303 0
+D t KSHMR_124_neon_lights_bass_Fmaj n 1 l 0:08.005
+F KSHMR_124_neon_lights_piano_01_Fmaj.mid 1122 0 1773257299 0
+D t KSHMR_124_neon_lights_piano_01_Fmaj n 1 l 0:08.005
+F KSHMR_124_neon_lights_piano_02_Fmaj.mid 258 0 1773257303 0
+D t KSHMR_124_neon_lights_piano_02_Fmaj n 1 l 0:07.880
+F KSHMR_124_neon_lights_synth_Fmaj.mid 591 0 1773257299 0
+D t KSHMR_124_neon_lights_synth_Fmaj n 1 l 0:08.005
+F KSHMR_125_last_summer_arpeggio_Gmin.mid 210 0 1773257303 0
+D t KSHMR_125_last_summer_arpeggio_Gmin n 1 l 0:01.942
+F KSHMR_125_last_summer_bass_Gmin.mid 166 0 1773257303 0
+D t KSHMR_125_last_summer_bass_Gmin n 1 l 0:16.005
+F KSHMR_125_last_summer_piano_Gmin.mid 247 0 1773257303 0
+D t KSHMR_125_last_summer_piano_Gmin n 1 l 0:16.005
+F KSHMR_125_last_summer_synth_Gmin.mid 338 0 1773257299 0
+D t KSHMR_125_last_summer_synth_Gmin n 1 l 0:30.005
+F KSHMR_125_trust_issues_bass_Gmin.mid 148 0 1773257303 0
+D t KSHMR_125_trust_issues_bass_Gmin n 1 l 0:08.005
+F KSHMR_125_trust_issues_guitar_Gmin.mid 265 0 1773257303 0
+D t KSHMR_125_trust_issues_guitar_Gmin n 1 l 0:08.005
+F KSHMR_125_trust_issues_organ_01_Gmin.mid 347 0 1773257299 0
+D t KSHMR_125_trust_issues_organ_01_Gmin n 1 l 0:08.005
+F KSHMR_125_trust_issues_organ_02_Gmin.mid 248 0 1773257303 0
+D t KSHMR_125_trust_issues_organ_02_Gmin n 1 l 0:07.255
+F KSHMR_125_trust_issues_synth_01_Gmin.mid 195 0 1773257303 0
+D t KSHMR_125_trust_issues_synth_01_Gmin n 1 l 0:07.505
+F KSHMR_126_triumphant_bass_Gmaj.mid 191 0 1773257303 0
+D t KSHMR_126_triumphant_bass_Gmaj n 1 l 0:07.505
+F KSHMR_126_triumphant_chords_01_Gmaj.mid 556 0 1773257299 0
+D t KSHMR_126_triumphant_chords_01_Gmaj n 1 l 0:08.005
+F KSHMR_126_triumphant_lead_Gmaj.mid 215 0 1773257303 0
+D t KSHMR_126_triumphant_lead_Gmaj n 1 l 0:07.755
+F KSHMR_128_brazil_parade_bass_Amin.mid 272 0 1773257302 0
+D t KSHMR_128_brazil_parade_bass_Amin n 1 l 0:07.755
+F KSHMR_128_brazil_parade_brass_Amin.mid 321 0 1773257300 0
+D t KSHMR_128_brazil_parade_brass_Amin n 1 l 0:07.739
+F KSHMR_128_golden_roses_chords_pads_Gmin.mid 538 0 1773257299 0
+D t KSHMR_128_golden_roses_chords_pads_Gmin n 1 l 0:15.505
+F KSHMR_128_wah_me_bass_Amin.mid 701 0 1773257299 0
+D t KSHMR_128_wah_me_bass_Amin n 1 l 0:15.692
+F KSHMR_128_wah_me_lead_Amin.mid 653 0 1773257299 0
+D t KSHMR_128_wah_me_lead_Amin n 1 l 0:15.692
+F KSHMR_130_80s_montage_arpeggio_Cmaj.mid 338 0 1773257299 0
+D t KSHMR_130_80s_montage_arpeggio_Cmaj n 1 l 0:03.937
+F KSHMR_130_80s_montage_bass_Cmaj.mid 590 0 1773257299 0
+D t KSHMR_130_80s_montage_bass_Cmaj n 1 l 0:15.958
+F KSHMR_130_80s_montage_chords_Cmaj.mid 848 0 1773257299 0
+D t KSHMR_130_80s_montage_chords_Cmaj n 1 l 0:16.005
+F KSHMR_132_alarm_bass_Fmin.mid 570 0 1773257299 0
+D t KSHMR_132_alarm_bass_Fmin n 1 l 0:16.005
+F KSHMR_132_alarm_lead_Fmin.mid 592 0 1773257299 0
+D t KSHMR_132_alarm_lead_Fmin n 1 l 0:15.927
+F KSHMR_140_hip_hop_boss_level_arpeggio_Cmin.mid 601 0 1773257299 0
+D t KSHMR_140_hip_hop_boss_level_arpeggio_Cmin n 1 l 0:07.942
+F KSHMR_140_hip_hop_boss_level_flutes_Cmin.mid 313 0 1773257300 0
+D t KSHMR_140_hip_hop_boss_level_flutes_Cmin n 1 l 0:07.875
+F KSHMR_140_hip_hop_boss_level_synth_Cmin.mid 374 0 1773257299 0
+D t KSHMR_140_hip_hop_boss_level_synth_Cmin n 1 l 0:07.817
+F KSHMR_145_flooded_bass_Dmin.mid 358 0 1773257299 0
+D t KSHMR_145_flooded_bass_Dmin n 1 l 0:16.005
+F KSHMR_145_flooded_keys_Dmin.mid 1098 0 1773257299 0
+D t KSHMR_145_flooded_keys_Dmin n 1 l 0:15.692
+F KSHMR_150_bending_bells_bass_Amin.mid 196 0 1773257303 0
+D t KSHMR_150_bending_bells_bass_Amin n 1 l 0:16.005
+F KSHMR_150_bending_bells_bells_Amin.mid 373 0 1773257299 0
+D t KSHMR_150_bending_bells_bells_Amin n 1 l 0:16.005
+F KSHMR_150_milky_way_chords_C#min.mid 399 0 1773257299 0
+D t KSHMR_150_milky_way_chords_C#min n 1 l 0:07.880
+F KSHMR_150_milky_way_guitar_C#min.mid 274 0 1773257302 0
+D t KSHMR_150_milky_way_guitar_C#min n 1 l 0:07.098
+F KSHMR_150_tines_and_offerings_bells_Emin.mid 511 0 1773257299 0
+D t KSHMR_150_tines_and_offerings_bells_Emin n 1 l 0:15.755
+F KSHMR_165_told_you_so_bass_Fmin.mid 214 0 1773257303 0
+D t KSHMR_165_told_you_so_bass_Fmin n 1 l 0:16.005
+F KSHMR_165_told_you_so_lead_Fmin.mid 144 0 1773257303 0
+D t KSHMR_165_told_you_so_lead_Fmin n 1 l 0:15.630
+F KSHMR_165_told_you_so_piano_Fmin.mid 847 0 1773257299 0
+D t KSHMR_165_told_you_so_piano_Fmin n 1 l 0:15.953
+F KSHMR_165_told_you_so_synth_Fmin.mid 187 0 1773257303 0
+D t KSHMR_165_told_you_so_synth_Fmin n 1 l 0:16.005
+F KSHMR_170_no_control_keys_01_Bmin.mid 248 0 1773257303 0
+D t KSHMR_170_no_control_keys_01_Bmin n 1 l 0:15.880
+F KSHMR_170_no_control_keys_02_Bmin.mid 344 0 1773257299 0
+D t KSHMR_170_no_control_keys_02_Bmin n 1 l 0:16.005
+F KSHMR_80_lovely_bells_bell_G#maj.mid 169 0 1773257303 0
+D t KSHMR_80_lovely_bells_bell_G#maj n 1 l 0:14.442
+F KSHMR_80_lovely_bells_pluck_G#maj.mid 1524 0 1773257298 0
+D t KSHMR_80_lovely_bells_pluck_G#maj n 1 l 0:15.994
+F KSHMR_80_old_record_guitar_full_Fmin.mid 315 0 1773257300 0
+D t KSHMR_80_old_record_guitar_full_Fmin n 1 l 0:08.005
+F KSHMR_83_drunken_kung_fu_bass_Fmin.mid 337 0 1773257299 0
+D t KSHMR_83_drunken_kung_fu_bass_Fmin n 1 l 0:15.505
+F KSHMR_83_drunken_kung_fu_synth_Fmin.mid 466 0 1773257299 0
+D t KSHMR_83_drunken_kung_fu_synth_Fmin n 1 l 0:15.630
+F KSHMR_84_cloudy_skies_chords_Amin.mid 517 0 1773257299 0
+D t KSHMR_84_cloudy_skies_chords_Amin n 1 l 0:07.979
+F KSHMR_84_toy_angel_bells_Fmin.mid 844 0 1773257299 0
+D t KSHMR_84_toy_angel_bells_Fmin n 1 l 0:15.916
+F KSHMR_84_toy_angel_full_orchestra_Fmin.mid 1291 0 1773257298 0
+D t KSHMR_84_toy_angel_full_orchestra_Fmin n 1 l 0:15.973
+F KSHMR_85_echoz_ss_drop_bass_Amin.mid 243 0 1773257303 0
+D t KSHMR_85_echoz_ss_drop_bass_Amin n 1 l 0:08.005
+F KSHMR_85_echoz_ss_drop_chords_Amin.mid 749 0 1773257299 0
+D t KSHMR_85_echoz_ss_drop_chords_Amin n 1 l 0:15.505
+F KSHMR_85_echoz_ss_drop_lead_01_Amin.mid 594 0 1773257299 0
+D t KSHMR_85_echoz_ss_drop_lead_01_Amin n 1 l 0:15.630
+F KSHMR_86_dungeon_flute_Fmin.mid 578 0 1773257299 0
+D t KSHMR_86_dungeon_flute_Fmin n 1 l 0:15.390
+F KSHMR_86_dungeon_orchestra_stabs_Fmin.mid 160 0 1773257303 0
+D t KSHMR_86_dungeon_orchestra_stabs_Fmin n 1 l 0:08.005
+F KSHMR_87_guitar_brett_guitar_01_Emin.mid 967 0 1773257299 0
+D t KSHMR_87_guitar_brett_guitar_01_Emin n 1 l 0:16.005
+F KSHMR_87_guitar_brett_guitar_02_Emin.mid 1107 0 1773257299 0
+D t KSHMR_87_guitar_brett_guitar_02_Emin n 1 l 0:16.005
+F KSHMR_87_guitar_brett_guitar_03_Emin.mid 334 0 1773257299 0
+D t KSHMR_87_guitar_brett_guitar_03_Emin n 1 l 0:16.005
+F KSHMR_87_speak_easy_rhodes_01_D#min.mid 197 0 1773257303 0
+D t KSHMR_87_speak_easy_rhodes_01_D#min n 1 l 0:07.994
+F KSHMR_87_speak_easy_rhodes_02_D#min.mid 178 0 1773257303 0
+D t KSHMR_87_speak_easy_rhodes_02_D#min n 1 l 0:02.000
+F KSHMR_90_autumn_skies_bass_Cmin.mid 287 0 1773257301 0
+D t KSHMR_90_autumn_skies_bass_Cmin n 1 l 0:15.984
+F KSHMR_90_autumn_skies_keys_Cmin.mid 510 0 1773257299 0
+D t KSHMR_90_autumn_skies_keys_Cmin n 1 l 0:16.005
+F KSHMR_90_hazy_reflections_bass_Dmaj.mid 390 0 1773257299 0
+D t KSHMR_90_hazy_reflections_bass_Dmaj n 1 l 0:16.005
+F KSHMR_90_hazy_reflections_guitar_Dmaj.mid 234 0 1773257303 0
+D t KSHMR_90_hazy_reflections_guitar_Dmaj n 1 l 0:15.984
+F KSHMR_90_hazy_reflections_lead_Dmaj.mid 311 0 1773257300 0
+D t KSHMR_90_hazy_reflections_lead_Dmaj n 1 l 0:16.005
+F KSHMR_90_hazy_reflections_synth_Dmaj.mid 346 0 1773257299 0
+D t KSHMR_90_hazy_reflections_synth_Dmaj n 1 l 0:14.630
+F KSHMR_90_sweet_strings_guitar_G#min.mid 1014 0 1773257299 0
+D t Transport d "Hardware Interface II" p 90.0001 n 1
+D l 0:16.000
+F KSHMR_90_sweet_strings_synth_strings_G#min.mid 945 0 1773257299 0
+D t KSHMR_90_sweet_strings_synth_strings_Gmin n 1 l 0:15.505
+F KSHMR_90_technicolor_dreams_bass_C#min.mid 341 0 1773257299 0
+D t KSHMR_90_technicolor_dreams_bass_C#min n 1 l 0:08.005
+F KSHMR_90_technicolor_dreams_chords_C#min.mid 351 0 1773257299 0
+D t KSHMR_90_technicolor_dreams_chords_C#min n 1 l 0:08.005
+F KSHMR_90_technicolor_dreams_lead_01_C#min.mid 305 0 1773257300 0
+D t KSHMR_90_technicolor_dreams_lead_01_C#min n 1 l 0:07.505
+F KSHMR_90_technicolor_dreams_lead_02_C#min.mid 409 0 1773257299 0
+D t KSHMR_90_technicolor_dreams_lead_02_C#min n 1 l 0:07.937
+F KSHMR_90_the_way_up_bass_Emin.mid 142 0 1773257303 0
+D t KSHMR_90_the_way_up_bass_Emin n 1 l 0:08.005
+F KSHMR_90_the_way_up_guitar_Emin.mid 272 0 1773257302 0
+D t KSHMR_90_the_way_up_guitar_Emin n 1 l 0:08.005
+F KSHMR_94_winged_beauties_stabs_Dmin.mid 374 0 1773257299 0
+D t KSHMR_94_winged_beauties_stabs_Dmin n 1 l 0:07.567
+F KSHMR_94_winged_beauties_strings_Dmin.mid 324 0 1773257300 0
+D t KSHMR_94_winged_beauties_strings_Dmin n 1 l 0:07.536
+F KSHMR_94_winged_beauties_voice_Dmin.mid 250 0 1773257303 0
+D t KSHMR_94_winged_beauties_voice_Dmin n 1 l 0:08.005

@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Forest Winter 02 0m"
+F "Forest Winter 02 0m FOA.wav" 4218450 0 1784713296 0
+D t "Forest Winter 02 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wide open forest with snow covered ground. Smooth medium length tail. Distinct tonal character. Ambisonics B-Format 1st order." d "Wide open forest with snow covered ground. Smooth medium length tail. Distinct tonal character. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:05.701 i 24 m 0
+D j "mime:image/jpeg offset:3284876 length:249187"
+F "Forest Winter 02 0m HOA3.wav" 14070508 0 1784713279 0
+D t "Forest Winter 02 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wide open forest with snow covered ground. Smooth medium length tail. Distinct tonal character. Ambisonics B-Format 3rd order, TOA." d "Wide open forest with snow covered ground. Smooth medium length tail. Distinct tonal character. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:05.701 i 24 m 0
+D j "mime:image/jpeg offset:13136822 length:249187"
+F "Forest Winter 02 0m Quad.wav" 4218342 0 1784713296 0
+D t "Forest Winter 02 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wide open forest with snow covered ground. Smooth medium length tail. Distinct tonal character. Quadrophonic 4.0." d "Wide open forest with snow covered ground. Smooth medium length tail. Distinct tonal character. Quadrophonic 4.0." s 48000
+D n 4 l 0:05.701 i 24 m 0
+D j "mime:image/jpeg offset:3284864 length:249187"
+F "Forest Winter 02 0m Stereo.wav" 2576318 0 1784713153 0
+D t "Forest Winter 02 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wide open forest with snow covered ground. Smooth medium length tail. Distinct tonal character. Stereo 2.0." d "Wide open forest with snow covered ground. Smooth medium length tail. Distinct tonal character. Stereo 2.0." s 48000
+D n 2 l 0:05.701 i 24 m 0
+D j "mime:image/jpeg offset:1642870 length:249187"

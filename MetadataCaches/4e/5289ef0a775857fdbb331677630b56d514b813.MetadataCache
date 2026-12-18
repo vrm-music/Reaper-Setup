@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Town Winter 0m"
+F "Town Winter 0m FOA.wav" 2626042 0 1784713125 0
+D t "Town Winter 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, snow covered square. Subtle early reflections with bright and smooth reverberation. Ambisonics B-Format 1st order." d "Small alpine town by a lake, snow covered square. Subtle early reflections with bright and smooth reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:03.343 i 24 m 0
+D j "mime:image/jpeg offset:1926572 length:185205"
+F "Town Winter 0m HOA3.wav" 8403146 0 1784713293 0
+D t "Town Winter 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, snow covered square. Subtle early reflections with bright and smooth reverberation. Ambisonics B-Format 3rd order, TOA." d "Small alpine town by a lake, snow covered square. Subtle early reflections with bright and smooth reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:03.343 i 24 m 0
+D j "mime:image/jpeg offset:7703570 length:185205"
+F "Town Winter 0m Quad.wav" 2625928 0 1784713126 0
+D t "Town Winter 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, snow covered square. Subtle early reflections with bright and smooth reverberation. Quadrophonic 4.0." d "Small alpine town by a lake, snow covered square. Subtle early reflections with bright and smooth reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:03.343 i 24 m 0
+D j "mime:image/jpeg offset:1926560 length:185205"
+F "Town Winter 0m Stereo.wav" 1663070 0 1784713127 0
+D t "Town Winter 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, snow covered square. Subtle early reflections with bright and smooth reverberation. Stereo 2.0." d "Small alpine town by a lake, snow covered square. Subtle early reflections with bright and smooth reverberation. Stereo 2.0." s 48000
+D n 2 l 0:03.343 i 24 m 0
+D j "mime:image/jpeg offset:963724 length:185205"

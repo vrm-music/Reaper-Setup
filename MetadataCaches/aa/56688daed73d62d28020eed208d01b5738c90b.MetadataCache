@@ -1,0 +1,23 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Orchestral\KSHMR Orchestral SS - Innocence Lost (85, A#m)"
+F "KSHMR Orchestral SS - Innocence Lost (85, A#m) - Choir Boy.mid" 367 0 1773258477 0
+D n 1 l 0:15.546
+F "KSHMR Orchestral SS - Innocence Lost (85, A#m) - Choir Boy.wav" 3986204 0 1773258477 0
+D t "Kshmr Ss2 85 Innocense Lost Update Choir Boy" a Orchestral b "Innocence Lost (85, A#M)" d Orchestral
+D s 44100 n 2 l 0:22.588 i 16
+D m 85
+F "KSHMR Orchestral SS - Innocence Lost (85, A#m) - Choir Girls.wav" 3986206 0 1773258477 0
+D t "Kshmr Ss2 85 Innocense Lost Update Choir Girls" a Orchestral b "Innocence Lost (85, A#M)" d Orchestral
+D s 44100 n 2 l 0:22.588 i 16
+D m 85
+F "KSHMR Orchestral SS - Innocence Lost (85, A#m) - String Longs.mid" 810 0 1773258477 0
+D n 1 l 0:16.031
+F "KSHMR Orchestral SS - Innocence Lost (85, A#m) - String Longs.wav" 3986206 0 1773258477 0
+D t "Kshmr Ss2 85 Innocense Lost Update String Longs" a Orchestral b "Innocence Lost (85, A#M)" d Orchestral
+D s 44100 n 2 l 0:22.588 i 16
+D m 85
+F "KSHMR Orchestral SS - Innocence Lost (85, A#m) - String Shorts.mid" 880 0 1773258299 0
+D n 1 l 0:15.197
+F "KSHMR Orchestral SS - Innocence Lost (85, A#m) - String Shorts.wav" 3986208 0 1773258299 0
+D t "Kshmr Ss2 85 Innocense Lost Update String Shorts" a Orchestral b "Innocence Lost (85, A#M)" d Orchestral
+D s 44100 n 2 l 0:22.588 i 16
+D m 85

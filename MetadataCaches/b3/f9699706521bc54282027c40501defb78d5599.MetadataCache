@@ -1,0 +1,27 @@
+C10018 "E:\REAPER\samples\Cymatics miscalaneous"
+F "Cymatics - Anti-Hero - 152 BPM D# Min.wav" 16711692 0 1680105458 0
+D s 44100 n 2 l 1:03.157 i 24
+F "Cymatics - Antique - 137 BPM B Min.wav" 14833100 0 1680019229 0
+D s 44100 n 2 l 0:56.058 i 24
+F "Cymatics - Barriers - 170 BPM B Min.wav" 17930658 0 1680019236 0
+D s 44100 n 2 l 1:07.764 i 24
+F "Cymatics - Black Mirror - 124 BPM D# Min Vocals.wav" 8194244 0 1680192632 0
+D s 44100 n 2 l 0:30.967 i 24
+F "Cymatics - Chrysalid - 95 BPM E Min.wav" 10695456 0 1680019229 0
+D s 44100 n 2 l 1:00.631 i 16
+F "Cymatics - Codex - 128 BPM C# Min Vocals.wav" 7938044 0 1680192634 0
+D s 44100 n 2 l 0:30.000 i 24
+F "Cymatics - Helix - 122 BPM C# Min Vocals.wav" 8327222 0 1680192633 0
+D s 44100 n 2 l 0:31.470 i 24
+F "Cymatics - Just Visiting - 160 BPM C Min.wav" 19872768 0 1680019347 0
+D y 2023-02-02 s 44100 n 2 r 1:00:00.000
+D l 1:15.000 i 24
+F "Cymatics - Sorcerer - 125 BPM A# Min.wav" 12192812 0 1680105464 0
+D s 44100 n 2 l 0:46.080 i 24
+F "Cymatics - Space - 84 BPM C# Min.wav" 4032232 0 1680105458 0
+D t "Cymatics - Space - 84 BPM C# Min (Master)" s 44100 n 2 l 0:22.857
+D i 16
+F "Cymatics - Spyro - 122 BPM C Min Vocals.wav" 8328578 0 1680192631 0
+D s 44100 n 2 l 0:31.475 i 24
+F "Cymatics - Void - 74 BPM F Min.wav" 4576912 0 1680105464 0
+D s 44100 n 2 l 0:25.945 i 16

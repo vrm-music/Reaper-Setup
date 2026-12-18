@@ -1,0 +1,131 @@
+desc:SSL Style Output Gain
+// SSL-style output gain control for end of FX chain
+//tags: gain output utility
+//author: Simple Gain
+
+slider1:0<-60,12,0.1>Gain (dB)
+
+in_pin:left input
+in_pin:right input
+out_pin:left output
+out_pin:right output
+
+@slider
+gain = 10^(slider1/20);
+meter_l = 0;
+meter_r = 0;
+dragging = 0;
+
+@sample
+spl0 *= gain;
+spl1 *= gain;
+
+abs_l = abs(spl0);
+abs_r = abs(spl1);
+meter_l = max(meter_l * 0.95, abs_l);
+meter_r = max(meter_r * 0.95, abs_r);
+
+@gfx 400 300
+
+mouse_cap = gfx_mousestate;
+slider_norm = (slider1 + 60) / 72;
+slider_norm = max(0, min(1, slider_norm));
+fader_x = 200;
+fader_y = 35;
+fader_h = 160;
+
+gfx_r = 0.15; gfx_g = 0.15; gfx_b = 0.15;
+gfx_rect(0, 0, 400, 300);
+
+gfx_r = 0.25; gfx_g = 0.25; gfx_b = 0.28;
+gfx_rect(10, 10, 380, 280);
+
+gfx_r = 0.12; gfx_g = 0.12; gfx_b = 0.14;
+gfx_rect(20, 20, 360, 200);
+
+gfx_setfont(1, "Arial", 24, "b");
+gfx_r = 0.8; gfx_g = 0.8; gfx_b = 0.8;
+gfx_drawstr("SSL STYLE OUTPUT", 21, 35, 380);
+
+gfx_setfont(1, "Arial", 14, "");
+gfx_r = 0.5; gfx_g = 0.5; gfx_b = 0.55;
+gfx_drawstr("GAIN", 21, 55, 380);
+
+fader_w = 40;
+fader_track_w = 8;
+
+gfx_r = 0.08; gfx_g = 0.08; gfx_b = 0.1;
+gfx_rect(fader_x - fader_w/2 - 4, fader_y - 4, fader_w + 8, fader_h + 8);
+
+gfx_r = 0.15; gfx_g = 0.15; gfx_b = 0.17;
+gfx_rect(fader_x - fader_track_w/2, fader_y, fader_track_w, fader_h);
+
+gfx_r = 0.25; gfx_g = 0.25; gfx_b = 0.28;
+gfx_rect(fader_x - fader_w/2, fader_y + fader_h * (1 - slider_norm), fader_w, 12);
+
+gfx_r = 0.5; gfx_g = 0.5; gfx_b = 0.55;
+gfx_rect(fader_x - fader_w/2 + 2, fader_y + fader_h * (1 - slider_norm) + 2, fader_w - 4, 8);
+
+gfx_setfont(1, "Arial", 18, "b");
+gfx_r = 0.85; gfx_g = 0.85; gfx_b = 0.85;
+gfx_drawstr(sprintf(#, "%.1f dB", slider1), 21, 225, 380, 1);
+
+gfx_setfont(1, "Arial", 12, "");
+gfx_r = 0.4; gfx_g = 0.4; gfx_b = 0.45;
+gfx_drawstr("-∞", fader_x - 25, fader_y + fader_h + 18);
+gfx_drawstr("+12", fader_x + 12, fader_y + fader_h + 18);
+
+mouse_click = mouse_cap & 1;
+fader_hit = mouse_x > fader_x - fader_w/2 && mouse_x < fader_x + fader_w/2 && mouse_y > fader_y && mouse_y < fader_y + fader_h;
+
+!mouse_click ? dragging = 0;
+mouse_click && fader_hit ? dragging = 1;
+dragging == 1 ? (
+  new_norm = 1 - (mouse_y - fader_y) / fader_h;
+  new_norm = max(0, min(1, new_norm));
+  slider1 = new_norm * 72 - 60;
+);
+
+meter_x = 80;
+meter_w = 20;
+meter_h = 120;
+meter_y = 235;
+
+gfx_r = 0.1; gfx_g = 0.1; gfx_b = 0.12;
+gfx_rect(meter_x - 2, meter_y - 2, meter_w + 4, meter_h + 4);
+
+gfx_r = 0.08; gfx_g = 0.08; gfx_b = 0.1;
+gfx_rect(meter_x, meter_y, meter_w, meter_h);
+
+lvl_l = log(meter_l + 0.00001) / log(10) * 20;
+lvl_l = (lvl_l + 60) / 72;
+lvl_l = max(0, min(1, lvl_l));
+
+gfx_r = 0.2; gfx_g = 0.7; gfx_b = 0.2;
+bar_h = lvl_l * meter_h;
+gfx_rect(meter_x, meter_y + meter_h - bar_h, meter_w, bar_h);
+
+gfx_r = 0.8; gfx_g = 0.8; gfx_b = 0.8;
+gfx_drawstr("L", meter_x + 4, meter_y - 5);
+
+meter_x2 = 300;
+
+gfx_r = 0.1; gfx_g = 0.1; gfx_b = 0.12;
+gfx_rect(meter_x2 - 2, meter_y - 2, meter_w + 4, meter_h + 4);
+
+gfx_r = 0.08; gfx_g = 0.08; gfx_b = 0.1;
+gfx_rect(meter_x2, meter_y, meter_w, meter_h);
+
+lvl_r = log(meter_r + 0.00001) / log(10) * 20;
+lvl_r = (lvl_r + 60) / 72;
+lvl_r = max(0, min(1, lvl_r));
+
+gfx_r = 0.2; gfx_g = 0.7; gfx_b = 0.2;
+bar_h = lvl_r * meter_h;
+gfx_rect(meter_x2, meter_y + meter_h - bar_h, meter_w, bar_h);
+
+gfx_r = 0.8; gfx_g = 0.8; gfx_b = 0.8;
+gfx_drawstr("R", meter_x2 + 4, meter_y - 5);
+
+gfx_r = 0.4; gfx_g = 0.4; gfx_b = 0.45;
+gfx_drawstr("OUTPUT", 175, 285, 50, 1);

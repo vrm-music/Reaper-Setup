@@ -1,0 +1,25 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Dance\KSHMR Dance SS - Hearts Of The World (114, Am)"
+F "KSHMR Dance SS - Hearts Of The World (114, Am) - Bass.mid" 163 0 1773258885 0
+D n 1 l 0:08.005
+F "KSHMR Dance SS - Hearts Of The World (114, Am) - Bass.wav" 1487088 0 1773258885 0
+D t "Kshmr Ss2 114 Hearts Of The World Bass Am" a Dance b "Hearts Of The World (114, Am)" d Dance
+D s 44100 n 2 l 0:08.421 i 16
+D m 114
+F "KSHMR Dance SS - Hearts Of The World (114, Am) - Horns.mid" 247 0 1773258885 0
+D n 1 l 0:07.880
+F "KSHMR Dance SS - Hearts Of The World (114, Am) - Horns.wav" 1487090 0 1773258885 0
+D t "Kshmr Ss2 114 Hearts Of The World Horns Am" a Dance b "Hearts Of The World (114, Am)" d Dance
+D s 44100 n 2 l 0:08.421 i 16
+D m 114
+F "KSHMR Dance SS - Hearts Of The World (114, Am) - Piano.mid" 586 0 1773258885 0
+D n 1 l 0:16.005
+F "KSHMR Dance SS - Hearts Of The World (114, Am) - Piano.wav" 2972562 0 1773258885 0
+D t "Kshmr Ss2 114 Hearts Of The World Piano Am" a Dance b "Hearts Of The World (114, Am)" d Dance
+D s 44100 n 2 l 0:16.842 i 16
+D m 114
+F "KSHMR Dance SS - Hearts Of The World (114, Am) - Synth.mid" 247 0 1773258885 0
+D n 1 l 0:08.005
+F "KSHMR Dance SS - Hearts Of The World (114, Am) - Synth.wav" 1487090 0 1773258885 0
+D t "Kshmr Ss2 114 Hearts Of The World Synth Am" a Dance b "Hearts Of The World (114, Am)" d Dance
+D s 44100 n 2 l 0:08.421 i 16
+D m 114

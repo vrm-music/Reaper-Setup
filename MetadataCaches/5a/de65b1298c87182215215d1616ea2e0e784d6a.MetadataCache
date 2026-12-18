@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Industrial District 35m"
+F "Industrial District 35m FOA.wav" 6127570 0 1784713280 0
+D t "Industrial District 35m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Industrial city outskirts, warehouses and workshops. Multiple fast reflections with strongly diffuse reverberation. Ambisonics B-Format 1st order." d "Industrial city outskirts, warehouses and workshops. Multiple fast reflections with strongly diffuse reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:09.947 i 24 m 0
+D j "mime:image/jpeg offset:5730584 length:102409"
+F "Industrial District 35m HOA3.wav" 23316674 0 1784713296 0
+D t "Industrial District 35m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Industrial city outskirts, warehouses and workshops. Multiple fast reflections with strongly diffuse reverberation. Ambisonics B-Format 3rd order, TOA." d "Industrial city outskirts, warehouses and workshops. Multiple fast reflections with strongly diffuse reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:09.947 i 24 m 0
+D j "mime:image/jpeg offset:22919582 length:102409"
+F "Industrial District 35m Quad.wav" 6127456 0 1784712998 0
+D t "Industrial District 35m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Industrial city outskirts, warehouses and workshops. Multiple fast reflections with strongly diffuse reverberation. Quadrophonic 4.0." d "Industrial city outskirts, warehouses and workshops. Multiple fast reflections with strongly diffuse reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:09.947 i 24 m 0
+D j "mime:image/jpeg offset:5730572 length:102409"
+F "Industrial District 35m Stereo.wav" 3262598 0 1784712990 0
+D t "Industrial District 35m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Industrial city outskirts, warehouses and workshops. Multiple fast reflections with strongly diffuse reverberation. Stereo 2.0." d "Industrial city outskirts, warehouses and workshops. Multiple fast reflections with strongly diffuse reverberation. Stereo 2.0." s 48000
+D n 2 l 0:09.947 i 24 m 0
+D j "mime:image/jpeg offset:2865736 length:102409"

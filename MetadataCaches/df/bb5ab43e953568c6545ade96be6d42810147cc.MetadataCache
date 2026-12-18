@@ -1,0 +1,7 @@
+C10018 "E:\REAPER\samples\Reapertips - Metronome Sounds\DAWs\Pro Tools\Default"
+F Metronome.wav 27196 0 1768207734 0
+D y 2010-05-27 s 44100 n 2 r 0:00.200
+D l 0:00.100 i 24
+F MetronomeUp.wav 27196 0 1768207734 0
+D y 2010-05-27 s 44100 n 2 l 0:00.100
+D i 24

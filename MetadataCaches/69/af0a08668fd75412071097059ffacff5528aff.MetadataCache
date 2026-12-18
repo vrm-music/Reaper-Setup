@@ -1,0 +1,11 @@
+C10018 "E:\REAPER\samples\Splice Sounds of KSHMR Vol.1 FXB WAV\Splice Sounds of KSHMR Vol 1\KSHMR FX\White Noise"
+F "KSHMR White Noise 01 - Crack.aif" 1037254 0 1773257904 0
+D s 44100 n 2 l 0:03.904 i 24
+F "KSHMR White Noise 02 - Exhaust.aif" 2360692 0 1773257915 0
+D s 44100 n 2 l 0:08.906 i 24
+F "KSHMR White Noise 03 - Noise A (SC 128bpm).aif" 128128 0 1773257915 0
+D s 44100 n 2 l 0:00.468 i 24
+F "KSHMR White Noise 04 - Noise B (SC 128bpm).aif" 128128 0 1773257931 0
+D s 44100 n 2 l 0:00.468 i 24
+F "KSHMR White Noise 05 - Simple White Noise.aif" 1492474 0 1773257931 0
+D s 44100 n 2 l 0:05.625 i 24

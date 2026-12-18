@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Courtyard 01 15m"
+F "Courtyard 01 15m FOA.wav" 4560416 0 1784712999 0
+D t "Courtyard 01 15m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big courtyard between antique buildings. Multiple hard echoes chaotically merging into diffuse tail. Ambisonics B-Format 1st order." d "Big courtyard between antique buildings. Multiple hard echoes chaotically merging into diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.884 i 24 m 0
+D j "mime:image/jpeg offset:3966490 length:156401"
+F "Courtyard 01 15m HOA3.wav" 16457310 0 1784713052 0
+D t "Courtyard 01 15m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big courtyard between antique buildings. Multiple hard echoes chaotically merging into diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Big courtyard between antique buildings. Multiple hard echoes chaotically merging into diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.884 i 24 m 0
+D j "mime:image/jpeg offset:15863272 length:156401"
+F "Courtyard 01 15m Quad.wav" 4560308 0 1784713000 0
+D t "Courtyard 01 15m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big courtyard between antique buildings. Multiple hard echoes chaotically merging into diffuse tail. Quadrophonic 4.0." d "Big courtyard between antique buildings. Multiple hard echoes chaotically merging into diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.884 i 24 m 0
+D j "mime:image/jpeg offset:3966478 length:156401"
+F "Courtyard 01 15m Stereo.wav" 2577478 0 1784713296 0
+D t "Courtyard 01 15m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big courtyard between antique buildings. Multiple hard echoes chaotically merging into diffuse tail. Stereo 2.0." d "Big courtyard between antique buildings. Multiple hard echoes chaotically merging into diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:06.884 i 24 m 0
+D j "mime:image/jpeg offset:1983678 length:156401"

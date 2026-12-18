@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Container Port 35m"
+F "Container Port 35m FOA.wav" 4411234 0 1784713182 0
+D t "Container Port 35m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Port with container depot. Microphone in container alley. Long, bright and moving diffuse tail. Ambisonics B-Format 1st order." d "Port with container depot. Microphone in container alley. Long, bright and moving diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:07.003 i 24 m 0
+D j "mime:image/jpeg offset:4034743 length:97147"
+F "Container Port 35m HOA3.wav" 16512886 0 1784713232 0
+D t "Container Port 35m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Port with container depot. Microphone in container alley. Long, bright and moving diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Port with container depot. Microphone in container alley. Long, bright and moving diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:07.003 i 24 m 0
+D j "mime:image/jpeg offset:16136293 length:97147"
+F "Container Port 35m Quad.wav" 4411116 0 1784712995 0
+D t "Container Port 35m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Port with container depot. Microphone in container alley. Long, bright and moving diffuse tail. Quadrophonic 4.0." d "Port with container depot. Microphone in container alley. Long, bright and moving diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:07.003 i 24 m 0
+D j "mime:image/jpeg offset:4034731 length:97147"
+F "Container Port 35m Stereo.wav" 2394166 0 1784712995 0
+D t "Container Port 35m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Port with container depot. Microphone in container alley. Long, bright and moving diffuse tail. Stereo 2.0." d "Port with container depot. Microphone in container alley. Long, bright and moving diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:07.003 i 24 m 0
+D j "mime:image/jpeg offset:2017803 length:97147"

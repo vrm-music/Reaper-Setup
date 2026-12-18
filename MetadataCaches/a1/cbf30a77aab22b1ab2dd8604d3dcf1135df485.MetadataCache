@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Bridge 02 4m"
+F "Bridge 02 4m FOA.wav" 4102044 0 1784713281 0
+D t "Bridge 02 4m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Microphone beneath bridge and between pillars. Boomy early reflections, followed by a quiet tail. Ambisonics B-Format 1st order." d "Microphone beneath bridge and between pillars. Boomy early reflections, followed by a quiet tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.386 i 24 m 0
+D j "mime:image/jpeg offset:3679755 length:109728"
+F "Bridge 02 4m HOA3.wav" 15138752 0 1784713293 0
+D t "Bridge 02 4m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Microphone beneath bridge and between pillars. Boomy early reflections, followed by a quiet tail. Ambisonics B-Format 3rd order, TOA." d "Microphone beneath bridge and between pillars. Boomy early reflections, followed by a quiet tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.386 i 24 m 0
+D j "mime:image/jpeg offset:14716353 length:109728"
+F "Bridge 02 4m Quad.wav" 4101934 0 1784713131 0
+D t "Bridge 02 4m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Microphone beneath bridge and between pillars. Boomy early reflections, followed by a quiet tail. Quadrophonic 4.0." d "Microphone beneath bridge and between pillars. Boomy early reflections, followed by a quiet tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.386 i 24 m 0
+D j "mime:image/jpeg offset:3679743 length:109728"
+F "Bridge 02 4m Stereo.wav" 2262468 0 1784713131 0
+D t "Bridge 02 4m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Microphone beneath bridge and between pillars. Boomy early reflections, followed by a quiet tail. Stereo 2.0." d "Microphone beneath bridge and between pillars. Boomy early reflections, followed by a quiet tail. Stereo 2.0." s 48000
+D n 2 l 0:06.386 i 24 m 0
+D j "mime:image/jpeg offset:1840307 length:109728"

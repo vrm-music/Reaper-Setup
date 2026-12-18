@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Fortress 03 0m"
+F "Fortress 03 0m FOA.wav" 2504712 0 1784713113 0
+D t "Fortress 03 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Immediate early reflections and diffuse reverberation. Ambisonics B-Format 1st order." d "Medieval courtyard in a stone fortress. Immediate early reflections and diffuse reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:03.308 i 24 m 0
+D j "mime:image/jpeg offset:1906574 length:157252"
+F "Fortress 03 0m HOA3.wav" 8221876 0 1784713280 0
+D t "Fortress 03 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Immediate early reflections and diffuse reverberation. Ambisonics B-Format 3rd order, TOA." d "Medieval courtyard in a stone fortress. Immediate early reflections and diffuse reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:03.308 i 24 m 0
+D j "mime:image/jpeg offset:7623632 length:157252"
+F "Fortress 03 0m Quad.wav" 2504598 0 1784713295 0
+D t "Fortress 03 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Immediate early reflections and diffuse reverberation. Quadrophonic 4.0." d "Medieval courtyard in a stone fortress. Immediate early reflections and diffuse reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:03.308 i 24 m 0
+D j "mime:image/jpeg offset:1906562 length:157252"
+F "Fortress 03 0m Stereo.wav" 1551730 0 1784713295 0
+D t "Fortress 03 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Medieval courtyard in a stone fortress. Immediate early reflections and diffuse reverberation. Stereo 2.0." d "Medieval courtyard in a stone fortress. Immediate early reflections and diffuse reverberation. Stereo 2.0." s 48000
+D n 2 l 0:03.308 i 24 m 0
+D j "mime:image/jpeg offset:953716 length:157252"

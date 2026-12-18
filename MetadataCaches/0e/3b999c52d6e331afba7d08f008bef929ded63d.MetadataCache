@@ -1,0 +1,27 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Pop\KSHMR Pop SS - Eds Pretty Jingle (102, C)"
+F "KSHMR Pop SS - Eds Pretty Jingle (102, C) - Bells.wav" 831720 0 1773258251 0
+D t "Kshmr Ss2 102 Eds Pretty Jingle Bells C" a Pop b "Eds Pretty Jingle (102, C)" d Pop
+D s 44100 n 2 l 0:04.705 i 16
+D m 102
+F "KSHMR Pop SS - Eds Pretty Jingle (102, C) - Drums.wav" 831720 0 1773258251 0
+D t "Kshmr Ss2 102 Eds Pretty Jingle Drums C" a Pop b "Eds Pretty Jingle (102, C)" d Pop
+D s 44100 n 2 l 0:04.705 i 16
+D m 102
+F "KSHMR Pop SS - Eds Pretty Jingle (102, C) - Guitar.mid" 559 0 1773258251 0
+D n 1 l 0:07.916
+F "KSHMR Pop SS - Eds Pretty Jingle (102, C) - Guitar.wav" 1661838 0 1773258251 0
+D t "Kshmr Ss2 102 Eds Pretty Jingle Guitar C" a Pop b "Eds Pretty Jingle (102, C)" d Pop
+D s 44100 n 2 l 0:09.411 i 16
+D m 102
+F "KSHMR Pop SS - Eds Pretty Jingle (102, C) - Percussion.mid" 263 0 1773258251 0
+D n 1 l 0:08.005
+F "KSHMR Pop SS - Eds Pretty Jingle (102, C) - Percussion.wav" 831726 0 1773258251 0
+D t "Kshmr Ss2 102 Eds Pretty Jingle Percussion C" a Pop b "Eds Pretty Jingle (102, C)" d Pop
+D s 44100 n 2 l 0:04.705 i 16
+D m 102
+F "KSHMR Pop SS - Eds Pretty Jingle (102, C) - Synth.mid" 503 0 1773258251 0
+D n 1 l 0:15.901
+F "KSHMR Pop SS - Eds Pretty Jingle (102, C) - Synth.wav" 3322072 0 1773258251 0
+D t "Kshmr Ss2 102 Eds Pretty Jingle Synth C" a Pop b "Eds Pretty Jingle (102, C)" d Pop
+D s 44100 n 2 l 0:18.823 i 16
+D m 102

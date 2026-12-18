@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Plane Snow 0m"
+F "Plane Snow 0m FOA.wav" 3242430 0 1784713008 0
+D t "Plane Snow 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat and plain landscape covered in powder snow. Very short and smooth reflections with muffled timbre. Ambisonics B-Format 1st order." d "Mostly flat and plain landscape covered in powder snow. Very short and smooth reflections with muffled timbre. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:05.014 i 24 m 0
+D j "mime:image/jpeg offset:2889269 length:90707"
+F "Plane Snow 0m HOA3.wav" 11907634 0 1784713278 0
+D t "Plane Snow 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat and plain landscape covered in powder snow. Very short and smooth reflections with muffled timbre. Ambisonics B-Format 3rd order, TOA." d "Mostly flat and plain landscape covered in powder snow. Very short and smooth reflections with muffled timbre. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:05.014 i 24 m 0
+D j "mime:image/jpeg offset:11554367 length:90707"
+F "Plane Snow 0m Quad.wav" 3242316 0 1784712970 0
+D t "Plane Snow 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat and plain landscape covered in powder snow. Very short and smooth reflections with muffled timbre. Quadrophonic 4.0." d "Mostly flat and plain landscape covered in powder snow. Very short and smooth reflections with muffled timbre. Quadrophonic 4.0." s 48000
+D n 4 l 0:05.014 i 24 m 0
+D j "mime:image/jpeg offset:2889257 length:90707"
+F "Plane Snow 0m Stereo.wav" 1798108 0 1784712971 0
+D t "Plane Snow 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat and plain landscape covered in powder snow. Very short and smooth reflections with muffled timbre. Stereo 2.0." d "Mostly flat and plain landscape covered in powder snow. Very short and smooth reflections with muffled timbre. Stereo 2.0." s 48000
+D n 2 l 0:05.014 i 24 m 0
+D j "mime:image/jpeg offset:1445071 length:90707"

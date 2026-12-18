@@ -1,0 +1,54 @@
+desc:Drum Map Converter (Zero Latency)
+
+@init
+
+i = 0;
+loop(128,
+    map[i] = i;
+    i += 1;
+);
+
+map[65] = 44;
+map[63] = 45;
+map[62] = 47;
+map[61] = 48;
+map[60] = 53;
+map[58] = 69;
+map[57] = 67;
+map[55] = 82;
+map[53] = 74;
+map[52] = 76;
+map[51] = 72;
+map[50] = 33;
+map[49] = 62;
+map[48] = 33;
+map[47] = 36;
+map[46] = 54;
+map[45] = 33;
+map[44] = 56;
+map[43] = 35;
+map[42] = 45;
+map[41] = 35;
+map[40] = 26;
+map[39] = 26;
+map[38] = 26;
+map[37] = 30;
+map[36] = 24;
+map[35] = 24;
+map[33] = 24;
+
+@block
+
+while (midirecv(offset, msg1, msg23))
+(
+    status = msg1 & 240;
+    note   = msg23 & 127;
+    vel    = (msg23 >> 8) & 127;
+
+    (status == 144 || status == 128) ?
+    (
+        msg23 = (vel << 8) | map[note];
+    );
+
+    midisend(offset, msg1, msg23);
+);

@@ -1,0 +1,25 @@
+C10018 "E:\REAPER\samples\Loop Stems and MIDI\Cymatics - Just Visiting - 160 BPM C Min"
+F "Cymatics - Just Visiting - 160 BPM C Min Bass.wav" 19872768 0 1680019337 0
+D y 2023-02-02 s 44100 n 2 r 1:00:00.000
+D l 1:15.000 i 24
+F "Cymatics - Just Visiting - 160 BPM C Min Chimes.wav" 19872768 0 1680019311 0
+D y 2023-02-02 s 44100 n 2 r 1:00:00.000
+D l 1:15.000 i 24
+F "Cymatics - Just Visiting - 160 BPM C Min Lead.wav" 19872768 0 1680019323 0
+D y 2023-02-02 s 44100 n 2 r 1:00:00.000
+D l 1:15.000 i 24
+F "Cymatics - Just Visiting - 160 BPM C Min Percussion.wav" 19872768 0 1680019334 0
+D y 2023-02-02 s 44100 n 2 r 1:00:00.000
+D l 1:15.000 i 24
+F "Cymatics - Just Visiting - 160 BPM C Min Rhodes.wav" 19872768 0 1680019317 0
+D y 2023-02-02 s 44100 n 2 r 1:00:00.000
+D l 1:15.000 i 24
+F "Cymatics - Just Visiting - 160 BPM C Min Vocals 1.wav" 19872768 0 1680019344 0
+D y 2023-02-02 s 44100 n 2 r 1:00:00.000
+D l 1:15.000 i 24
+F "Cymatics - Just Visiting - 160 BPM C Min Vocals 2.wav" 19872768 0 1680019328 0
+D y 2023-02-02 s 44100 n 2 r 1:00:00.000
+D l 1:15.000 i 24
+F "Cymatics - Just Visiting - 160 BPM C Min.mid" 559 0 1680019318 0
+D t "moneymachine rhodes" d "moneymachine rhodes" p 160 k C
+D n 1 l 0:36.001

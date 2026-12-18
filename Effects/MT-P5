@@ -1,0 +1,67 @@
+desc:MIDI Remapper: MT Power Drumkit (In) -> P5 (Out)
+
+@init
+// Initialize lookup table for 128 MIDI notes
+// Default: map every note to itself
+i = 0;
+while (i < 128) (
+  map[i] = i;
+  i += 1;
+);
+
+// --- Define Remapping Rules (MT Power Drumkit IN -> P5 OUT) ---
+
+// Kick
+map[36] = 24; // MTPDK Kick -> P5 Kick Hit
+map[35] = 24; // MTPDK Kick -> P5 Kick Hit[cite: 1, 2]
+map[33] = 24; // MTPDK Kick -> P5 Kick Hit[cite: 1, 2]
+
+// Snare
+map[40] = 26; // MTPDK Snare -> P5 Snare Hit[cite: 1, 2]
+map[39] = 26; // MTPDK Snare -> P5 Snare Hit[cite: 1, 2]
+map[38] = 26; // MTPDK Snare -> P5 Snare Hit[cite: 1, 2]
+map[37] = 30; // MTPDK Side-Stick -> P5 Snare Cross Stick[cite: 1, 2]
+
+// Toms
+map[50] = 33; // MTPDK Tom Hi -> P5 Rack Tom[cite: 1, 2]
+map[48] = 33; // MTPDK Tom Hi -> P5 Rack Tom[cite: 1, 2]
+map[47] = 34; // MTPDK Tom Mid -> P5 Floor Tom 1[cite: 1, 2]
+map[45] = 34; // MTPDK Tom Mid -> P5 Floor Tom 1[cite: 1, 2]
+map[43] = 35; // MTPDK Tom Low -> P5 Floor Tom 2[cite: 1, 2]
+map[41] = 35; // MTPDK Tom Low -> P5 Floor Tom 2[cite: 1, 2]
+
+// Hi-Hats
+map[42] = 42; // MTPDK Hi-Hat closed -> P5 Hats Edge Tight[cite: 1, 2]
+map[62] = 41; // MTPDK Hi-Hat closed -> P5 Hats Tip Tight[cite: 1, 2]
+map[63] = 43; // MTPDK Hi-Hat closed -> P5 Hats Tip Closed[cite: 1, 2]
+map[44] = 45; // MTPDK Hi-Hat half open -> P5 Hats Open 1[cite: 1, 2]
+map[61] = 45; // MTPDK Hi-Hat half open -> P5 Hats Open 1[cite: 1, 2]
+map[46] = 46; // MTPDK Hi-Hat open -> P5 Hats Open 2[cite: 1, 2]
+map[60] = 47; // MTPDK Hi-Hat open -> P5 Hats Open 3[cite: 1, 2]
+map[65] = 48; // MTPDK Hi-Hat Pedal -> P5 Hats Pedal[cite: 1, 2]
+
+// Crashes & Cymbals
+map[49] = 56; // MTPDK Crash Left -> P5 Crash Far L: Crash[cite: 1, 2]
+map[57] = 54; // MTPDK Crash Right -> P5 Crash R: Crash[cite: 1, 2]
+map[58] = 55; // MTPDK Crash Right stopped -> P5 Crash R: Choke[cite: 1, 2]
+map[51] = 62; // MTPDK Ride -> P5 Ride Bow[cite: 1, 2]
+map[53] = 61; // MTPDK Ride Bell -> P5 Ride Bell[cite: 1, 2]
+map[52] = 65; // MTPDK China -> P5 China: Crash[cite: 1, 2]
+map[55] = 73; // MTPDK Splash -> P5 Splash: Crash[cite: 1, 2]
+
+@slider
+
+@block
+while (midirecv(offset, msg1, msg2, msg3)) (
+  status = msg1 & $xF0;
+  
+  // Process Note On (0x90) and Note Off (0x80)
+  (status == $x90 || status == $x80) ? (
+    note = msg2;
+    // Remap incoming note
+    msg2 = map[note];
+  );
+
+  // Send remapped MIDI event
+  midisend(offset, msg1, msg2, msg3);
+);

@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Desert Village 0m"
+F "Desert Village 0m FOA.wav" 1839806 0 1784713179 0
+D t "Desert Village 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small abandoned sand village in the desert. Short diffuse reflections quickly fading into the distance. Ambisonics B-Format 1st order." d "Small abandoned sand village in the desert. Short diffuse reflections quickly fading into the distance. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:02.269 i 24 m 0
+D j "mime:image/jpeg offset:1307978 length:139255"
+F "Desert Village 0m HOA3.wav" 5761146 0 1784713179 0
+D t "Desert Village 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small abandoned sand village in the desert. Short diffuse reflections quickly fading into the distance. Ambisonics B-Format 3rd order, TOA." d "Small abandoned sand village in the desert. Short diffuse reflections quickly fading into the distance. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:02.269 i 24 m 0
+D j "mime:image/jpeg offset:5229212 length:139255"
+F "Desert Village 0m Quad.wav" 1839692 0 1784713179 0
+D t "Desert Village 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small abandoned sand village in the desert. Short diffuse reflections quickly fading into the distance. Quadrophonic 4.0." d "Small abandoned sand village in the desert. Short diffuse reflections quickly fading into the distance. Quadrophonic 4.0." s 48000
+D n 4 l 0:02.269 i 24 m 0
+D j "mime:image/jpeg offset:1307966 length:139255"
+F "Desert Village 0m Stereo.wav" 1186128 0 1784713001 0
+D t "Desert Village 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small abandoned sand village in the desert. Short diffuse reflections quickly fading into the distance. Stereo 2.0." d "Small abandoned sand village in the desert. Short diffuse reflections quickly fading into the distance. Stereo 2.0." s 48000
+D n 2 l 0:02.269 i 24 m 0
+D j "mime:image/jpeg offset:654424 length:139255"

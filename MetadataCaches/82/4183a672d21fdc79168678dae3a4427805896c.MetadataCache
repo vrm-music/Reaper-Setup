@@ -1,0 +1,29 @@
+C10018 D:\Downloads\beat_battle_trap_kit\beat_battle_trap_kit
+F 808s.ogg 13024 0 1777312176 0
+D s 44100 n 1 l 0:01.048 i 99k
+F claps.ogg 17189 0 1777312175 0
+D s 44100 n 1 l 0:01.875 i 73k
+F fx.ogg 25348 0 1777312177 0
+D s 44100 n 1 l 0:03.072 i 66k
+F hihats.ogg 4470 0 1777312175 0
+D s 44100 n 1 l 0:00.107 i 334k
+F kicks.ogg 4901 0 1777312177 0
+D d "Recorded on 10/5/2023 in Edison." s 44100 n 1 l 0:00.300
+D i 130k
+F openhats.ogg 9826 0 1777312175 0
+D s 44100 n 1 l 0:00.750 i 105k
+F percs.ogg 5525 0 1777312176 0
+D s 44100 n 1 l 0:00.551 i 80k
+F snares.ogg 5040 0 1777312175 0
+D t instagram.com/virion.flac a instagram.com/virion.flac b instagram.com/virion.flac d instagram.com/virion.flac
+D s 44100 n 1 l 0:00.125 i 320k
+F synth1.ogg 22571 0 1777312174 0
+D t "Summer Collection'24" a @curlygotcha b "Summer Collection'24" d t.me/curlygotcha
+D s 44100 n 1 l 0:06.960 i 26k
+F synth2.ogg 28241 0 1777312174 0
+D d "Recorded on 12/27/2019 in Edison." s 44100 n 1 l 0:03.291
+D i 69k
+F synth3.ogg 33138 0 1777312175 0
+D s 44100 n 1 l 0:06.269 i 42k
+F Vox.ogg 7127 0 1777312177 0
+D s 44100 n 1 l 0:00.382 i 149k

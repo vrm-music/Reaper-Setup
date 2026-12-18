@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Courtyard 02 10m"
+F "Courtyard 02 10m FOA.wav" 2568644 0 1784713118 0
+D t "Courtyard 02 10m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small courtyard between antique buildings. Short reflections resembling a slapback delay with diffuse tail. Ambisonics B-Format 1st order." d "Small courtyard between antique buildings. Short reflections resembling a slapback delay with diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:03.359 i 24 m 0
+D j "mime:image/jpeg offset:1935857 length:167110"
+F "Courtyard 02 10m HOA3.wav" 8373608 0 1784713278 0
+D t "Courtyard 02 10m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small courtyard between antique buildings. Short reflections resembling a slapback delay with diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Small courtyard between antique buildings. Short reflections resembling a slapback delay with diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:03.359 i 24 m 0
+D j "mime:image/jpeg offset:7740719 length:167110"
+F "Courtyard 02 10m Quad.wav" 2568526 0 1784713118 0
+D t "Courtyard 02 10m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small courtyard between antique buildings. Short reflections resembling a slapback delay with diffuse tail. Quadrophonic 4.0." d "Small courtyard between antique buildings. Short reflections resembling a slapback delay with diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:03.359 i 24 m 0
+D j "mime:image/jpeg offset:1935845 length:167110"
+F "Courtyard 02 10m Stereo.wav" 1601024 0 1784713118 0
+D t "Courtyard 02 10m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small courtyard between antique buildings. Short reflections resembling a slapback delay with diffuse tail. Stereo 2.0." d "Small courtyard between antique buildings. Short reflections resembling a slapback delay with diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:03.359 i 24 m 0
+D j "mime:image/jpeg offset:968365 length:167110"

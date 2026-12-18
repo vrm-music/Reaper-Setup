@@ -1,0 +1,41 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Synths\BASS - Shots\Bass FX"
+F "KSHMR Bass FX 01 (D).wav" 104560 0 1773258164 0
+D t "Kshmr Bass Fx 01 (D)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:00.583 i 16
+D m 1
+F "KSHMR Bass FX 02 (D).wav" 770680 0 1773258164 0
+D t "Kshmr Bass Fx 02 (D)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:04.359 i 16
+D m 2
+F "KSHMR Bass FX 03 (D#).wav" 250532 0 1773258164 0
+D t "Kshmr Bass Fx 03 (D#)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:01.411 i 16
+D m 3
+F "KSHMR Bass FX 04 (E).wav" 183600 0 1773258164 0
+D t "Kshmr Bass Fx 04 (E)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:01.031 i 16
+D m 4
+F "KSHMR Bass FX 05 (E).wav" 829408 0 1773258164 0
+D t "Kshmr Bass Fx 05 (E)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:04.692 i 16
+D m 5
+F "KSHMR Bass FX 06 (F).wav" 441984 0 1773258164 0
+D t "Kshmr Bass Fx 06 (F)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:02.496 i 16
+D m 6
+F "KSHMR Bass FX 07 (F).wav" 470264 0 1773258164 0
+D t "Kshmr Bass Fx 07 (F)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:02.656 i 16
+D m 7
+F "KSHMR Bass FX 08 (F).wav" 508224 0 1773258164 0
+D t "Kshmr Bass Fx 08 (F)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:02.871 i 16
+D m 8
+F "KSHMR Bass FX 09 (F#).wav" 211196 0 1773258164 0
+D t "Kshmr Bass Fx 09 (F#)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:01.188 i 16
+D m 9
+F "KSHMR Bass FX 10 (G).wav" 479948 0 1773258164 0
+D t "Kshmr Bass Fx 10 (G)" a Bass b "Bass Fx" d Bass
+D s 44100 n 2 l 0:02.711 i 16
+D m 10

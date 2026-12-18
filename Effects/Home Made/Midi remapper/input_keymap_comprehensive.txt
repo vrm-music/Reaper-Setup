@@ -1,0 +1,236 @@
+; ============================================
+; COMPREHENSIVE INPUT KEYMAP
+; Format: <midi_note> <articulation_name>
+; Lines starting with ; are comments
+; ============================================
+
+; ==================== KICK (BD) ====================
+36 Kick
+36 Bass Drum
+36 Bass Drum 1
+37 Kick L
+37 Kick Left
+37 Bass Drum 1 Left
+38 Kick R
+38 Kick Right
+38 Bass Drum 1 Right
+36 Kick Center
+36 Kick Soft
+36 Kick Hard
+36 Kick Tight
+36 Kick Loose
+36 Kick Muted
+36 Kick Click
+36 Kick Sub
+36 Kick Beater
+
+; ==================== SNARE ====================
+38 Snare
+38 Snare 1
+38 Snare Center
+40 Snare Rim
+40 Snare Edge
+41 Snare Rimshot
+37 Snare Side Stick
+37 Side Stick
+37 X-Stick
+38 Snare Ghost
+38 Ghost
+38 Snare Ghost Note
+39 Snare Flam
+39 Flam
+41 Snare Drag
+41 Drag
+38 Snare Roll
+38 Roll
+40 Snare Accent
+38 Snare Open
+40 Snare Closed
+38 Snare Buzz
+40 Snare Tap
+38 Snare Soft
+40 Snare Hard
+38 Snare Tight
+40 Snare Loose
+38 Snare Brush
+38 Brush
+38 Snare Rod
+40 Snare Swish
+38 Snare Muted
+40 Snare Crack
+
+; ==================== HI-HAT ====================
+42 Hi-Hat Closed
+42 Hihat Closed
+42 HH Closed
+42 Hi-Hat
+42 Hihat
+42 HH
+42 Hi-Hat Tight
+42 Hihat Tight
+44 Hi-Hat Open
+44 Hihat Open
+44 HH Open
+44 Hi-Hat Open Full
+46 Hi-Hat Half Open
+46 Hihat Half
+46 HH Half
+46 Hi-Hat Semi Open
+45 Hi-Hat Pedal
+45 Hihat Pedal
+45 HH Pedal
+43 Hi-Hat Foot
+43 Hihat Foot
+43 HH Foot
+42 Hi-Hat Chick
+42 Hihat Chick
+42 Hi-Hat Splashing
+42 Hihat Splash
+44 Hi-Hat Bell
+44 Hihat Bell
+44 HH Bell
+44 Hi-Hat Edge
+44 Hihat Edge
+44 Hi-Hat Shank
+
+; ==================== TOMS ====================
+; Standard Toms
+41 Tom Low
+41 Low Tom
+45 Tom Mid
+45 Mid Tom
+48 Tom High
+48 High Tom
+
+; Floor Toms
+43 Floor Tom 1
+43 Floor Tom
+43 FT
+45 Floor Tom 2
+47 Floor Tom 3
+
+; Rack Toms (for 7-tom setup like Portnoy)
+41 Rack Tom 1
+43 Rack Tom 2
+45 Rack Tom 3
+47 Rack Tom 4
+48 Rack Tom 5
+50 Rack Tom 6
+52 Rack Tom 7
+
+; Tom Variations
+41 Tom 1 Rim
+43 Tom 1 Rimshot
+45 Tom 1 Edge
+47 Tom 1 Center
+41 Tom 1 Soft
+43 Tom 1 Hard
+45 Tom 1 Open
+47 Tom 1 Muted
+
+; ==================== CRASHES ====================
+49 Crash 1
+49 Crash Left
+51 Crash 2
+51 Crash Right
+53 Crash 3
+55 Crash 4
+57 Crash 5
+
+; Crash Variations
+49 Crash 1 L
+51 Crash 1 R
+49 Crash Choke
+49 Crash Catch
+49 Crash Stopped
+49 Crash Muted
+49 Crash Accent
+49 Crash Swell
+49 Crash Wash
+
+; ==================== RIDES ====================
+55 Ride 1
+55 Ride Left
+57 Ride 2
+57 Ride Right
+59 Ride 3
+
+; Ride Variations
+55 Ride Bell
+57 Ride Bell Tip
+59 Ride Tip
+55 Ride Edge
+55 Ride Bow
+57 Ride Crashed
+57 Ride Crash
+55 Ride Cup
+57 Ride Vibration
+
+; ==================== CHINA ====================
+56 China 1
+56 China Left
+58 China 2
+58 China Right
+60 China 3
+
+; China Variations
+56 China Choke
+56 China Catch
+56 China Stopped
+56 China Wash
+58 China Trash
+
+; ==================== SPLASHES ====================
+54 Splash 1
+56 Splash 2
+58 Splash 3
+
+; Splash Variations
+54 Splash Choke
+54 Splash Catch
+56 Splash Wash
+
+; ==================== E.FX / EFFECTS ====================
+65 Swish
+67 E.FX Rub
+69 E.FX Tick
+71 E.FX Tap
+73 E.FX Reverse
+75 E.FX Ritual
+77 E.FX Bowl
+79 E.FX Chain
+81 Shaker
+83 Sleigh
+85 Wind
+87 Click
+89 Table
+91 Stick
+
+; ==================== PERCUSSION ====================
+75 Tambourine
+75 Tamb
+76 Tambourine Shake
+76 Tambourine Roll
+75 Shaker
+76 Cajon
+77 Cajon Tap
+78 Cajon Slap
+75 Claves
+76 Cowbell
+77 Woodblock
+78 Triangle
+79 Triangle Mute
+80 Triangle Open
+75 Bell
+76 Agogo
+77 Guiro
+
+; ==================== CLAP / SNAP ====================
+75 Clap
+76 Clap Soft
+77 Clap Hard
+78 Clap Rev
+75 Finger Snap
+76 Hand Clap
+77 Snap
+78 Clap Slap

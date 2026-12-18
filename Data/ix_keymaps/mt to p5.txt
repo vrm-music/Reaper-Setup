@@ -1,0 +1,43 @@
+// MT-PowerKit -> P5 Kit Remapping File
+
+// KICK
+33 24   // Kick -> Kick Hit
+35 24   // Kick -> Kick Hit
+36 24   // Kick -> Kick Hit
+
+// SNARE
+37 30   // Side-Stick -> Snare Cross Stick
+38 26   // Snare -> Snare Hit
+39 26   // Snare -> Snare Hit
+40 26   // Snare -> Snare Hit
+
+// HI-HAT
+42 43   // Hi-Hat closed -> Hats Tip Closed
+44 45   // Hi-Hat half open -> Hats Open 1
+46 47   // Hi-Hat open -> Hats Open 3
+60 47   // Hi-Hat open -> Hats Open 3
+61 45   // Hi-Hat half open -> Hats Open 1
+62 43   // Hi-Hat closed -> Hats Tip Closed
+63 43   // Hi-Hat closed -> Hats Tip Closed
+65 48   // Hi-Hat Pedal -> Hats Pedal
+
+// TOMS
+41 35   // Tom Low -> Floor Tom 2
+43 35   // Tom Low -> Floor Tom 2
+45 34   // Tom Mid -> Floor Tom 1
+47 34   // Tom Mid -> Floor Tom 1
+48 33   // Tom Hi -> Rack Tom
+50 33   // Tom Hi -> Rack Tom
+
+// CYMBALS - CRASHES
+49 52   // Crash Left -> Crash L: Crash
+57 54   // Crash Right -> Crash R: Crash
+58 55   // Crash Right stopped -> Crash R: Choke
+
+// CYMBALS - RIDE
+51 62   // Ride -> Ride Bow
+53 61   // Ride Bell -> Ride Bell
+
+// CYMBALS - CHINA & SPLASH
+52 65   // China -> China: Crash
+55 73   // Splash -> Splash: Crash

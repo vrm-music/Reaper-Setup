@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<index version="1" name="ReaSmoothPlayhead">
+  <metadata>
+    <description><![CDATA[{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0 \fswiss Helvetica;}}\widowctrl\hyphauto
+{\pard \ql \f0 \sa180 \li0 \fi0 \b \fs36 ReaSmoothPlayhead\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Replaces REAPER's choppy native play cursor with a GPU-smooth playhead overlay, in the arrange view and the MIDI editor. Customizable line, trail, shadow and visual FX, with presets.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \b Windows, macOS, and Linux (0.2.7+).\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The settings window REQUIRES ReaImGui (install "ReaImGui: ReaScript binding for Dear ImGui" via ReaPack); the overlay itself works without it.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 After install, restart REAPER. Settings: Extensions > Smooth playhead.\par}
+}]]></description>
+    <link rel="website" href="https://dsgdnb.com">Website</link>
+    <link rel="website" href="https://forum.cockos.com/showthread.php?t=310863">Forum thread</link>
+  </metadata>
+  <category name="Extensions">
+    <reapack name="ReaSmoothPlayhead" type="extension" desc="ReaSmoothPlayhead">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0 \fswiss Helvetica;}}\widowctrl\hyphauto
+{\pard \ql \f0 \sa180 \li0 \fi0 \b \fs36 ReaSmoothPlayhead\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Replaces REAPER's choppy native play cursor with a GPU-smooth playhead overlay, in the arrange view and the MIDI editor. Customizable line, trail, shadow and visual FX, with presets.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \b Windows, macOS, and Linux (0.2.7+).\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The settings window REQUIRES ReaImGui (install "ReaImGui: ReaScript binding for Dear ImGui" via ReaPack); the overlay itself works without it.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 After install, restart REAPER. Settings: Extensions > Smooth playhead.\par}
+}]]></description>
+        <link rel="website" href="https://dsgdnb.com">Website</link>
+        <link rel="website" href="https://forum.cockos.com/showthread.php?t=310863">Forum thread</link>
+      </metadata>
+      <version name="0.2.7" author="DsgDnB" time="2026-09-01T00:00:00Z">
+        <changelog><![CDATA[- Linux is now fully supported!
+- Added saw wave pulse shape
+- Improved FX and added customization
+- Added cap on top of the line
+- MIDI Editor clipping at the top
+- Presets now sorted alphabetically]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.7/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.7/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.7/reaper_playhead.dylib</source>
+        <source platform="linux64" file="reaper_playhead-x64.so">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.7/reaper_playhead-x64.so</source>
+      </version>
+      <version name="0.2.6" author="DsgDnB" time="2026-09-01T00:00:00Z">
+        <changelog><![CDATA[- Windows: non-ASCII theme names no longer create renamed duplicates in the theme list
+- Presets: the selected preset is now remembered across restarts
+- Presets: shows (modified) when the current style has unsaved changes
+- Renamed "Enabled" to "Enable Extension" to avoid confusion
+- Windows: fixed zipped themes with non-ASCII file names loading without images without
+- Added an API for controlling presets from scripts — see the documentation https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/blob/main/API.md]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.6/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.6/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.6/reaper_playhead.dylib</source>
+      </version>
+      <version name="0.2.5" author="DsgDnB" time="2026-08-30T00:00:00Z">
+        <changelog><![CDATA[- The trail now grows out from the playback start point as the playhead moves away, instead of appearing at full width immediately.
+- The playhead now moves smoothly at subpixel precision when zoomed out, eliminating pixel-grid jitter.
+- Fixed duplicate playheads during renders launched from scripts.
+- Render/freeze playhead handover is now disabled by default. It can be re-enabled in the Advanced tab.]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.5/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.5/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.5/reaper_playhead.dylib</source>
+      </version>
+      <version name="0.2.4" author="DsgDnB" time="2026-08-29T00:00:00Z">
+        <changelog><![CDATA[- Zoom stability fix]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.4/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.4/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.4/reaper_playhead.dylib</source>
+      </version>
+      <version name="0.2.3" author="DsgDnB" time="2026-08-29T00:00:00Z">
+        <changelog><![CDATA[- Scrolling while playing is noticeably tighter — the line stays glued to the content when you drag the arrange, pan with the wheel or drag the scrollbar]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.3/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.3/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.3/reaper_playhead.dylib</source>
+      </version>
+      <version name="0.2.2" author="DsgDnB" time="2026-08-29T00:00:00Z">
+        <changelog><![CDATA[- Fix: the v0.2.1 packages accidentally shipped stale v0.1.9 binaries :)]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.2/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.2/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.2/reaper_playhead.dylib</source>
+      </version>
+      <version name="0.2.1" author="DsgDnB" time="2026-08-29T00:00:00Z">
+        <changelog><![CDATA[- Continuous scrolling: fixed playhead offset and jitter at higher zoom levels on slower systems
+- MIDI editor: fixed playhead jitter with "Synchronize transport with main transport" enabled
+- MIDI editor: fixed the playhead drifting ahead of the notes in Beats timebases with tempo changes or fractional BPM
+- Re-triggering playback while already playing (e.g. spamming "Play (solo selected item)") now jumps the playhead instantly instead of gliding backward
+- Windows: fixed the playhead being invisible on some GPU/driver/display combos (additive rendering now works on both DWM and hardware overlay/MPO composition paths)]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.1/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.1/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.1/reaper_playhead.dylib</source>
+      </version>
+      <version name="0.2.0" author="DsgDnB" time="2026-08-28T00:00:00Z">
+        <changelog><![CDATA[- During rendering or track freeze, the custom playhead is no longer shown, and the native play cursor is now displayed in the render/freeze window
+- Improved playhead behavior during horizontal scrolling]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.0/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.0/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.2.0/reaper_playhead.dylib</source>
+      </version>
+      <version name="0.1.9" author="DsgDnB" time="2026-08-27T00:00:00Z">
+        <changelog><![CDATA[- MIDI editor: the view mapping now reads the ACTIVE take's state. With a multi-take item the first take's state was read instead — it only updates on mouse-up, so during a hand scroll the line stuck to its screen spot until the mouse was released.
+- Hand scrolling / wheel panning during playback no longer makes the line wobble. It's still not perfectly smooth, and probably never can be, but it's much less annoying now :)
+- Seeks in Continuous Scrolling mode now teleport the line instantly instead of gliding
+- The "Pin in continuous scrolling" checkbox is gone from the settings]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.1.9/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.1.9/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.1.9/reaper_playhead.dylib</source>
+      </version>
+      <version name="0.1.8" author="DsgDnB" time="2026-08-27T00:00:00Z">
+        <changelog><![CDATA[- Trail and shadow gradients now fall off quadratically (x²) instead of linearly
+- Continuous scrolling no longer causes playhead jitter]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.1.8/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.1.8/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.1.8/reaper_playhead.dylib</source>
+      </version>
+      <version name="0.1.7" author="DsgDnB" time="2026-08-27T00:00:00Z">
+        <changelog><![CDATA[Initial release.]]></changelog>
+        <source platform="win64" file="reaper_playhead-x64.dll">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.1.7/reaper_playhead-x64.dll</source>
+        <source platform="darwin-arm64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.1.7/reaper_playhead.dylib</source>
+        <source platform="darwin64" file="reaper_playhead.dylib">https://github.com/Sakhnovkrg/ReaSmoothPlayheadReapack/releases/download/v0.1.7/reaper_playhead.dylib</source>
+      </version>
+    </reapack>
+  </category>
+</index>

@@ -1,0 +1,8574 @@
+-- @description STEMwerk: Setup (internal)
+-- @author flarkAUDIO <flarkaudio@pm.me>
+-- @version 2.3.1.3
+-- @changelog
+--   2026-03-15: Added live Linux setup status window and stricter post-bootstrap verification.
+-- @link Repository https://github.com/flarkflarkflark/STEMwerk
+--
+-- TODO(v2.2.2.3+):
+-- - Expand language support beyond EN/NL/DE.
+-- - Target additional languages: Chinese, Russian, Spanish, French, Portuguese,
+--   Korean, Italian, Finnish, Vietnamese.
+-- - Make STEMwerk Setup window multilingual.
+-- - Add/use setup language selector.
+-- - Persist selected setup language via ExtState("STEMwerk", "language").
+-- - Keep main UI, setup UI, support-bundle/status messages, and first-run flow
+--   on the same language setting.
+-- - Use EN as default/fallback when unset or unknown.
+
+local EXT_SECTION = "STEMwerk"
+local BOOTSTRAP_GUARD_STALE_SECONDS = 600
+local BOOTSTRAP_GUARD_STARTUP_GRACE_SECONDS = 8
+
+local function msgBox(title, text, type)
+    return reaper.ShowMessageBox(tostring(text), tostring(title), type or 0)
+end
+
+local function openActionList()
+    if reaper and reaper.Main_OnCommand then
+        reaper.Main_OnCommand(40605, 0)
+        return true
+    end
+    msgBox(
+        "STEMwerk Setup",
+        "Open the REAPER Action List via: Actions -> Show action list",
+        0
+    )
+    return false
+end
+
+local function getOS()
+    local ros = ""
+    if reaper and reaper.GetOS then
+        ros = tostring(reaper.GetOS() or "")
+    end
+    if ros:match("Win") then return "Windows" end
+    if ros:match("OSX") or ros:match("macOS") then return "macOS" end
+    return "Linux"
+end
+
+local OS = getOS()
+local PATH_SEP = OS == "Windows" and "\\" or "/"
+
+-- Forward-declare shared helpers before any setup action closures use them.
+-- Lua resolves locals lexically at function definition time; without these,
+-- early functions such as runSupportBundleAction can accidentally resolve a
+-- helper as a global and crash later (for example: global 'fileExists').
+local fileExists
+local pathExists
+local ensureDir
+local quoteArg
+local execProcess
+local trim
+
+local function setupPlatformLabel()
+    if OS == "Windows" then return "Windows" end
+    if OS == "macOS" then return "macOS" end
+    return "Linux"
+end
+
+local function readSetupScriptVersion()
+    local info = debug.getinfo(1, "S")
+    local source = (info and info.source) or ""
+    local path = source:match("^@(.*)$")
+    if not path or path == "" then
+        return ""
+    end
+    local f = io.open(path, "r")
+    if not f then
+        return ""
+    end
+    for _ = 1, 40 do
+        local line = f:read("*l")
+        if not line then break end
+        local version = line:match("^%-%-%s*@version%s+([%w%._%-]+)")
+        if version and version ~= "" then
+            f:close()
+            return version
+        end
+    end
+    f:close()
+    return ""
+end
+
+local SETUP_VERSION = readSetupScriptVersion()
+
+local function setupWindowTitle(platformLabel)
+    local title = "STEMwerk Setup"
+    if platformLabel and platformLabel ~= "" then
+        title = title .. " [" .. tostring(platformLabel) .. "]"
+    end
+    if SETUP_VERSION ~= "" then
+        title = title .. " (v" .. SETUP_VERSION .. ")"
+    end
+    return title
+end
+
+local function getScriptDir()
+    local info = debug.getinfo(1, "S")
+    return (info and info.source and info.source:match("@?(.*[/\\])")) or ""
+end
+
+local RAW_SCRIPT_DIR = getScriptDir()
+-- Setup runs in its own ReaScript process, so it cannot rely on STEMwerk.lua
+-- having populated an architecture global first.  Resolve the host fact via
+-- the existing shared system helper; isIntelMacDksUnsupported() remains the
+-- single product-policy predicate used by every Setup UI/dispatch surface.
+do
+    if OS == "macOS" and tostring(MAC_ARCH or "") == "" then
+        local systemOk, systemModule = pcall(dofile, RAW_SCRIPT_DIR .. "STEMwerk_System.lua")
+        if systemOk and type(systemModule) == "table" and type(systemModule.getArch) == "function" then
+            local archOk, detectedArch = pcall(systemModule.getArch)
+            if archOk then
+                MAC_ARCH = tostring(detectedArch or "")
+            end
+        end
+    end
+end
+local PATH_HELPER = nil
+local linuxEnvPrefix
+local appendLogLine
+local helperOk, helperMod = pcall(dofile, RAW_SCRIPT_DIR .. "STEMwerk_Path_Helper.lua")
+if helperOk and type(helperMod) == "table" then
+    PATH_HELPER = helperMod
+end
+local INSTALL = PATH_HELPER and PATH_HELPER.resolveInstallRoot(RAW_SCRIPT_DIR, { os = OS }) or {
+    ok = true,
+    root = RAW_SCRIPT_DIR,
+    actual = RAW_SCRIPT_DIR,
+    scriptsDir = RAW_SCRIPT_DIR,
+    canonicalMismatch = false,
+    canonical = "",
+}
+
+local function warnInstallMismatch()
+    if not INSTALL.ok then
+        return
+    end
+    if not INSTALL.canonicalMismatch or INSTALL.canonical == "" then
+        return
+    end
+    msgBox(
+        "STEMwerk Setup",
+        "STEMwerk is not installed in the canonical REAPER Scripts path.\n\n"
+            .. "Preferred:\n" .. tostring(INSTALL.canonical or "(unknown)") .. "\n\n"
+            .. "Current runtime install:\n" .. tostring(INSTALL.root or RAW_SCRIPT_DIR) .. "\n\n"
+            .. "Setup uses this actual location for bootstrap resolution.",
+        0
+    )
+end
+
+if not INSTALL.ok then
+    msgBox(
+        "STEMwerk Setup",
+        "STEMwerk runtime location could not be resolved.\n\nReinstall STEMwerk and run STEMwerk-SETUP.lua from REAPER.",
+        0
+    )
+    return
+end
+
+local INSTALL_ROOT = INSTALL.root or RAW_SCRIPT_DIR
+local SCRIPT_DIR = INSTALL.scriptsDir or RAW_SCRIPT_DIR
+warnInstallMismatch()
+
+local function resolveSetupScriptsDir()
+    if SCRIPT_DIR and SCRIPT_DIR ~= "" then
+        return SCRIPT_DIR
+    end
+    local info = debug.getinfo(1, "S")
+    local source = (info and info.source) or ""
+    local currentPath = source:match("^@(.*)$") or source:match("^(.*)$") or ""
+    local currentDir = currentPath:match("^(.*[/\\])") or ""
+    if currentDir == "" then
+        local _, actionPath = reaper.get_action_context()
+        currentDir = (actionPath and actionPath:match("^(.*[/\\])")) or ""
+    end
+    local setupDir = currentDir
+    if setupDir:match("[/\\]_internal[/\\]$") then
+        setupDir = setupDir:gsub("[/\\]_internal[/\\]$", PATH_SEP)
+    end
+    return setupDir
+end
+
+local function normalizePlatformPath(path, preserveTrailing)
+    local value = tostring(path or "")
+    if value == "" then return "" end
+    if OS == "Windows" and PATH_HELPER and PATH_HELPER.normalizeWindowsPath then
+        return PATH_HELPER.normalizeWindowsPath(value, { preserveTrailing = preserveTrailing == true })
+    end
+    if preserveTrailing then
+        return value
+    end
+    return value:gsub("[/\\]+$", "")
+end
+
+local function launchMainStemwerkScript()
+    local scriptsDir = resolveSetupScriptsDir()
+    local mainScript = tostring(scriptsDir or "") .. "STEMwerk.lua"
+    local exists = false
+    do
+        local f = io.open(mainScript, "r")
+        if f then
+            f:close()
+            exists = true
+        end
+    end
+    if not exists then
+        msgBox(
+            "STEMwerk Setup",
+            "Could not find main script:\n\n" .. tostring(mainScript) .. "\n\nRun STEMwerk.lua manually from the REAPER Action List.",
+            0
+        )
+        return false
+    end
+    local ok, err = pcall(dofile, mainScript)
+    if not ok then
+        msgBox(
+            "STEMwerk Setup",
+            "Could not open STEMwerk.lua automatically.\n\nError:\n" .. tostring(err) .. "\n\nRun STEMwerk.lua manually from the REAPER Action List.",
+            0
+        )
+        return false
+    end
+    return true
+end
+
+local function runSupportBundleAction()
+    local scriptsDir = resolveSetupScriptsDir()
+    local supportScript = tostring(scriptsDir or "") .. "STEMwerk_Save_Support_Bundle.lua"
+    if not fileExists(supportScript) then
+        msgBox(
+            "STEMwerk Setup",
+            "Missing support bundle script:\n\n" .. tostring(supportScript) .. "\n\nReinstall STEMwerk.",
+            0
+        )
+        return false
+    end
+    local ok, err = pcall(dofile, supportScript)
+    if not ok then
+        msgBox(
+            "STEMwerk Setup",
+            "Could not create the STEMwerk support bundle.\n\nError:\n" .. tostring(err),
+            0
+        )
+        return false
+    end
+    return true
+end
+
+local function runSetFfmpegPathAction()
+    local scriptsDir = resolveSetupScriptsDir()
+    local ffmpegScript = tostring(scriptsDir or "") .. "STEMwerk_Set_FFmpegPath.lua"
+    if not fileExists(ffmpegScript) then
+        msgBox(
+            "STEMwerk Setup",
+            "Missing FFmpeg path script:\n\n" .. tostring(ffmpegScript) .. "\n\nReinstall STEMwerk.",
+            0
+        )
+        return false
+    end
+    local ok, err = pcall(dofile, ffmpegScript)
+    if not ok then
+        msgBox(
+            "STEMwerk Setup",
+            "Could not open FFmpeg path setup.\n\nError:\n" .. tostring(err),
+            0
+        )
+        return false
+    end
+    return true
+end
+
+quoteArg = function(s)
+    s = tostring(s)
+    if s:find('"') then
+        s = s:gsub('"', '\\"')
+    end
+    if s:find("%s") then
+        return '"' .. s .. '"'
+    end
+    return s
+end
+
+local function parseExecProcessResult(result)
+    if type(result) ~= "string" then
+        return nil, ""
+    end
+    local firstLine, rest = result:match("^([^\r\n]*)\r?\n?(.*)$")
+    local rc = tonumber(firstLine)
+    if rc == nil then
+        return nil, result
+    end
+    return rc, rest or ""
+end
+
+local function exec(cmd, timeoutMs)
+    timeoutMs = timeoutMs or 1200000
+    if reaper and reaper.ExecProcess then
+        local rc, out = parseExecProcessResult(reaper.ExecProcess(cmd, timeoutMs))
+        return tonumber(rc) or -1, out or ""
+    end
+    local ok = os.execute(cmd)
+    return (ok == true or ok == 0) and 0 or 1, ""
+end
+
+local function execCapture(cmd, timeoutMs)
+    local rc, out = exec(cmd, timeoutMs or 20000)
+    out = out or ""
+    if out ~= "" then
+        return rc, out
+    end
+    if OS == "Windows" then
+        local wrapped = 'cmd.exe /d /c ' .. quoteArg(cmd .. ' 2>&1')
+        local rc2, out2 = exec(wrapped, timeoutMs or 20000)
+        out2 = out2 or ""
+        if out2 ~= "" then
+            return rc2, out2
+        end
+    end
+    if OS ~= "Windows" then
+        local h = io.popen(cmd .. " 2>&1")
+        if h then
+            local content = h:read("*a") or ""
+            local ok, _, code = h:close()
+            if ok == true then
+                rc = 0
+            elseif type(code) == "number" then
+                rc = code
+            end
+            return rc, content
+        end
+    end
+    return rc, out
+end
+
+execProcess = function(cmd, timeoutMs)
+    return execCapture(cmd, timeoutMs or 20000)
+end
+
+local function probeOutputHasUsefulDevices(out)
+    if not out or out == "" then return false end
+    if out:find("STEMWERK_CUDA_DEVICE\t", 1, true) then return true end
+    if out:find("STEMWERK_DML_DEVICE\t", 1, true) then return true end
+    if out:find("STEMWERK_MPS_DEVICE\t", 1, true) then return true end
+    if out:find("STEMWERK_SELECTED_DEVICE\tcuda:", 1, true) then return true end
+    if out:find("STEMWERK_SELECTED_DEVICE\tdirectml", 1, true) then return true end
+    if out:find("STEMWERK_SELECTED_DEVICE\tmps", 1, true) then return true end
+    if out:match('"cuda_available"%s*:%s*true') then return true end
+    if out:match('"cuda_count"%s*:%s*[1-9]%d*') then return true end
+    if out:match('"directml_possible"%s*:%s*true') then return true end
+    if out:match('"mps_available"%s*:%s*true') then return true end
+    return false
+end
+
+local function directRuntimeDeviceProbe(pythonPath)
+    if not pythonPath or pythonPath == "" or not fileExists(pythonPath) then
+        return nil, nil
+    end
+
+    local py = [[
+import json, importlib.util
+env = {}
+try:
+    import torch
+    env['torch'] = getattr(torch, '__version__', '')
+    env['cuda_available'] = bool(torch.cuda.is_available())
+    env['cuda_count'] = int(torch.cuda.device_count()) if env['cuda_available'] else 0
+    env['cuda_names'] = [torch.cuda.get_device_name(i) for i in range(env['cuda_count'])] if env['cuda_available'] else []
+    try:
+        env['mps_available'] = bool(getattr(torch.backends, 'mps', None) is not None and torch.backends.mps.is_available())
+    except Exception:
+        env['mps_available'] = False
+except Exception as e:
+    env['torch_error'] = str(e)
+    env['cuda_available'] = False
+    env['cuda_count'] = 0
+    env['cuda_names'] = []
+    env['mps_available'] = False
+env['directml_possible'] = importlib.util.find_spec('torch_directml') is not None
+print('STEMWERK_ENV_JSON ' + json.dumps(env, ensure_ascii=False))
+for i, n in enumerate(env.get('cuda_names', [])):
+    print(f'STEMWERK_CUDA_DEVICE\tcuda:{i}\t{n}')
+if env.get('mps_available'):
+    print('STEMWERK_MPS_DEVICE\tmps\tApple MPS')
+if env.get('directml_possible'):
+    try:
+        import torch_directml
+        c = torch_directml.device_count()
+        for i in range(c):
+            print(f'STEMWERK_DML_DEVICE\tdirectml:{i}\tDirectML GPU {i}')
+        if c == 1:
+            print('STEMWERK_DML_ALIAS\tdirectml\tdirectml:0')
+    except Exception:
+        pass
+]]
+
+    local prefix = linuxEnvPrefix()
+    local cmd = prefix .. quoteArg(pythonPath) .. " -B -c " .. quoteArg(py)
+    local rc, out = execCapture(cmd, 30000)
+    out = out or ""
+    if out ~= "" then
+        return out, rc
+    end
+    return nil, rc
+end
+
+fileExists = function(path)
+    if not path or path == "" then return false end
+    local f = io.open(path, "r")
+    if f then f:close(); return true end
+    return false
+end
+
+pathExists = function(path)
+    if not path or path == "" then return false end
+    local ok = os.rename(path, path)
+    if ok then return true end
+    local f = io.open(path, "r")
+    if f then
+        f:close()
+        return true
+    end
+    return false
+end
+
+ensureDir = function(path)
+    if not path or path == "" then return false end
+    local quoted = quoteArg(path)
+    if OS == "Windows" then
+        os.execute("mkdir " .. quoted .. " 2>nul")
+    else
+        os.execute("mkdir -p " .. quoted .. " 2>/dev/null")
+    end
+    return true
+end
+
+local function ensureWritableDir(path)
+    if not path or path == "" then return false end
+    ensureDir(path)
+    local testPath = path .. PATH_SEP .. ".stemwerk_write_test"
+    local f = io.open(testPath, "w")
+    if not f then return false end
+    f:write("ok")
+    f:close()
+    os.remove(testPath)
+    return true
+end
+
+local function getHome()
+    if OS == "Windows" then
+        return os.getenv("USERPROFILE") or "C:\\Users\\Default"
+    end
+    return os.getenv("HOME") or "/tmp"
+end
+
+local function getRuntimeBase()
+    local override = reaper and reaper.GetExtState and reaper.GetExtState(EXT_SECTION, "runtimeBase") or ""
+    if override ~= "" then
+        return normalizePlatformPath(override, false)
+    end
+    local home = getHome()
+    local candidates = {}
+    if OS == "Windows" then
+        local localAppData = os.getenv("LOCALAPPDATA") or ""
+        if localAppData ~= "" then
+            table.insert(candidates, localAppData .. "\\STEMwerk")
+        end
+    elseif OS == "macOS" then
+        table.insert(candidates, home .. "/Library/Application Support/STEMwerk")
+    else
+        local xdg = os.getenv("XDG_DATA_HOME") or ""
+        if xdg ~= "" then
+            table.insert(candidates, xdg .. "/STEMwerk")
+        end
+        table.insert(candidates, home .. "/.local/share/STEMwerk")
+    end
+    for _, base in ipairs(candidates) do
+        base = normalizePlatformPath(base, false)
+        if ensureWritableDir(base) then
+            return base
+        end
+    end
+    return normalizePlatformPath(candidates[1] or (home .. PATH_SEP .. ".STEMwerk"), false)
+end
+
+local function getRuntimePaths()
+    local base = normalizePlatformPath(getRuntimeBase(), false)
+    local runtimeRoot = base
+    local runtimeState = base .. PATH_SEP .. "state"
+    local runtimeLogs = base .. PATH_SEP .. "logs"
+    local runtimeCache = base .. PATH_SEP .. "cache"
+    local venvDir = base .. PATH_SEP .. ".venv"
+    return {
+        base = base,
+        runtimeRoot = runtimeRoot,
+        runtimeState = runtimeState,
+        runtimeLogs = runtimeLogs,
+        runtimeCache = runtimeCache,
+        venvDir = venvDir,
+        venvPython = OS == "Windows" and (venvDir .. "\\Scripts\\python.exe") or (venvDir .. "/bin/python"),
+    }
+end
+
+local function getModelCacheDir()
+    local home = getHome()
+    if OS == "Windows" then
+        local localAppData = os.getenv("LOCALAPPDATA") or ""
+        if localAppData ~= "" then
+            return normalizePlatformPath(localAppData .. "\\STEMwerk\\models", false)
+        end
+        return normalizePlatformPath(home .. "\\AppData\\Local\\STEMwerk\\models", false)
+    elseif OS == "macOS" then
+        return home .. "/Library/Application Support/STEMwerk/models"
+    else
+        local xdg = os.getenv("XDG_DATA_HOME") or ""
+        if xdg ~= "" then
+            return xdg .. "/STEMwerk/models"
+        end
+        return home .. "/.local/share/STEMwerk/models"
+    end
+end
+
+local setExt
+local getExt
+
+I18N = dofile(RAW_SCRIPT_DIR .. "STEMwerk_I18N.lua")
+T = I18N.T
+UI_CONTROLS = dofile(RAW_SCRIPT_DIR .. "STEMwerk_UI_Controls.lua")
+dofile(RAW_SCRIPT_DIR .. "STEMwerk_UI.lua")
+
+SETTINGS = SETTINGS or {
+    darkMode = true,
+    themePreset = "reaper_native",
+    language = "en",
+    visualFX = true,
+    tooltips = true,
+}
+
+GUI = GUI or {
+    uiClickedThisFrame = false,
+}
+
+local function runtimeLooksPresent(runtime)
+    if not runtime or not runtime.base or runtime.base == "" then return false end
+    local stateFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+    local capFile = runtime.runtimeState .. PATH_SEP .. "capabilities.env"
+    local modelDir = getModelCacheDir()
+    if fileExists(runtime.venvPython)
+        or pathExists(runtime.venvDir)
+        or fileExists(stateFile)
+        or fileExists(capFile)
+        or pathExists(modelDir) then
+        return true
+    end
+    -- Cached ExtState is supporting evidence only, never authoritative on
+    -- its own: a stale pythonPath surviving a real uninstall must not
+    -- masquerade as an existing runtime, so it counts only when the
+    -- cached file still actually exists. ffmpegPath is excluded from
+    -- runtime-presence evidence entirely (existing or not): it is
+    -- frequently just a system-wide FFmpeg location found by
+    -- resolveUnixFfmpegFallback(), not a STEMwerk-specific artifact, so
+    -- even a valid cached ffmpegPath proves nothing about whether
+    -- STEMwerk's own runtime was ever installed.
+    local cachedPythonPath = getExt("pythonPath")
+    if cachedPythonPath ~= "" and fileExists(cachedPythonPath) then
+        return true
+    end
+    return false
+end
+
+local function parseStateFile(path)
+    local data = {}
+    local f = io.open(path, "r")
+    if not f then return data end
+    for line in f:lines() do
+        local key, value = line:match("^([A-Z0-9_]+)%s*=%s*(.*)$")
+        if key and value then
+            data[key] = value:gsub("^%s+", ""):gsub("%s+$", ""):gsub("\r", "")
+        end
+    end
+    f:close()
+    return data
+end
+
+setExt = function(key, value)
+    if reaper and reaper.SetExtState then
+        reaper.SetExtState(EXT_SECTION, key, tostring(value), true)
+    end
+end
+
+getExt = function(key)
+    if reaper and reaper.GetExtState then
+        return tostring(reaper.GetExtState(EXT_SECTION, key) or "")
+    end
+    return ""
+end
+
+function loadSetupUiSettings()
+    local darkMode = getExt("darkMode")
+    if darkMode ~= "" then
+        SETTINGS.darkMode = (darkMode == "1")
+    end
+    local themePreset = getExt("themePreset")
+    if themePreset ~= "" then
+        SETTINGS.themePreset = normalizeThemePreset(themePreset)
+    else
+        SETTINGS.themePreset = normalizeThemePreset(SETTINGS.themePreset)
+    end
+    local language = tostring(getExt("language") or ""):gsub("^%s+", ""):gsub("%s+$", ""):lower()
+    if language == "nl" or language == "de" or language == "en" then
+        SETTINGS.language = language
+    end
+    local visualFX = getExt("visualFX")
+    if visualFX ~= "" then
+        SETTINGS.visualFX = (visualFX == "1")
+    end
+    local tooltips = getExt("tooltips")
+    if tooltips ~= "" then
+        SETTINGS.tooltips = (tooltips == "1")
+    end
+end
+
+saveSettings = function()
+    if not reaper or not reaper.SetExtState then
+        return
+    end
+    reaper.SetExtState(EXT_SECTION, "darkMode", SETTINGS.darkMode and "1" or "0", true)
+    reaper.SetExtState(EXT_SECTION, "themePreset", tostring(SETTINGS.themePreset or "reaper_native"), true)
+    reaper.SetExtState(EXT_SECTION, "language", tostring(SETTINGS.language or "en"), true)
+    reaper.SetExtState(EXT_SECTION, "visualFX", SETTINGS.visualFX and "1" or "0", true)
+    reaper.SetExtState(EXT_SECTION, "tooltips", SETTINGS.tooltips and "1" or "0", true)
+end
+
+function setLanguage(code)
+    local lang = tostring(code or "en"):lower()
+    if lang ~= "nl" and lang ~= "de" then
+        lang = "en"
+    end
+    SETTINGS.language = lang
+    I18N.setLanguage(lang)
+    saveSettings()
+    return true
+end
+
+loadSetupUiSettings()
+setLanguage(SETTINGS.language)
+updateTheme()
+
+trim = function(s)
+    if s == nil then return "" end
+    local t = tostring(s)
+    t = t:gsub("^%s+", "")
+    t = t:gsub("%s+$", "")
+    return t
+end
+
+local function humanizeToken(token)
+    local value = trim(token)
+    if value == "" then return "" end
+    value = value:gsub("_", " ")
+    value = value:gsub("%s+", " ")
+    value = value:gsub("^%l", string.upper)
+    return value
+end
+
+local function prettySetupStatus(status)
+    local lower = trim(status):lower()
+    if lower == "" then return "Unknown" end
+    if lower == "ok" then return "Completed" end
+    if lower == "running" then return "Running" end
+    if lower == "missing_python" then return "Missing Python" end
+    if lower == "missing_ffmpeg" then return "Missing FFmpeg" end
+    if lower == "deps_failed" then return "Dependency setup failed" end
+    if lower == "venv_failed" then return "Virtual environment setup failed" end
+    if lower == "pip_failed" then return "Pip setup failed" end
+    if lower == "disabled" then return "Disabled" end
+    if lower == "failed" then return "Failed" end
+    return humanizeToken(status)
+end
+
+local function prettySetupReason(reason)
+    if not reason or reason == "" then return "" end
+    local parts = {}
+    local seen = {}
+    for raw in tostring(reason):gmatch("[^;]+") do
+        local part = trim(raw)
+        local lower = part:lower()
+        if lower == "python_install_failed" then
+            part = "Python install failed"
+        elseif lower == "python_not_found" then
+            part = "No supported Python found"
+        elseif lower == "python_unsupported" or lower == "unsupported_python_version" then
+            part = "System Python is unsupported. STEMwerk will use its managed Python runtime for Repair/Rebuild."
+        elseif lower == "managed_python_unavailable" then
+            part = "STEMwerk could not install its managed Python runtime. Install Python 3.10, 3.11, or 3.12 manually, then run Repair/Rebuild."
+        elseif lower == "venv_create_failed" then
+            part = "Could not create Python virtual environment"
+        elseif lower == "venv_create_failed_missing_ensurepip" or lower == "python_venv_module_missing" then
+            part = "Could not create Python virtual environment because Python venv/ensurepip is missing. STEMwerk could not use or install a managed Python runtime. Install python3.12-venv or use the STEMwerk Linux/macOS package with managed runtime, then run Repair/Rebuild."
+        elseif lower == "pip_upgrade_failed" then
+            part = "Could not upgrade pip/setuptools/wheel"
+        elseif lower == "ffmpeg_install_failed" then
+            part = "FFmpeg install failed"
+        elseif lower == "ffmpeg_path_missing" then
+            part = "FFmpeg path is missing"
+        elseif lower == "ffmpeg_executable_missing" then
+            part = "ffmpeg.exe is missing"
+        elseif lower == "ffprobe_executable_missing" then
+            part = "ffprobe.exe is missing"
+        elseif lower == "ffmpeg_validation_failed" then
+            part = "FFmpeg executable validation failed"
+        elseif lower == "ffprobe_validation_failed" then
+            part = "ffprobe executable validation failed"
+        elseif lower == "ffmpeg_not_found" then
+            part = "STEMwerk could not find FFmpeg"
+        elseif lower == "ffmpeg_not_executable" then
+            part = "FFmpeg was found but is not executable"
+        elseif lower == "ffmpeg_dependency_failed" then
+            part = "FFmpeg could not start because a required macOS library is unavailable"
+        elseif lower == "ffmpeg_identity_mismatch" then
+            part = "The selected FFmpeg executable did not identify itself as FFmpeg"
+        elseif lower == "ffprobe_not_found" then
+            part = "FFprobe is missing next to FFmpeg"
+        elseif lower == "ffprobe_not_executable" then
+            part = "FFprobe was found but is not executable"
+        elseif lower == "ffprobe_dependency_failed" then
+            part = "FFprobe could not start because a required macOS library is unavailable"
+        elseif lower == "ffprobe_identity_mismatch" then
+            part = "The selected FFprobe executable did not identify itself as FFprobe"
+        elseif lower == "ffmpeg_constructor_failed" then
+            part = "FFmpeg failed while the core model downloader was being initialized"
+        elseif lower == "core_model_cache_incomplete_after_prefetch" then
+            part = "Core model download finished, but the model cache is incomplete"
+        elseif lower == "bundled_payload_incomplete_or_corrupt" then
+            part = "The bundled macOS recovery payload is incomplete or corrupt"
+        elseif lower == "ffmpeg_shim_path" then
+            part = "Windows shim FFmpeg path detected (install a real ffmpeg.exe)"
+        elseif lower == "stemwerk_core_bundle_incomplete" then
+            part = "Bundled stemwerk-core package is incomplete"
+        elseif lower == "stemwerk_core_install_failed" then
+            part = "stemwerk-core install failed"
+        elseif lower == "stemwerk_core_missing" or lower == "stemwerk_core_missing_after_setup" then
+            part = "stemwerk-core is missing after setup"
+        elseif lower == "audio_separator_install_failed" then
+            part = "audio-separator install failed"
+        elseif lower == "runtime_policy_mismatch_requires_rebuild" then
+            part = "Existing runtime uses a different dependency policy; use Rebuild venv to replace it"
+        elseif lower == "runtime_broken_requires_rebuild" then
+            part = "Existing runtime is incomplete; use Rebuild venv to replace it"
+        elseif lower == "samplerate_reinstall_failed" then
+            part = "samplerate repair failed on Apple Silicon"
+        elseif lower == "samplerate_arch_mismatch_requires_runtime_rebuild" then
+            part = "samplerate runtime architecture mismatch on Apple Silicon; delete runtime and rebuild venv"
+        elseif lower == "apple_silicon_requires_bundled_payload" then
+            part = "STEMwerk could not repair the runtime because the bundled recovery payload is incomplete or corrupt. Reinstall the full macOS Apple Silicon installer from https://github.com/flarkflarkflark/STEMwerk-reaper/releases/latest, or remove the folder '_bundled' inside the STEMwerk-reaper scripts folder and run Repair again with an internet connection (STEMwerk will then download the required packages automatically)."
+        elseif lower == "install_plan_unresolvable" or lower == "online_fallback_failed" then
+            part = "STEMwerk could not prepare the runtime repair without changing your system, so nothing was modified. Check your internet connection and run Repair again, or download the full macOS Apple Silicon installer from https://github.com/flarkflarkflark/STEMwerk-reaper/releases/latest"
+        elseif lower == "macos_arch_mismatch" then
+            part = "STEMwerk detected a package with the wrong CPU architecture in the runtime. Run Rebuild venv once; if this persists, download the current installer from https://github.com/flarkflarkflark/STEMwerk-reaper/releases/latest"
+        elseif lower == "macos_version_unsupported" then
+            part = "This macOS version is not supported for the STEMwerk runtime on this Mac (macOS 12 or later is required on Apple Silicon, macOS 11 or later on Intel). Upgrade macOS, then run Repair again."
+        elseif lower == "managed_diffq_wheel_missing" then
+            part = "Managed dependency wheel missing for diffq on Linux Python 3.12. Repair/Rebuild could not complete."
+        elseif lower == "missing_diffq_or_build_tools" then
+            part = "Backend dependency build failed because no C compiler was found. Install clang/gcc/build tools, then run Repair/Rebuild again."
+        elseif lower == "audio_separator_deps_missing" then
+            part = "audio-separator runtime dependencies are missing"
+        elseif lower == "samplerate_reinstall_failed" then
+            part = "samplerate repair failed on Apple Silicon (forced reinstall did not complete)"
+        elseif lower == "samplerate_arch_mismatch_requires_runtime_rebuild" then
+            part = "samplerate runtime architecture mismatch on Apple Silicon; delete runtime and rebuild venv"
+        elseif lower == "audio_separator_torch_unavailable" then
+            part = "audio-separator install failed: PyTorch is unavailable for this macOS/Python/architecture combination"
+        elseif lower == "audio_separator_torch_unavailable_macos_intel" then
+            part = "audio-separator install failed: PyTorch is unavailable for this Intel macOS/Python combination (use the official STEMwerk runtime package or a supported macOS/Python combination)"
+        elseif lower == "audio_runtime_deps_install_failed" then
+            part = "Audio runtime dependencies install failed"
+        elseif lower == "julius_install_failed" then
+            part = "julius dependency install failed"
+        elseif lower == "onnxruntime_install_failed" then
+            part = "ONNX Runtime install failed"
+        elseif lower == "onnxruntime_missing_after_setup" then
+            part = "ONNX Runtime is missing after setup"
+        elseif lower == "audio_separator_runtime_check_failed" then
+            part = "audio-separator runtime verification failed"
+        elseif lower == "audio_separator_missing_after_setup" then
+            part = "audio-separator is missing after setup"
+        elseif lower == "core_model_download_failed" then
+            part = "Core model download/cache failed during setup. Check network, FFmpeg, and model cache permissions."
+        elseif lower == "torch_pin_repair_failed" then
+            part = "macOS Torch pin repair failed; run Rebuild venv/Repair to install the pinned torch stack"
+        elseif lower == "torch_pin_assert_failed" then
+            part = "Unsupported Torch runtime detected. STEMwerk requires the pinned Torch stack for Demucs/audio-separator 0.23. Run Repair/Rebuild to restore the supported runtime."
+        elseif lower == "torch_too_new_for_demucs" or lower == "torch_runtime_unsupported" then
+            part = "Unsupported Torch runtime detected. STEMwerk requires the pinned Torch stack for Demucs/audio-separator 0.23. Run Repair/Rebuild to restore the supported runtime."
+        elseif lower == "torchaudio_missing_for_demucs" then
+            part = "Incomplete Torch runtime detected: torchaudio is missing. Run Repair/Rebuild to restore the supported runtime."
+        elseif lower == "torchaudio_version_mismatch" then
+            part = "Incompatible Torch runtime detected: torch and torchaudio versions do not match. Run Repair/Rebuild to restore the supported runtime."
+        elseif lower == "backend_runtime_install_failed" then
+            part = "GPU backend runtime install failed; CPU fallback used"
+        elseif lower == "backend_runtime_verify_failed" then
+            part = "GPU backend runtime verification failed; CPU fallback used"
+        elseif lower == "backend_install_failed" then
+            part = "Backend install failed; CPU fallback used"
+        elseif lower == "backend_force_cpu" then
+            part = "CPU fallback forced"
+        elseif lower == "bootstrap_timeout" then
+            part = "Bootstrap timed out"
+        elseif lower == "bootstrap_process_exited" then
+            part = "Bootstrap process exited unexpectedly"
+        elseif lower == "launch_failed" then
+            part = "Bootstrap launch failed"
+        elseif lower == "missing_bootstrap" then
+            part = "Bootstrap script is missing"
+        elseif lower == "windows_installer_only" then
+            part = "On Windows, setup is handled by the installer"
+        elseif lower == "postbootstrap_failed" then
+            part = "Post-bootstrap reporting step failed"
+        elseif lower == "runtime_write_test_failed" then
+            part = "Runtime directory write test failed"
+        elseif lower == "execution_policy_restricted" then
+            part = "PowerShell execution policy is restrictive for script execution"
+        elseif lower == "unsupported_mac_intel" then
+            part = "Drum Kit Split is not enabled on Intel Mac in this release. Normal CPU stem separation remains available."
+        end
+        local key = part:lower()
+        if key ~= "" and not seen[key] then
+            seen[key] = true
+            parts[#parts + 1] = part
+        end
+    end
+    return table.concat(parts, "; ")
+end
+
+-- Windows has no Repair/Rebuild venv button in this REAPER Setup menu
+-- (install/repair is owned by the external STEMwerk installer). The shared
+-- prettySetupReason()/prettyCheckError() reason text is correct as-is for
+-- Linux/macOS (where those actions genuinely exist) and is deliberately left
+-- untouched for them; this wrapper only rewrites the small set of "Run
+-- Repair/Rebuild..." phrasings, in place, for Windows rendering, so a
+-- Windows user is never pointed at a button that is not there. Everything
+-- below is local to this one function (not the main chunk) to avoid adding
+-- to the file's top-level local-variable budget.
+-- Global (not local): pure text transform, headlessly testable for the same
+-- reason as resolveLinuxDrumsepGpuCapability / buildSetupMenuChoices.
+function windowsSafeReasonText(text)
+    if not text or text == "" then return text end
+    local function plainReplace(s, find, repl)
+        local out, start = {}, 1
+        while true do
+            local from, to = s:find(find, start, true)
+            if not from then
+                out[#out + 1] = s:sub(start)
+                break
+            end
+            out[#out + 1] = s:sub(start, from - 1)
+            out[#out + 1] = repl
+            start = to + 1
+        end
+        return table.concat(out)
+    end
+    -- Ordered from most to least specific so a longer phrase is rewritten
+    -- before any shorter substring of it would otherwise match.
+    local replacements = {
+        { "Run Repair/Rebuild to restore the supported runtime.", "Re-run the STEMwerk installer to restore the supported runtime." },
+        { "run Rebuild venv/Repair to install the pinned torch stack", "re-run the STEMwerk installer to install the pinned torch stack" },
+        { "run Rebuild venv/Repair", "re-run the STEMwerk installer" },
+        { "Repair/Rebuild could not complete.", "could not complete. Re-run the STEMwerk installer." },
+        { "then run Repair/Rebuild again.", "then re-run the STEMwerk installer." },
+        { "then run Repair/Rebuild.", "then re-run the STEMwerk installer." },
+        { "for Repair/Rebuild.", "for the next STEMwerk installer run." },
+        { "use Rebuild venv to replace it", "re-run the STEMwerk installer to replace it" },
+        { "run Repair again with an internet connection", "re-run the STEMwerk installer with an internet connection" },
+        { "run Repair again, or download the full macOS Apple Silicon installer", "re-run the STEMwerk installer, or download the current installer" },
+        { "Run Rebuild venv once; if this persists, download the current installer", "Re-run the STEMwerk installer; if this persists, download the current installer" },
+        { "then run Repair again.", "then re-run the STEMwerk installer." },
+    }
+    for _, pair in ipairs(replacements) do
+        text = plainReplace(text, pair[1], pair[2])
+    end
+    return text
+end
+
+local function prettyFfmpegCheckDetail(ffmpegOk, ffmpegPath, ffmpegReason)
+    if ffmpegOk then
+        local path = trim(ffmpegPath)
+        return path ~= "" and path or "FFmpeg and FFprobe validated"
+    end
+    local rawReason = trim(ffmpegReason)
+    local friendlyReason = prettySetupReason(rawReason)
+    if friendlyReason ~= "" and friendlyReason:lower() ~= rawReason:lower() then
+        return friendlyReason
+    end
+    return "FFmpeg and FFprobe could not be validated"
+end
+
+-- Pure production row-builder exposed for the existing headless Setup tests.
+-- The Check-only UI and its test seam therefore execute the same mapping.
+function buildFfmpegCheckRow(verification, ffmpegPath)
+    verification = verification or {}
+    return {
+        label = "FFmpeg + ffprobe",
+        ok = verification.ffmpegOk == true,
+        detail = prettyFfmpegCheckDetail(
+            verification.ffmpegOk == true,
+            ffmpegPath,
+            verification.ffmpegReason
+        ),
+    }
+end
+
+local function prettyCheckError(err)
+    local lower = trim(err):lower()
+    if lower == "" then return "" end
+    if lower == "python_missing" then return "Python path is missing" end
+    if lower == "python_unsupported" then return "System Python is unsupported. STEMwerk will use its managed Python runtime for Repair/Rebuild." end
+    if lower == "python_unusable" then return "Python executable is unusable" end
+    if lower == "ffmpeg_missing" then return "FFmpeg path is missing" end
+    if lower == "ffmpeg_unusable" then return "FFmpeg executable is unusable" end
+    if lower == "runtime_incomplete" then return "Runtime is incomplete (Python path intentionally withheld until verification passes)" end
+    if lower == "audio_separator_missing" then return "audio-separator runtime is missing" end
+    if lower == "stemwerk_core_missing" then return "stemwerk-core package is missing" end
+    if lower == "torch_runtime_probe_failed" then return "Torch runtime was not re-verified during this Check; current runtime status is not proven by this invocation." end
+    if lower == "torch_import_failed" then return "Torch failed to import during this Check. STEMwerk requires the pinned Torch stack for Demucs/audio-separator 0.23. Run Repair/Rebuild to restore the supported runtime." end
+    if lower == "torch_too_new_for_demucs" or lower == "torch_runtime_unsupported" then
+        return "Unsupported Torch runtime detected. STEMwerk requires the pinned Torch stack for Demucs/audio-separator 0.23. Run Repair/Rebuild to restore the supported runtime."
+    end
+    if lower == "torchaudio_missing_for_demucs" then
+        return "Incomplete Torch runtime detected: torchaudio is missing. Run Repair/Rebuild to restore the supported runtime."
+    end
+    if lower == "torchaudio_version_mismatch" then
+        return "Incompatible Torch runtime detected: torch and torchaudio versions do not match. Run Repair/Rebuild to restore the supported runtime."
+    end
+    if lower == "numpy_numba_runtime_probe_failed" then return "NumPy/Numba runtime compatibility check failed; run Rebuild venv/Repair" end
+    if lower == "macos_demucs_runtime_incompatible" then return "macOS Demucs/audio-separator runtime check failed; run Rebuild venv/Repair" end
+    return humanizeToken(err)
+end
+
+local function formatCheckErrors(errors)
+    local out = {}
+    local seen = {}
+    for _, e in ipairs(errors or {}) do
+        local label = prettyCheckError(e)
+        local key = label:lower()
+        if key ~= "" and not seen[key] then
+            seen[key] = true
+            out[#out + 1] = label
+        end
+    end
+    if #out == 0 then
+        return "none"
+    end
+    return table.concat(out, ", ")
+end
+
+-- A Check-only verdict is "not proven" (rather than a genuine current
+-- failure) only when the SOLE unresolved condition is that the Torch
+-- runtime probe itself could not complete this invocation
+-- (torch_runtime_probe_failed as checkPinnedTorchRuntime's seeded DEFAULT,
+-- never overwritten by a parsed RUNTIME_DRIFT_REASON= line -- see there).
+-- Any other adjusted error present alongside it means a real current
+-- failure exists, so the whole verdict must still read (and recommend
+-- Repair) as a genuine failure.
+local function isNotProvenOnlyErrorSet(errors)
+    if not errors or #errors == 0 then return false end
+    for _, e in ipairs(errors) do
+        if e ~= "torch_runtime_probe_failed" then return false end
+    end
+    return true
+end
+
+local function extractLastLogLine(logLines)
+    for i = #(logLines or {}), 1, -1 do
+        local line = trim(logLines[i] or "")
+        if line ~= "" then
+            line = line:gsub("^STEMWERK_STATUS%s+detail=", "")
+            line = line:gsub("^STEMWERK_STATUS%s+", "")
+            if line ~= "" then
+                return line
+            end
+        end
+    end
+    return ""
+end
+
+local function prettyBackendReason(reason)
+    if not reason or reason == "" then return "" end
+    local parts = {}
+    local seen = {}
+    for raw in tostring(reason):gmatch("[^;]+") do
+        local part = trim(raw)
+        local lower = part:lower()
+        if lower == "device_probe_failed" then
+            part = "No compatible GPU detected; using CPU"
+        elseif lower == "backend_install_failed" then
+            part = "Backend install failed; using CPU"
+        elseif lower == "backend_force_cpu" then
+            part = "CPU fallback forced"
+        elseif lower == "python_unsupported" or lower == "unsupported_python_version" then
+            part = "Unsupported Python version (need 3.10-3.12)"
+        elseif lower == "python_not_found" then
+            part = "No supported Python found (need 3.10-3.12)"
+        elseif lower == "audio_separator_install_failed" then
+            part = "audio-separator install failed"
+        elseif lower == "managed_diffq_wheel_missing" then
+            part = "Managed dependency wheel missing for diffq on Linux Python 3.12"
+        elseif lower == "audio_separator_missing" or lower == "audio_separator_missing_after_setup" then
+            part = "audio-separator runtime is missing"
+        elseif lower == "bootstrap_cuda_confirmed" then
+            part = "CUDA runtime confirmed by installer"
+        elseif lower == "bootstrap_directml_confirmed" then
+            part = "DirectML runtime confirmed by installer"
+        elseif lower == "mps_unavailable" then
+            part = "CPU fallback: MPS unavailable"
+        end
+        local key = part:lower()
+        if key ~= "" and not seen[key] then
+            seen[key] = true
+            parts[#parts + 1] = part
+        end
+    end
+    return table.concat(parts, "; ")
+end
+
+local function stalePythonBackendReason(reason)
+    local lower = trim(reason):lower()
+    return lower == "python_missing" or lower == "python_not_found" or lower == "python_unsupported" or lower == "unsupported_python_version"
+end
+
+local function knownRuntimeFailureState(state)
+    state = state or {}
+    local status = trim(state.STATUS or ""):lower()
+    local reason = trim(state.STATUS_REASON or ""):lower()
+    if status == "deps_failed" or status == "venv_failed" then
+        return true
+    end
+    return reason == "audio_separator_install_failed"
+        or reason == "samplerate_reinstall_failed"
+        or reason == "samplerate_arch_mismatch_requires_runtime_rebuild"
+        or reason == "runtime_verify_failed"
+        or reason == "runtime_python_split_brain"
+        or reason == "onnxruntime_install_failed"
+        or reason == "torch_pin_assert_failed"
+        or reason == "torch_pin_repair_failed"
+        or reason == "runtime_policy_mismatch_requires_rebuild"
+        or reason == "runtime_broken_requires_rebuild"
+end
+
+local function runtimePolicyRequiresRebuild(state)
+    state = state or {}
+    local reason = trim(state.STATUS_REASON or ""):lower()
+    local policyStatus = trim(state.MACOS_RUNTIME_POLICY_STATUS or ""):lower()
+    return reason == "runtime_policy_mismatch_requires_rebuild"
+        or reason == "runtime_broken_requires_rebuild"
+        or policyStatus == "mismatch"
+        or policyStatus == "broken"
+end
+
+local function hasPythonDiagnosticPath(state)
+    state = state or {}
+    return trim(state.MANAGED_PYTHON_PATH or "") ~= ""
+        or trim(state.VENV_PYTHON_PATH or "") ~= ""
+        or trim(state.VENV_PYTHON or "") ~= ""
+        or trim(state.DETECTED_PYTHON_PATH or "") ~= ""
+end
+
+local function prettyBackendNote(note)
+    local value = trim(note)
+    if value == "" then return "" end
+    local lower = value:lower()
+    if lower == "non_official_rocm_distro" then
+        return "ROCm was enabled on a non-official Linux distro. This can work, but it is outside AMD's officially supported distro list."
+    end
+    local text = value:gsub("_", " ")
+    text = text:gsub("%s+", " ")
+    text = text:gsub("^%l", string.upper)
+    return text
+end
+
+local function formatStepStatus(state)
+    local stepIndex = trim(state.STEP_INDEX or "")
+    local stepTotal = trim(state.STEP_TOTAL or "")
+    local stepLabel = trim(state.STEP_LABEL or "")
+    if stepIndex == "" and stepTotal == "" and stepLabel == "" then return "" end
+
+    local prefix = ""
+    if stepIndex ~= "" and stepTotal ~= "" then
+        prefix = "Step " .. stepIndex .. "/" .. stepTotal
+    elseif stepIndex ~= "" then
+        prefix = "Step " .. stepIndex
+    end
+
+    if prefix ~= "" and stepLabel ~= "" then
+        return prefix .. ": " .. stepLabel
+    end
+    if prefix ~= "" then return prefix end
+    return stepLabel
+end
+
+local function stripQuotes(s)
+    s = trim(s)
+    if s == "" then return "" end
+    return (s:match('^"(.*)"$') or s:match("^'(.*)'$") or s):gsub("^%s*", ""):gsub("%s*$", "")
+end
+
+local function isAbsolutePath(path)
+    if OS == "Windows" then
+        return path:match("^[A-Za-z]:[\\/]") ~= nil
+    end
+    return path:match("^/") ~= nil
+end
+
+local function resolvePath(raw)
+    local value = stripQuotes(raw)
+    if value == "" then return "" end
+    if isAbsolutePath(value) then return normalizePlatformPath(value, false) end
+    if value:find("[/\\]") then
+        return normalizePlatformPath(getScriptDir() .. value, false)
+    end
+    return value
+end
+
+linuxEnvPrefix = function()
+    if OS ~= "Linux" then return "" end
+    -- PYTHONDONTWRITEBYTECODE keeps these check-only probes from writing
+    -- __pycache__ into the shipped source tree.
+    return "env -u HIP_VISIBLE_DEVICES -u HSA_OVERRIDE_GFX_VERSION -u ROCR_VISIBLE_DEVICES -u CUDA_VISIBLE_DEVICES PYTHONDONTWRITEBYTECODE=1 "
+end
+
+local function runCommandWithProbe(path, suffix, expectPattern, timeoutMs)
+    if not path or path == "" then return false end
+    if not fileExists(path) then return false end
+
+    local cmd = quoteArg(path) .. suffix
+    if OS ~= "Linux" then
+        local rc, out = exec(cmd, timeoutMs or 12000)
+        if rc == 0 then
+            return true
+        end
+
+        local h = io.popen(cmd .. " 2>&1")
+        if not h then return false end
+        local output = h:read("*a") or ""
+        local ok, _, code = h:close()
+        local combined = (out or "") .. "\n" .. output
+        if expectPattern and combined:find(expectPattern, 1, true) then
+            return true
+        end
+        if expectPattern == nil and ((ok == true) or (code == 0) or combined ~= "") then
+            return true
+        end
+        return false
+    end
+
+    local h = io.popen(cmd .. " 2>&1")
+    if not h then return false end
+    local output = h:read("*a") or ""
+    local ok, _, code = h:close()
+    local combined = (out or "") .. "\n" .. output
+    if expectPattern and combined:find(expectPattern, 1, true) then
+        return true
+    end
+    if expectPattern == nil and ((ok == true) or (code == 0) or combined ~= "") then
+        return true
+    end
+    return false
+end
+
+local function canRunPython(path)
+    path = resolvePath(path)
+    if not runCommandWithProbe(path, " --version", "Python", 15000) then
+        return false
+    end
+    if OS == "Linux" or OS == "macOS" then
+        local cmd = quoteArg(path) .. " -B -c " .. quoteArg("import sys; print('{}.{}.{}'.format(sys.version_info[0], sys.version_info[1], sys.version_info[2]))")
+        local rc, out = execProcess(cmd, 12000)
+        local major, minor = tostring(out or ""):match("(%d+)%.(%d+)")
+        if tonumber(rc) ~= 0 or not major or not minor then
+            return false
+        end
+        major = tonumber(major) or 0
+        minor = tonumber(minor) or 0
+        return major == 3 and minor >= 10 and minor <= 12
+    end
+    return true
+end
+
+local function canRunFfmpegPair(path, requirePair)
+    path = resolvePath(path)
+    if path == "" then return false, "ffmpeg_path_missing", "" end
+    if not fileExists(path) then return false, "ffmpeg_executable_missing", "" end
+    if not runCommandWithProbe(path, " -version", "ffmpeg version", 8000) then
+        return false, "ffmpeg_validation_failed", ""
+    end
+    if requirePair == false then return true, "ffmpeg_valid", "" end
+    local parent = path:match("^(.*)[/\\][^/\\]+$") or ""
+    local ffprobePath = parent ~= ""
+        and (parent .. PATH_SEP .. (OS == "Windows" and "ffprobe.exe" or "ffprobe"))
+        or ""
+    if ffprobePath == "" or not fileExists(ffprobePath) then
+        return false, "ffprobe_executable_missing", ""
+    end
+    if not runCommandWithProbe(ffprobePath, " -version", "ffprobe version", 8000) then
+        return false, "ffprobe_validation_failed", ""
+    end
+    return true, "ffmpeg_pair_valid", ffprobePath
+end
+
+local function pythonVersionText(path)
+    path = resolvePath(path)
+    if path == "" or not fileExists(path) then return "" end
+    local cmd = quoteArg(path) .. " -B -c " .. quoteArg("import platform; print(platform.python_version())")
+    local rc, out = execProcess(cmd, 12000)
+    if tonumber(rc) ~= 0 then return "" end
+    return trim((out or ""):match("([0-9]+%.[0-9]+%.[0-9]+)") or (out or ""):match("([0-9]+%.[0-9]+)") or "")
+end
+
+-- Declared as a plain global function (not `local function`), matching
+-- buildCheckOnlyVerdict/buildLinuxFinalRows/buildCheckOnlyFinalMessage
+-- elsewhere in this file: this makes it reachable by the headless
+-- behavioral test harness (tests/support/run_setup_linux_not_proven_headless.lua),
+-- which dofile()s this script and can only see globals afterward. No
+-- functional change.
+function checkPinnedTorchRuntime(path)
+    path = resolvePath(path)
+    local result = {
+        ok = false,
+        torchVersion = "",
+        torchaudioVersion = "",
+        torchSupported = "no",
+        torchaudioPresent = "no",
+        driftDetected = "yes",
+        driftReason = "torch_runtime_probe_failed",
+        error = "torch_runtime_unsupported",
+    }
+    if path == "" or not fileExists(path) then
+        result.driftReason = "python_missing"
+        return result
+    end
+    local script = [=[
+import sys
+
+def core(ver):
+    return str(ver).split("+", 1)[0]
+
+def parse_major_minor(ver):
+    try:
+        parts = core(ver).split(".")
+        return int(parts[0]), int(parts[1])
+    except Exception:
+        return 999, 999
+
+try:
+    import torch
+    torch_ver = core(getattr(torch, "__version__", ""))
+except Exception as exc:
+    print("TORCH_VERSION=")
+    print("TORCHAUDIO_VERSION=")
+    print("TORCH_SUPPORTED=no")
+    print("TORCHAUDIO_PRESENT=no")
+    print("RUNTIME_DRIFT_DETECTED=yes")
+    print("RUNTIME_DRIFT_REASON=torch_import_failed")
+    sys.exit(1)
+
+try:
+    import torchaudio
+    torchaudio_ver = core(getattr(torchaudio, "__version__", ""))
+    torchaudio_present = "yes"
+except Exception:
+    torchaudio_ver = "missing"
+    torchaudio_present = "no"
+
+try:
+    import numpy, numba
+    @numba.njit
+    def _stemwerk_numba_probe(x):
+        return x + 1
+    numpy_numba_ok = _stemwerk_numba_probe(1) == 2
+except Exception:
+    numpy_numba_ok = False
+
+major, minor = parse_major_minor(torch_ver)
+torch_supported = (major, minor) < (2, 6)
+allow_rocm7_gfx1201 = False
+if not torch_supported:
+    try:
+        hip = getattr(getattr(torch, "version", None), "hip", None)
+        cuda_available = bool(torch.cuda.is_available())
+        cuda_count = int(torch.cuda.device_count()) if cuda_available else 0
+        names = []
+        if cuda_available:
+            for i in range(cuda_count):
+                try:
+                    names.append(str(torch.cuda.get_device_name(i)))
+                except Exception:
+                    pass
+        dev_text = "|".join(names).lower()
+        allow_rocm7_gfx1201 = (
+            (major, minor) == (2, 10)
+            and hip is not None
+            and cuda_available
+            and cuda_count > 0
+            and ("rx 9070" in dev_text or "gfx1201" in dev_text)
+        )
+    except Exception:
+        allow_rocm7_gfx1201 = False
+if allow_rocm7_gfx1201:
+    torch_supported = True
+reason = ""
+if not torch_supported:
+    reason = "torch_too_new_for_demucs"
+elif torchaudio_present != "yes":
+    reason = "torchaudio_missing_for_demucs"
+elif torchaudio_ver != torch_ver:
+    reason = "torchaudio_version_mismatch"
+elif not numpy_numba_ok:
+    reason = "numpy_numba_runtime_probe_failed"
+
+print("TORCH_VERSION=" + str(torch_ver))
+print("TORCHAUDIO_VERSION=" + str(torchaudio_ver))
+print("TORCH_SUPPORTED=" + ("yes" if torch_supported else "no"))
+print("TORCHAUDIO_PRESENT=" + torchaudio_present)
+print("RUNTIME_DRIFT_DETECTED=" + ("yes" if reason else "no"))
+print("RUNTIME_DRIFT_REASON=" + reason)
+sys.exit(0 if not reason else 1)
+]=]
+    local cmd = quoteArg(path) .. " -B -c " .. quoteArg(script)
+    local rc, out = execProcess(cmd, 15000)
+    local text = tostring(out or "")
+    for line in text:gmatch("[^\r\n]+") do
+        local k, v = line:match("^([A-Z0-9_]+)=(.*)$")
+        if k == "TORCH_VERSION" then result.torchVersion = trim(v)
+        elseif k == "TORCHAUDIO_VERSION" then result.torchaudioVersion = trim(v)
+        elseif k == "TORCH_SUPPORTED" then result.torchSupported = trim(v)
+        elseif k == "TORCHAUDIO_PRESENT" then result.torchaudioPresent = trim(v)
+        elseif k == "RUNTIME_DRIFT_DETECTED" then result.driftDetected = trim(v)
+        elseif k == "RUNTIME_DRIFT_REASON" then result.driftReason = trim(v)
+        end
+    end
+    result.ok = tonumber(rc) == 0 and result.driftDetected == "no"
+    if result.driftReason == "torchaudio_missing_for_demucs" then
+        result.error = "torchaudio_missing_for_demucs"
+    elseif result.driftReason == "torchaudio_version_mismatch" then
+        result.error = "torchaudio_version_mismatch"
+    elseif result.driftReason == "torch_too_new_for_demucs" then
+        result.error = "torch_too_new_for_demucs"
+    elseif result.driftReason == "numpy_numba_runtime_probe_failed" then
+        result.error = "numpy_numba_runtime_probe_failed"
+    elseif result.driftReason == "torch_import_failed" then
+        -- The probe DID complete here -- Python ran and `import torch`
+        -- explicitly raised, which is a genuine current negative result, not
+        -- an incomplete probe. Must not be folded into the
+        -- torch_runtime_probe_failed (not-proven) bucket below.
+        result.error = "torch_import_failed"
+    elseif result.driftReason == "torch_runtime_probe_failed" then
+        -- driftReason is still the seeded DEFAULT from above: the subprocess
+        -- timed out, crashed, or produced output with no parseable
+        -- RUNTIME_DRIFT_REASON= line, so the loop above never overwrote it.
+        -- The probe did not complete -- this is "not proven", not a genuine
+        -- detected failure.
+        result.error = "torch_runtime_probe_failed"
+    elseif result.ok then
+        result.error = nil
+    end
+    return result
+end
+
+local function resolveUnixFfmpegFallback()
+    for _, candidate in ipairs({
+        getExt("ffmpegPath"),
+        "/opt/homebrew/bin/ffmpeg",
+        "/usr/local/bin/ffmpeg",
+        "/opt/local/bin/ffmpeg",
+        "/opt/homebrew/opt/ffmpeg/bin/ffmpeg",
+        "/usr/local/opt/ffmpeg/bin/ffmpeg",
+        "/usr/bin/ffmpeg",
+        "/snap/bin/ffmpeg",
+    }) do
+        local resolved = resolvePath(candidate)
+        if resolved ~= "" and fileExists(resolved) then
+            return resolved
+        end
+    end
+    return ""
+end
+
+local function canImportAudioSeparator(path)
+    path = resolvePath(path)
+    if not path or path == "" then return false end
+    if not fileExists(path) then return false end
+    local fullCmd = quoteArg(path) .. " -B -c " .. quoteArg("import audio_separator; import onnxruntime; from audio_separator.separator import Separator")
+    if OS == "macOS" then
+        local rc = select(1, exec(fullCmd, 15000))
+        if rc == 0 then
+            return true
+        end
+        local lightCmd = quoteArg(path) .. " -B -c " .. quoteArg("import audio_separator; import onnxruntime")
+        local rc2 = select(1, exec(lightCmd, 15000))
+        return rc2 == 0
+    end
+    if OS ~= "Linux" then
+        local rc = select(1, exec(fullCmd, 15000))
+        return rc == 0
+    end
+    local h = io.popen(fullCmd .. " 2>&1")
+    if not h then return false end
+    h:read("*a")
+    local ok, _, code = h:close()
+    -- Success requires subprocess exit code 0. Stray stderr/stdout text on a
+    -- non-zero exit (e.g. a partial traceback) must NOT be treated as success.
+    return ok == true or code == 0
+end
+
+local function canImportStemwerkCore(path)
+    path = resolvePath(path)
+    if not path or path == "" then return false end
+    if not fileExists(path) then return false end
+    local cmd = quoteArg(path) .. " -B -c " .. quoteArg("import stemwerk_core")
+    if OS ~= "Linux" then
+        local rc = select(1, exec(cmd, 15000))
+        return rc == 0
+    end
+    local h = io.popen(cmd .. " 2>&1")
+    if not h then return false end
+    h:read("*a")
+    local ok, _, code = h:close()
+    -- Success requires subprocess exit code 0. Stray stderr/stdout text on a
+    -- non-zero exit must NOT be treated as success.
+    return ok == true or code == 0
+end
+
+local function readTail(path, maxLines)
+    local lines = {}
+    local max = maxLines or 20
+    local f = io.open(path, "r")
+    if not f then return lines end
+    for line in f:lines() do
+        if #lines >= max then
+            table.remove(lines, 1)
+        end
+        lines[#lines + 1] = trim(line)
+    end
+    f:close()
+    return lines
+end
+
+-- Return at most maxCodepoints without ever ending inside a valid UTF-8
+-- sequence. Invalid input bytes are treated as single units so existing log
+-- or path text remains displayable without making this helper throw.
+function setupUtf8SafePrefix(text, maxCodepoints)
+    local s = tostring(text or "")
+    local limit = math.max(0, math.floor(tonumber(maxCodepoints) or 0))
+    local byteIndex, byteEnd, count = 1, 0, 0
+    while byteIndex <= #s and count < limit do
+        local first = s:byte(byteIndex) or 0
+        local sequenceBytes = 1
+        if first >= 0xC2 and first <= 0xDF then
+            sequenceBytes = 2
+        elseif first >= 0xE0 and first <= 0xEF then
+            sequenceBytes = 3
+        elseif first >= 0xF0 and first <= 0xF4 then
+            sequenceBytes = 4
+        end
+        if byteIndex + sequenceBytes - 1 > #s then
+            sequenceBytes = 1
+        else
+            for offset = 1, sequenceBytes - 1 do
+                local continuation = s:byte(byteIndex + offset) or 0
+                if continuation < 0x80 or continuation > 0xBF then
+                    sequenceBytes = 1
+                    break
+                end
+            end
+        end
+        byteEnd = byteIndex + sequenceBytes - 1
+        byteIndex = byteEnd + 1
+        count = count + 1
+    end
+    return s:sub(1, byteEnd), byteEnd, byteIndex <= #s
+end
+
+local function wrapLine(line, maxLen, withOffsets)
+    local firstChunk, _, hasMore = setupUtf8SafePrefix(line, maxLen)
+    if not hasMore then
+        if withOffsets then
+            return { { text = line, charStart = 1, charEnd = #line } }
+        end
+        return { line }
+    end
+    local out = {}
+    local s = line
+    local charStart = 1
+    local function append(text, first, last)
+        if withOffsets then
+            out[#out + 1] = { text = text, charStart = first, charEnd = last }
+        else
+            out[#out + 1] = text
+        end
+    end
+    while true do
+        local chunk, chunkBytes, chunkHasMore = setupUtf8SafePrefix(s, maxLen)
+        if not chunkHasMore then break end
+        -- Split at the last whitespace without classifying the following word
+        -- as ASCII `%w`; translated words may begin with a multibyte letter.
+        local cut = chunk:match("^(.*)%s+[^%s]*$")
+        if cut and #cut > 0 then
+            append(cut, charStart, charStart + #cut - 1)
+            s = s:sub(#cut + 1)
+            local leading = s:match("^(%s+)") or ""
+            s = s:sub(#leading + 1)
+            charStart = charStart + #cut + #leading
+        else
+            append(chunk, charStart, charStart + #chunk - 1)
+            s = s:sub(chunkBytes + 1)
+            charStart = charStart + chunkBytes
+        end
+    end
+    if s ~= "" then append(s, charStart, charStart + #s - 1) end
+    return out
+end
+
+local function setLinuxLogLineColor(line)
+    if not line then
+        gfx.set(0.08, 0.08, 0.08, 1)
+        return
+    end
+    if line:match("^STAGE:") then
+        gfx.set(0.92, 0.45, 0.10, 1)
+    elseif line:match("^STEP%s+1/%d+:") then
+        gfx.set(1.0, 100 / 255, 100 / 255, 1)
+    elseif line:match("^STEP%s+2/%d+:") then
+        gfx.set(100 / 255, 200 / 255, 1.0, 1)
+    elseif line:match("^STEP%s+3/%d+:") then
+        gfx.set(150 / 255, 100 / 255, 1.0, 1)
+    elseif line:match("^STEP%s+4/%d+:") then
+        gfx.set(100 / 255, 1.0, 100 / 255, 1)
+    elseif line:match("^STEP%s+%d+/%d+:") then
+        gfx.set(0.40, 0.78, 1.0, 1)
+    elseif line:match("^=+$") or line:match("^- rocminfo:") or line:match("^- rocm%-smi:") then
+        gfx.set(0.50, 0.50, 0.50, 1)
+    else
+        gfx.set(0.82, 0.84, 0.87, 1)
+    end
+end
+
+local function drawStemwerkTitleWindows(y, fontSize)
+    local x = 18
+    local letters = { "S", "T", "E", "M" }
+    local colors = {
+        { 255, 100, 100 },
+        { 100, 200, 255 },
+        { 150, 100, 255 },
+        { 100, 255, 150 },
+    }
+    gfx.setfont(1, "Arial", fontSize)
+    local xPos = x
+    for i = 1, #letters do
+        local c = colors[i]
+        gfx.set(c[1] / 255, c[2] / 255, c[3] / 255, 1)
+        gfx.x = xPos
+        gfx.y = y
+        gfx.drawstr(letters[i])
+        xPos = xPos + gfx.measurestr(letters[i])
+    end
+    gfx.set(1, 1, 1, 1)
+    gfx.x = xPos
+    gfx.y = y
+    gfx.drawstr("werk Setup [Windows]")
+end
+
+local function drawStemwerkInline(x, y, fontSize, prefix, suffix)
+    local letters = { "S", "T", "E", "M" }
+    local colors = {
+        { 255, 100, 100 },
+        { 100, 200, 255 },
+        { 150, 100, 255 },
+        { 100, 255, 150 },
+    }
+    gfx.setfont(1, "Arial", fontSize)
+    gfx.set(1, 1, 1, 1)
+    gfx.x = x
+    gfx.y = y
+    if prefix and prefix ~= "" then
+        gfx.drawstr(prefix)
+        x = x + gfx.measurestr(prefix)
+    end
+    for i = 1, #letters do
+        local c = colors[i]
+        gfx.set(c[1] / 255, c[2] / 255, c[3] / 255, 1)
+        gfx.x = x
+        gfx.y = y
+        gfx.drawstr(letters[i])
+        x = x + gfx.measurestr(letters[i])
+    end
+    gfx.set(1, 1, 1, 1)
+    if suffix and suffix ~= "" then
+        gfx.x = x
+        gfx.y = y
+        gfx.drawstr(suffix)
+    end
+end
+
+local function probeRuntimeDevices(pythonPath, separatorScript)
+    if not pythonPath or pythonPath == "" or not fileExists(pythonPath) then
+        return nil, nil, "python_missing"
+    end
+    if not separatorScript or separatorScript == "" or not fileExists(separatorScript) then
+        return nil, nil, "separator_missing"
+    end
+
+    local prefix = linuxEnvPrefix()
+    local cmd1 = prefix .. quoteArg(pythonPath) .. " -B -u " .. quoteArg(separatorScript) .. " --list-devices-machine"
+    local rc1, out1 = execCapture(cmd1, 30000)
+    if probeOutputHasUsefulDevices(out1) then
+        return out1, rc1, nil
+    end
+
+    local cmd2 = prefix .. quoteArg(pythonPath) .. " -B -u " .. quoteArg(separatorScript) .. " --list-devices"
+    local rc2, out2 = execCapture(cmd2, 30000)
+    if probeOutputHasUsefulDevices(out2) then
+        return out2, rc2, nil
+    end
+
+    local out3, rc3 = directRuntimeDeviceProbe(pythonPath)
+    if out3 and out3 ~= "" then
+        return out3, rc3, nil
+    end
+    return nil, rc2 or rc1, "device_probe_failed"
+end
+
+local function extractEnvJson(deviceOut)
+    if not deviceOut then return nil end
+    for line in deviceOut:gmatch("[^\r\n]+") do
+        if line:match("^STEMWERK_ENV_JSON%s+") then
+            return line:gsub("^STEMWERK_ENV_JSON%s+", "")
+        end
+    end
+    return nil
+end
+
+function firstNonEmpty(...)
+    local args = { ... }
+    for i = 1, #args do
+        local v = trim(args[i] or "")
+        if v ~= "" then
+            return v
+        end
+    end
+    return ""
+end
+
+local function envJsonValue(envJson, key)
+    if not envJson or envJson == "" then return "" end
+    local s = envJson:match('"' .. key .. '"%s*:%s*"(.-)"')
+    if s ~= nil then return s end
+    if envJson:match('"' .. key .. '"%s*:%s*true') then return "true" end
+    if envJson:match('"' .. key .. '"%s*:%s*false') then return "false" end
+    local n = envJson:match('"' .. key .. '"%s*:%s*([%d%.%-]+)')
+    if n ~= nil then return n end
+    local null = envJson:match('"' .. key .. '"%s*:%s*(null)')
+    if null ~= nil then return "null" end
+    return ""
+end
+
+local function collectDeviceNames(deviceOut)
+    if not deviceOut then return "" end
+    local names = {}
+    for line in deviceOut:gmatch("[^\r\n]+") do
+        if line:match("^STEMWERK_DEVICE\t") then
+            local _, name = line:match("^STEMWERK_DEVICE\t([^\t]*)\t([^\t]*)")
+            if name and name ~= "" then
+                names[#names + 1] = name
+            end
+        elseif line:match("^STEMWERK_CUDA_DEVICE\t") then
+            local _, name = line:match("^STEMWERK_CUDA_DEVICE\t([^\t]*)\t(.*)$")
+            if name and name ~= "" then
+                names[#names + 1] = name
+            end
+        elseif line:match("^STEMWERK_DML_DEVICE\t") then
+            local _, name = line:match("^STEMWERK_DML_DEVICE\t([^\t]*)\t(.*)$")
+            if name and name ~= "" then
+                names[#names + 1] = name
+            end
+        elseif line:match("^STEMWERK_MPS_DEVICE\t") then
+            local _, name = line:match("^STEMWERK_MPS_DEVICE\t([^\t]*)\t(.*)$")
+            if name and name ~= "" then
+                names[#names + 1] = name
+            end
+        end
+    end
+    return table.concat(names, ", ")
+end
+
+local function detectBackendFromProbe(deviceOut, envJson)
+    local cudaAvail = envJson and envJson:find('"cuda_available"%s*:%s*true') ~= nil
+    local cudaCount = envJson and tonumber(envJson:match('"cuda_count"%s*:%s*(%d+)')) or 0
+    local hasCuda = deviceOut and (
+        deviceOut:find("cuda:")
+        or deviceOut:find("STEMWERK_CUDA_DEVICE")
+        or deviceOut:find("STEMWERK_TORCH_GPU")
+        or deviceOut:find("STEMWERK_SELECTED_DEVICE\tcuda:")
+    ) or false
+    local hasMps = deviceOut and (deviceOut:find("STEMWERK_MPS_DEVICE") or deviceOut:find("\tmps\t")) or false
+    local directmlPossible = envJson and envJson:find('"directml_possible"%s*:%s*true') ~= nil
+    local hasDirectml = deviceOut and (
+        deviceOut:find("directml")
+        or deviceOut:find("STEMWERK_DML_DEVICE")
+        or deviceOut:find("STEMWERK_SELECTED_DEVICE\tdirectml")
+    ) or false
+    local backend = "cpu"
+    local reason = ""
+
+    if not hasCuda and cudaAvail and cudaCount > 0 then
+        hasCuda = true
+    end
+
+    if OS == "macOS" then
+        if hasMps then
+            backend = "metal"
+        else
+            reason = "mps_unavailable"
+        end
+    elseif OS == "Windows" then
+        if hasCuda then
+            backend = "cuda"
+        elseif hasDirectml then
+            backend = "directml"
+        else
+            reason = "no_gpu_detected"
+        end
+    else
+        local hipPresent = envJson
+            and envJson:find('"torch_hip"%s*:%s*[^n]')
+            and not envJson:find('"torch_hip"%s*:%s*null')
+            and not envJson:find('"torch_hip"%s*:%s*""')
+        local cudaAvail = envJson and envJson:find('"cuda_available"%s*:%s*true') ~= nil
+        local cudaCount = envJson and tonumber(envJson:match('"cuda_count"%s*:%s*(%d+)')) or 0
+        local rocmHost = envJson and envJson:find('"rocm_path_exists"%s*:%s*true') ~= nil
+        local rocmOk = hipPresent and cudaAvail and cudaCount > 0
+
+        if rocmOk then
+            backend = "rocm"
+        elseif hasCuda then
+            backend = "cuda"
+        else
+            if rocmHost then
+                reason = "rocm_probe_failed"
+            else
+                reason = "no_gpu_detected"
+            end
+        end
+    end
+
+    if backend == "cpu" and envJson then
+        if reason == "" then
+            if OS == "Linux" and envJson:find('"cuda_available"%s*:%s*false') then
+                reason = "cuda_unavailable"
+            elseif OS == "macOS" and envJson:find('"mps_available"%s*:%s*false') then
+                reason = "mps_unavailable"
+            elseif OS == "Windows" and directmlPossible == false then
+                reason = "directml_unavailable"
+            end
+        end
+    end
+
+    return backend, reason
+end
+
+local function profileForBackend(backend)
+    backend = backend or "cpu"
+    if OS == "Windows" then
+        return "windows-" .. backend
+    elseif OS == "macOS" then
+        return "mac-" .. backend
+    end
+    return "linux-" .. backend
+end
+
+-- os.rename() maps to the C runtime rename(), which on Windows (unlike
+-- POSIX) fails whenever the destination already exists -- so a plain
+-- os.rename(tmpPath, path) only ever succeeds on the very first write and
+-- fails silently-but-truthfully-reported on every write after that, once a
+-- destination file exists (e.g. capabilities.env, which is often already
+-- present because an earlier PowerShell/Setup run created it). This helper
+-- makes replacing an existing destination safe on Windows without ever
+-- deleting the last known-good file before the new one is proven in place:
+-- it moves any existing destination aside first, then moves the new file
+-- into place, and restores the original destination if that final move
+-- fails instead of leaving neither file present.
+local function replaceFileWindowsSafe(tmpPath, destPath)
+    local backupPath = destPath .. ".bak"
+    local destExists = fileExists(destPath)
+
+    if destExists then
+        pcall(os.remove, backupPath)
+        local backedUp, backupErr = os.rename(destPath, backupPath)
+        if not backedUp then
+            pcall(os.remove, tmpPath)
+            return false, "backup_failed:" .. tostring(backupErr)
+        end
+    end
+
+    local moved, moveErr = os.rename(tmpPath, destPath)
+    if moved then
+        if destExists then
+            pcall(os.remove, backupPath)
+        end
+        return true
+    end
+
+    pcall(os.remove, tmpPath)
+    if destExists then
+        local restored = os.rename(backupPath, destPath)
+        if not restored then
+            return false, "replace_failed_and_restore_failed:" .. tostring(moveErr)
+        end
+    end
+    return false, "replace_failed:" .. tostring(moveErr)
+end
+
+local function writeCapabilities(path, data, deviceOut)
+    local tmpPath = tostring(path) .. ".tmp"
+    local f = io.open(tmpPath, "w")
+    if not f then return false end
+    f:write("CAP_VERSION=1\n")
+    f:write("PROFILE=" .. tostring(data.profile or "") .. "\n")
+    f:write("BACKEND=" .. tostring(data.backend or "") .. "\n")
+    f:write("BACKEND_REASON=" .. tostring(data.backendReason or "") .. "\n")
+    if data.backendNote and data.backendNote ~= "" then
+        f:write("BACKEND_NOTE=" .. tostring(data.backendNote) .. "\n")
+    end
+    f:write("SUPPORTED_PYTHON_FOUND=" .. tostring(data.supportedPythonFound or "") .. "\n")
+    f:write("DETECTED_PYTHON_VERSION=" .. tostring(data.detectedPythonVersion or "") .. "\n")
+    f:write("SUPPORTED_PYTHON_RANGE=" .. tostring(data.supportedPythonRange or "") .. "\n")
+    f:write("MANAGED_PYTHON_ENABLED=" .. tostring(data.managedPythonEnabled or "") .. "\n")
+    f:write("MANAGED_PYTHON_STATUS=" .. tostring(data.managedPythonStatus or "") .. "\n")
+    f:write("MANAGED_PYTHON_VERSION=" .. tostring(data.managedPythonVersion or "") .. "\n")
+    f:write("MANAGED_PYTHON_RELEASE=" .. tostring(data.managedPythonRelease or "") .. "\n")
+    f:write("MANAGED_PYTHON_PLATFORM=" .. tostring(data.managedPythonPlatform or "") .. "\n")
+    f:write("MANAGED_PYTHON_ARCH=" .. tostring(data.managedPythonArch or "") .. "\n")
+    f:write("MANAGED_PYTHON_URL=" .. tostring(data.managedPythonUrl or "") .. "\n")
+    f:write("MANAGED_PYTHON_SHA256_OK=" .. tostring(data.managedPythonSha256Ok or "") .. "\n")
+    f:write("MANAGED_PYTHON_PATH=" .. tostring(data.managedPythonPath or "") .. "\n")
+    f:write("MANAGED_PYTHON_REPLACED=" .. tostring(data.managedPythonReplaced or "") .. "\n")
+    f:write("MANAGED_PYTHON_ROLLBACK=" .. tostring(data.managedPythonRollback or "") .. "\n")
+    f:write("SYSTEM_PYTHON_PATH=" .. tostring(data.systemPythonPath or "") .. "\n")
+    f:write("SYSTEM_PYTHON_VERSION=" .. tostring(data.systemPythonVersion or "") .. "\n")
+    f:write("SYSTEM_PYTHON_USED=" .. tostring(data.systemPythonUsed or "") .. "\n")
+    f:write("VENV_PYTHON_PATH=" .. tostring(data.venvPythonPath or "") .. "\n")
+    f:write("PYTHON_PATH=" .. tostring(data.pythonPath or "") .. "\n")
+    f:write("FFMPEG_PATH=" .. tostring(data.ffmpegPath or "") .. "\n")
+    f:write("RUNTIME_BASE=" .. tostring(data.runtimeBase or "") .. "\n")
+    f:write("STATUS=" .. tostring(data.status or "") .. "\n")
+    f:write("BOOTSTRAP_STATUS=" .. tostring(data.bootstrapStatus or "") .. "\n")
+    f:write("BOOTSTRAP_REASON=" .. tostring(data.bootstrapReason or "") .. "\n")
+    f:write("VERIFICATION=" .. tostring(data.verification or "") .. "\n")
+    f:write("AUDIO_SEPARATOR=" .. tostring(data.audioSeparator or "") .. "\n")
+    f:write("AUDIO_SEPARATOR_IMPORT=" .. tostring(data.audioSeparatorImport or "") .. "\n")
+    f:write("AUDIO_SEPARATOR_DEPS_COMPLETE=" .. tostring(data.audioSeparatorDepsComplete or "") .. "\n")
+    f:write("BACKEND_DEPS_COMPLETE=" .. tostring(data.backendDepsComplete or "") .. "\n")
+    f:write("BACKEND_DEPS_REASON=" .. tostring(data.backendDepsReason or "") .. "\n")
+    f:write("BUILD_TOOLS_MISSING=" .. tostring(data.buildToolsMissing or "") .. "\n")
+    f:write("STEMWERK_CORE=" .. tostring(data.stemwerkCore or "") .. "\n")
+    f:write("TORCH_VERSION=" .. tostring(data.torchVersion or "") .. "\n")
+    f:write("TORCHAUDIO_VERSION=" .. tostring(data.torchaudioVersion or "") .. "\n")
+    f:write("TORCHVISION_VERSION=" .. tostring(data.torchvisionVersion or "") .. "\n")
+    f:write("NUMPY_VERSION=" .. tostring(data.numpyVersion or "") .. "\n")
+    f:write("NUMBA_VERSION=" .. tostring(data.numbaVersion or "") .. "\n")
+    f:write("LLVMLITE_VERSION=" .. tostring(data.llvmliteVersion or "") .. "\n")
+    f:write("AUDIO_SEPARATOR_VERSION=" .. tostring(data.audioSeparatorVersion or "") .. "\n")
+    f:write("ONNXRUNTIME_VERSION=" .. tostring(data.onnxruntimeVersion or "") .. "\n")
+    f:write("SAMPLERATE_VERSION=" .. tostring(data.samplerateVersion or "") .. "\n")
+    f:write("SAMPLERATE_MODULE_PATH=" .. tostring(data.samplerateModulePath or "") .. "\n")
+    f:write("SAMPLERATE_DYLIB_PATH=" .. tostring(data.samplerateDylibPath or "") .. "\n")
+    f:write("SAMPLERATE_DYLIB_ARCH=" .. tostring(data.samplerateDylibArch or "") .. "\n")
+    f:write("SAMPLERATE_PLATFORM_MACHINE=" .. tostring(data.sampleratePlatformMachine or "") .. "\n")
+    f:write("SAMPLERATE_SYSCONFIG_PLATFORM=" .. tostring(data.samplerateSysconfigPlatform or "") .. "\n")
+    f:write("SAMPLERATE_ARCH_MATCH=" .. tostring(data.samplerateArchMatch or "") .. "\n")
+    f:write("SAMPLERATE_REPAIR_ATTEMPTED=" .. tostring(data.samplerateRepairAttempted or "") .. "\n")
+    f:write("TORCH_SUPPORTED=" .. tostring(data.torchSupported or "") .. "\n")
+    f:write("TORCHAUDIO_PRESENT=" .. tostring(data.torchaudioPresent or "") .. "\n")
+    f:write("RUNTIME_DRIFT_DETECTED=" .. tostring(data.runtimeDriftDetected or "") .. "\n")
+    f:write("RUNTIME_DRIFT_REASON=" .. tostring(data.runtimeDriftReason or "") .. "\n")
+    f:write("RUNTIME_DRIFT_DETAIL=" .. tostring(data.runtimeDriftDetail or "") .. "\n")
+    f:write("RUNTIME_VERIFY_DETAIL=" .. tostring(data.runtimeVerifyDetail or "") .. "\n")
+    f:write("TORCH_RUNTIME_POLICY=" .. tostring(data.torchRuntimePolicy or "") .. "\n")
+    f:write("CUDA_AVAILABLE=" .. tostring(data.cudaAvailable or "") .. "\n")
+    f:write("CUDA_COUNT=" .. tostring(data.cudaCount or "") .. "\n")
+    f:write("TORCH_HIP=" .. tostring(data.torchHip or "") .. "\n")
+    f:write("SELECTED_TORCH_INDEX=" .. tostring(data.selectedTorchIndex or "") .. "\n")
+    f:write("SELECTED_TORCH_STACK=" .. tostring(data.selectedTorchStack or "") .. "\n")
+    f:write("ROCM_DETECTED_DEVICES=" .. tostring(data.rocmDetectedDevices or "") .. "\n")
+    f:write("ROCM_SELECTED_DEVICE=" .. tostring(data.rocmSelectedDevice or "") .. "\n")
+    f:write("ROCM_FALLBACK_REASON=" .. tostring(data.rocmFallbackReason or "") .. "\n")
+    f:write("DRUMSEP_STATUS=" .. tostring(data.drumsepStatus or "") .. "\n")
+    f:write("DKS_SUPPORTED=" .. tostring(data.dksSupported or "") .. "\n")
+    f:write("NORMAL_STEMS_SUPPORTED=" .. tostring(data.normalStemsSupported or "") .. "\n")
+    f:write("DEVICE_NAMES=" .. tostring(data.deviceNames or "") .. "\n")
+    if data.envJson and data.envJson ~= "" then
+        f:write("ENV_JSON=" .. tostring(data.envJson) .. "\n")
+    end
+    if deviceOut and deviceOut ~= "" then
+        f:write("DEVICES_OUTPUT_BEGIN\n")
+        f:write(deviceOut)
+        if deviceOut:sub(-1) ~= "\n" then
+            f:write("\n")
+        end
+        f:write("DEVICES_OUTPUT_END\n")
+    end
+    local flushOk, flushErr = f:flush()
+    local closeOk, closeErr = f:close()
+    if not flushOk or not closeOk then
+        pcall(os.remove, tmpPath)
+        return false, "write_failed:" .. tostring(flushErr or closeErr)
+    end
+    return replaceFileWindowsSafe(tmpPath, path)
+end
+
+function readReadyState(runtime)
+    if not runtime or not runtime.runtimeState or runtime.runtimeState == "" then
+        return {}
+    end
+    return parseStateFile(runtime.runtimeState .. PATH_SEP .. "ready_to_go.env")
+end
+
+-- Ready-state currentness classifier ----------------------------------------
+-- ready_to_go.env is written by the platform bootstrap scripts (not by this
+-- reader) as a snapshot of whatever readiness/preflight run happened to run
+-- last. READY_TO_GO_LAST_CHECK_UTC records WHEN that snapshot was produced,
+-- but nothing in the file today proves it was produced BY the Setup
+-- invocation currently reading it -- there is no invocation/generation id.
+-- Age is therefore not identity: a five-second-old ready_to_go.env is
+-- exactly as unlinked to "this Check" as a five-month-old one. Every ordinary
+-- Setup/Check/Repair read of ready_to_go.env must go through this single
+-- classifier so there is exactly one freshness/currentness policy, and it
+-- must never report "current_for_this_invocation" -- that value is reserved
+-- for a future round that adds real invocation-linkage to the bootstrap
+-- writers (out of scope here; writers are not touched by this fix). The
+-- possible currentness values are the plain strings "cached", "historical",
+-- "invalid" and (reserved, never produced here) "current_for_this_invocation"
+-- -- not named locals, to stay within this file's top-level local budget.
+function classifyReadyState(readyState)
+    readyState = readyState or {}
+    local status = trim(readyState.READY_TO_GO_STATUS or "")
+    local detail = trim(readyState.READY_TO_GO_DETAIL or "")
+    local lastCheckUtc = trim(readyState.READY_TO_GO_LAST_CHECK_UTC or "")
+    if status == "" then
+        return {
+            currentness = "invalid",
+            status = "",
+            detail = detail,
+            lastCheckUtc = lastCheckUtc,
+        }
+    end
+    return {
+        -- A timestamp is provenance/display information only (see module
+        -- comment above) -- its presence upgrades "historical" (status with
+        -- no dating at all) to "cached" (status we can at least date), never
+        -- to "current_for_this_invocation".
+        currentness = (lastCheckUtc ~= "") and "cached" or "historical",
+        status = status,
+        detail = detail,
+        lastCheckUtc = lastCheckUtc,
+    }
+end
+
+-- Formats a classifyReadyState() result as a single human-readable line for
+-- Copy Summary / support-bundle text, always labelled as cached/historical
+-- provenance -- never phrased as a current fact.
+function formatCachedReadyStateLine(classified)
+    classified = classified or {}
+    if classified.currentness == "invalid" then
+        return "Previous readiness check: none recorded"
+    end
+    local label = (classified.currentness == "cached") and "cached" or "historical, no timestamp"
+    local when = (classified.lastCheckUtc ~= "") and (" at " .. classified.lastCheckUtc) or ""
+    local detail = (classified.detail ~= "") and (" (" .. classified.detail .. ")") or ""
+    return "Previous readiness check (" .. label .. when .. "): " .. classified.status .. detail
+end
+
+local function copyStateTable(input)
+    local out = {}
+    for k, v in pairs(input or {}) do
+        out[k] = v
+    end
+    return out
+end
+
+local function readyStateIndicatesHealthyRuntime(readyState, capState)
+    readyState = readyState or {}
+    capState = capState or {}
+    local readyStatus = trim(readyState.READY_TO_GO_STATUS or "")
+    local mainRuntimeStatus = trim(readyState.MAIN_RUNTIME_STATUS or "")
+    local drumsepRuntimeStatus = trim(readyState.DRUMSEP_READY_RUNTIME_STATUS or "")
+    local drumsepModelStatus = trim(readyState.DRUMSEP_READY_MODEL_STATUS or "")
+    local audioSeparator = trim(capState.AUDIO_SEPARATOR or "")
+    local stemwerkCore = trim(capState.STEMWERK_CORE or "")
+    local capVerification = trim(capState.VERIFICATION or "")
+    return readyStatus == "ok"
+        and mainRuntimeStatus == "ok"
+        and (drumsepRuntimeStatus == "" or drumsepRuntimeStatus == "ok" or drumsepRuntimeStatus == "skipped")
+        and (drumsepModelStatus == "" or drumsepModelStatus == "ok" or drumsepModelStatus == "skipped")
+        and (audioSeparator == "" or audioSeparator == "ok")
+        and (stemwerkCore == "" or stemwerkCore == "ok")
+        and (capVerification == "" or capVerification == "ok")
+end
+
+local function resolveVerifyOnlyPythonPath(runtime, state, capState)
+    local candidates = {
+        capState.VENV_PYTHON_PATH or "",
+        capState.PYTHON_PATH or "",
+        state.VENV_PYTHON_PATH or "",
+        state.VENV_PYTHON or "",
+        state.PYTHON_PATH or "",
+        (runtime and runtime.venvPython) or "",
+    }
+    for _, candidate in ipairs(candidates) do
+        local resolved = resolvePath(candidate)
+        if resolved ~= "" and fileExists(resolved) and canRunPython(resolved) then
+            return resolved
+        end
+    end
+    return ""
+end
+
+local function resolveVerifyOnlyFfmpegPath(state, capState)
+    local candidates = {
+        getExt("ffmpegPath"),
+        capState.FFMPEG_PATH or "",
+        state.FFMPEG_PATH or "",
+        resolveUnixFfmpegFallback(),
+    }
+    for _, candidate in ipairs(candidates) do
+        local resolved = resolvePath(candidate)
+        local pairOk = resolved ~= "" and canRunFfmpegPair(resolved)
+        if pairOk then
+            return resolved
+        end
+    end
+    return ""
+end
+
+local function buildVerifyOnlyState(runtime, state, capState, readyState)
+    local out = copyStateTable(state or {})
+    local readyHealthy = readyStateIndicatesHealthyRuntime(readyState, capState)
+    local pythonPath = resolveVerifyOnlyPythonPath(runtime, out, capState or {})
+    if pythonPath ~= "" then
+        out.PYTHON_PATH = pythonPath
+    end
+    local venvPython = resolvePath(firstNonEmpty(
+        capState.VENV_PYTHON_PATH,
+        out.VENV_PYTHON_PATH,
+        out.VENV_PYTHON,
+        runtime and runtime.venvPython or ""
+    ))
+    if venvPython ~= "" and fileExists(venvPython) and canRunPython(venvPython) then
+        out.VENV_PYTHON = venvPython
+        out.VENV_PYTHON_PATH = venvPython
+        if OS == "macOS" then
+            out.PYTHON_PATH = venvPython
+        end
+    end
+    local ffmpegPath = resolveVerifyOnlyFfmpegPath(out, capState or {})
+    if ffmpegPath ~= "" then
+        out.FFMPEG_PATH = ffmpegPath
+    end
+    local staleFailedVerification = (
+        readyHealthy
+        and trim(out.STATUS or "") == "ok"
+        and trim(capState.BOOTSTRAP_STATUS or "") ~= "failed"
+        and trim(capState.VERIFICATION or "") == "failed"
+    )
+    if staleFailedVerification and trim(out.RUNTIME_VERIFY_DETAIL or "") ~= "" then
+        out.RUNTIME_VERIFY_DETAIL = "not_checked"
+    end
+    return out, readyHealthy, staleFailedVerification
+end
+
+-- Hardware-level fact, independent of any runtime/profile/backend state:
+-- Intel macOS never supports Drum Kit Split. Mirrors intelMacDksPolicyBlocked()
+-- in the main STEMwerk.lua processing GUI, which already correctly hides
+-- Direct Kit/Kit Split controls there -- Setup runs as its own separate
+-- REAPER script/process and cannot call that function directly, so this is
+-- the one Setup-side definition every Setup UI surface below reuses, rather
+-- than each re-deriving (or forgetting to derive) the same OS/MAC_ARCH fact.
+function isIntelMacDksUnsupported()
+    return OS == "macOS" and MAC_ARCH == "x86_64"
+end
+
+function resolveDrumsepPolicyState(readyState, profile, backend)
+    readyState = readyState or {}
+    local drumsepStatus = trim(readyState.DRUMSEP_STATUS or "")
+    local dksSupported = trim(readyState.DKS_SUPPORTED or "")
+    local normalStemsSupported = trim(readyState.NORMAL_STEMS_SUPPORTED or "")
+    local readyDetail = trim(readyState.READY_TO_GO_DETAIL or "")
+    local runtimeStatus = trim(readyState.DRUMSEP_READY_RUNTIME_STATUS or "")
+    local modelStatus = trim(readyState.DRUMSEP_READY_MODEL_STATUS or "")
+    local mainRuntimeStatus = trim(readyState.MAIN_RUNTIME_STATUS or "")
+
+    if drumsepStatus == "" and isIntelMacDksUnsupported()
+        and profile == "mac-cpu"
+        and backend == "cpu"
+        and (readyDetail == "unsupported_mac_intel" or runtimeStatus == "skipped" or modelStatus == "skipped")
+    then
+        drumsepStatus = "unsupported_mac_intel"
+    end
+    if drumsepStatus == "" then
+        if runtimeStatus == "ok" and modelStatus == "ok" then
+            drumsepStatus = "ready"
+        elseif runtimeStatus == "skipped" or modelStatus == "skipped" then
+            drumsepStatus = "skipped"
+        else
+            drumsepStatus = "missing"
+        end
+    end
+
+    if dksSupported == "" then
+        dksSupported = drumsepStatus == "unsupported_mac_intel" and "false" or "true"
+    end
+    if normalStemsSupported == "" then
+        if mainRuntimeStatus == "ok" or trim(readyState.READY_TO_GO_STATUS or "") == "ok" then
+            normalStemsSupported = "true"
+        else
+            normalStemsSupported = "false"
+        end
+    end
+    return drumsepStatus, dksSupported, normalStemsSupported
+end
+
+local function updateBootstrapEnv(path, kv)
+    if not path or path == "" or type(kv) ~= "table" then return false end
+    local lines = {}
+    local seen = {}
+    local f = io.open(path, "r")
+    if f then
+        for line in f:lines() do
+            local key = line:match("^([A-Z0-9_]+)=")
+            if key and kv[key] ~= nil then
+                lines[#lines + 1] = key .. "=" .. tostring(kv[key])
+                seen[key] = true
+            else
+                lines[#lines + 1] = line
+            end
+        end
+        f:close()
+    end
+    for k, v in pairs(kv) do
+        if not seen[k] then
+            lines[#lines + 1] = k .. "=" .. tostring(v)
+        end
+    end
+    local out = io.open(path, "w")
+    if not out then return false end
+    for _, line in ipairs(lines) do
+        out:write(line .. "\n")
+    end
+    out:close()
+    return true
+end
+
+local readBootstrapPid
+local writeBootstrapGuard
+local isProcessAlive
+local safePerformPostBootstrap
+
+local function psSingleQuote(value)
+    local quoted = tostring(value or "")
+    quoted = quoted:gsub("'", "''")
+    return "'" .. quoted .. "'"
+end
+
+local function readBootstrapGuard(path)
+    if not PATH_HELPER or not path or path == "" then
+        return {}
+    end
+    local ok, data = pcall(PATH_HELPER.readEnvFile, path)
+    if ok and type(data) == "table" then
+        return data
+    end
+    return {}
+end
+
+local function inspectBootstrapGuard(guardPath, pidFile)
+    local guard = readBootstrapGuard(guardPath)
+    if guard.STATUS ~= "running" then
+        return "idle", guard, nil, false
+    end
+
+    local pid = readBootstrapPid(pidFile)
+    if not pid and guard.PID and guard.PID ~= "" then
+        pid = tonumber(guard.PID) or tonumber(trim(guard.PID))
+    end
+    local pidAlive = pid and isProcessAlive(pid) or false
+    if pid and pidAlive then
+        return "running", guard, pid, true
+    end
+    if pid and not pidAlive then
+        return "stale", guard, pid, false
+    end
+
+    local updatedAt = tonumber(guard.UPDATED_AT) or 0
+    local age = updatedAt > 0 and (os.time() - updatedAt) or (BOOTSTRAP_GUARD_STALE_SECONDS + 1)
+    if age <= BOOTSTRAP_GUARD_STARTUP_GRACE_SECONDS then
+        return "starting", guard, pid, false
+    end
+
+    return "stale", guard, pid, false
+end
+
+local function isBootstrapBusy(guardPath, pidFile)
+    local state, guard, pid = inspectBootstrapGuard(guardPath, pidFile)
+    if state == "running" or state == "starting" then
+        return true, tostring(guard.SCRIPT_PATH or ""), pid
+    end
+    if state == "stale" then
+        return false, tostring(guard.SCRIPT_PATH or ""), pid, "stale"
+    end
+    return false, "", nil, "idle"
+end
+
+local function recoverStaleBootstrapGuard(guardPath, pidFile)
+    local state, guard = inspectBootstrapGuard(guardPath, pidFile)
+    if state ~= "stale" then
+        return false
+    end
+    writeBootstrapGuard(
+        guardPath,
+        "failed",
+        "stale_bootstrap_run",
+        tostring(guard.SCRIPT_PATH or "")
+    )
+    return true
+end
+
+local function isWindowsProcessAlive(pid)
+    if not pid then
+        return false
+    end
+    local cmd = "tasklist /FI " .. quoteArg("PID eq " .. tostring(pid)) .. " /NH /FO CSV 2>nul"
+    local h = io.popen(cmd)
+    if not h then
+        return false
+    end
+    local output = h:read("*a") or ""
+    h:close()
+    return output:find("," .. tostring(pid) .. ",", 1, true) ~= nil
+        or output:find(',"' .. tostring(pid) .. '",', 1, true) ~= nil
+end
+
+isProcessAlive = function(pid)
+    if OS == "Windows" then
+        return isWindowsProcessAlive(pid)
+    end
+    local ok = os.execute("kill -0 " .. tostring(pid) .. " >/dev/null 2>&1")
+    return (ok == true or ok == 0)
+end
+
+readBootstrapPid = function(pidFile)
+    local f = io.open(pidFile, "r")
+    if not f then
+        return nil
+    end
+    local pidText = trim(f:read("*a") or "")
+    f:close()
+    local pid = tonumber(pidText)
+    if pid then
+        return pid
+    end
+    return nil
+end
+
+writeBootstrapGuard = function(guardPath, status, reason, scriptPath, pid)
+    if not PATH_HELPER then return end
+    PATH_HELPER.writeEnvFile(guardPath, {
+        STATUS = status,
+        REASON = reason,
+        SCRIPT_PATH = scriptPath or "",
+        UPDATED_AT = os.time(),
+        PID = pid and tostring(pid) or "",
+    })
+end
+
+local function showStatusWindow(stateFile, logFile, finalMessage)
+    if not gfx then
+        if finalMessage then
+            msgBox("STEMwerk Setup", finalMessage, finalMessage:find("failed") and 16 or 0)
+        end
+        return
+    end
+
+    local state = parseStateFile(stateFile)
+    local msg = finalMessage
+    if not msg or msg == "" then
+        local tail = readTail(logFile, 24)
+        local lastLogLine = extractLastLogLine(tail)
+        local lines = {
+            "Setup status: " .. prettySetupStatus(state.STATUS or "unknown"),
+        }
+        if state.STATUS_REASON and state.STATUS_REASON ~= "" then
+            lines[#lines + 1] = "Reason: " .. tostring(prettySetupReason(state.STATUS_REASON))
+        end
+        if lastLogLine ~= "" then
+            lines[#lines + 1] = "Last log line: " .. tostring(lastLogLine)
+        end
+        if state.PYTHON_PATH or state.VENV_PYTHON then
+            lines[#lines + 1] = "Python: " .. tostring(state.PYTHON_PATH or state.VENV_PYTHON or "")
+        end
+        if state.FFMPEG_PATH then
+            lines[#lines + 1] = "FFmpeg: " .. tostring(state.FFMPEG_PATH or "")
+        end
+        lines[#lines + 1] = "Log: " .. tostring(logFile or "")
+        msg = table.concat(lines, "\n")
+    end
+    msgBox("STEMwerk Setup", msg, (tostring(msg):find("failed") and 16) or 0)
+end
+
+local function waitForBootstrapState(stateFile, logFile, runtimeState)
+    local pidFile = runtimeState .. PATH_SEP .. "bootstrap.pid"
+    local started = os.time()
+    local status
+    local done = false
+    while not done do
+        status = parseStateFile(stateFile)
+        if status.STATUS == "ok" or status.STATUS == "missing_python" or status.STATUS == "missing_ffmpeg" or status.STATUS == "deps_failed" or status.STATUS == "venv_failed" then
+            done = true
+            break
+        end
+        local pid = readBootstrapPid(pidFile)
+        if pid then
+            local ok = isProcessAlive(pid)
+            if not ok then
+                done = true
+                break
+            end
+        end
+        if os.time() - started > 1800 then
+            done = true
+            break
+        end
+        os.execute("sleep 0.2")
+    end
+    status = parseStateFile(stateFile)
+    local final = (status.STATUS == "ok") or (status.STATUS == nil and status.PYTHON_PATH ~= nil and status.FFMPEG_PATH ~= nil)
+    showStatusWindow(stateFile, logFile, final and "Bootstrap completed." or "Bootstrap failed.")
+    return final, status
+end
+
+local function runBootstrap(runtime)
+    local stateFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+    local logFile = runtime.runtimeLogs .. PATH_SEP .. "bootstrap.log"
+    ensureDir(runtime.runtimeState)
+    ensureDir(runtime.runtimeLogs)
+
+    if OS == "Windows" then
+        return false, stateFile, logFile, {
+            STATUS = "disabled",
+            STATUS_REASON = "windows_installer_only",
+        }
+    end
+
+    local scriptPath = PATH_HELPER.getBootstrapScriptPath(INSTALL_ROOT, OS, PATH_SEP)
+    local cmd
+    if OS == "macOS" then
+        cmd = '/bin/sh ' .. quoteArg(scriptPath)
+            .. " --runtime-base " .. quoteArg(runtime.base)
+            .. " --state-file " .. quoteArg(stateFile)
+            .. " --log-file " .. quoteArg(logFile)
+    else
+        cmd = '/bin/sh ' .. quoteArg(scriptPath)
+            .. " --runtime-base " .. quoteArg(runtime.base)
+            .. " --state-file " .. quoteArg(stateFile)
+            .. " --log-file " .. quoteArg(logFile)
+    end
+
+    local guardPath = PATH_HELPER.getBootstrapGuardPath(runtime.runtimeState, PATH_SEP)
+    if not fileExists(scriptPath) then
+        PATH_HELPER.writeEnvFile(guardPath, {
+            STATUS = "failed",
+            REASON = "missing_bootstrap",
+            SCRIPT_PATH = scriptPath,
+            UPDATED_AT = os.time(),
+        })
+        msgBox("STEMwerk Setup", "Bootstrap script missing:\n\n" .. tostring(scriptPath), 0)
+        return false, stateFile, logFile
+    end
+
+    PATH_HELPER.writeEnvFile(guardPath, {
+        STATUS = "running",
+        REASON = "launching",
+        SCRIPT_PATH = scriptPath,
+        UPDATED_AT = os.time(),
+    })
+
+    if OS == "Linux" then
+        local pidFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.pid"
+        local background = cmd .. " </dev/null >" .. quoteArg(logFile) .. " 2>&1 & echo $! > " .. quoteArg(pidFile)
+        local launchRc = select(1, exec(background, 1800000))
+        if launchRc ~= 0 then
+            PATH_HELPER.writeEnvFile(guardPath, {
+                STATUS = "failed",
+                REASON = "launch_failed",
+                SCRIPT_PATH = scriptPath,
+                UPDATED_AT = os.time(),
+            })
+            return false, stateFile, logFile
+        end
+        local final, status = waitForBootstrapState(stateFile, logFile, runtime.runtimeState)
+        PATH_HELPER.writeEnvFile(guardPath, {
+            STATUS = final and "ok" or "failed",
+            REASON = final and "completed" or "bootstrap_failed",
+            SCRIPT_PATH = scriptPath,
+            UPDATED_AT = os.time(),
+        })
+        return final, stateFile, logFile, status
+    end
+
+    local rc = select(1, exec(cmd, 1800000))
+    if rc == 0 then
+        local state = parseStateFile(stateFile)
+        PATH_HELPER.writeEnvFile(guardPath, {
+            STATUS = "ok",
+            REASON = "completed",
+            SCRIPT_PATH = scriptPath,
+            UPDATED_AT = os.time(),
+        })
+        return true, stateFile, logFile, state
+    end
+    PATH_HELPER.writeEnvFile(guardPath, {
+        STATUS = "failed",
+        REASON = "launch_failed",
+        SCRIPT_PATH = scriptPath,
+        UPDATED_AT = os.time(),
+    })
+    return false, stateFile, logFile, parseStateFile(stateFile)
+end
+
+local function launchWindowsBootstrap(runtime, stateFile, logFile, scriptPath)
+    return false
+end
+
+local WINDOWS_SETUP = nil
+
+local function windowsDrawStatus(state, logLines, pidAlive, pid)
+    local w, h = gfx.w, gfx.h
+    local lastLogLine = extractLastLogLine(logLines or {})
+    gfx.set(0, 0, 0, 1)
+    gfx.rect(0, 0, w, h, 1)
+    gfx.set(1, 1, 1, 1)
+
+    local y = 16
+    drawStemwerkTitleWindows(y, 26)
+    y = y + 30
+
+    gfx.setfont(1, "Arial", 18)
+    gfx.x = 18
+    gfx.y = y
+    gfx.drawstr("Windows bootstrap in progress")
+    y = y + 24
+    gfx.setfont(1, "Arial", 18)
+    gfx.x = 18
+    gfx.y = y
+    gfx.drawstr("Phase: " .. ((state.STATUS == "running" or state.STATUS == "" or not state.STATUS) and "Bootstrapping" or "Finalizing"))
+    y = y + 22
+
+    local statusLine = "Status: " .. tostring(prettySetupStatus(state.STATUS or "running"))
+    gfx.x = 18
+    gfx.y = y
+    gfx.drawstr(statusLine)
+    y = y + 20
+    if state.STATUS_REASON and state.STATUS_REASON ~= "" then
+        gfx.x = 18
+        gfx.y = y
+        gfx.drawstr("Reason: " .. tostring(windowsSafeReasonText(prettySetupReason(state.STATUS_REASON))))
+        y = y + 20
+    end
+    if lastLogLine ~= "" then
+        gfx.x = 18
+        gfx.y = y
+        gfx.drawstr("Last log: " .. tostring(lastLogLine))
+        y = y + 20
+    end
+
+    gfx.x = 18
+    gfx.y = y
+    gfx.drawstr("Python: " .. tostring(state.PYTHON_PATH or state.VENV_PYTHON or ""))
+    y = y + 20
+    gfx.x = 18
+    gfx.y = y
+    gfx.drawstr("FFmpeg: " .. tostring(state.FFMPEG_PATH or ""))
+    y = y + 20
+    gfx.x = 18
+    gfx.y = y
+    gfx.drawstr("PID: " .. tostring(pid or "") .. " (alive: " .. tostring(pidAlive) .. ")")
+    y = y + 20
+    gfx.x = 18
+    gfx.y = y
+    gfx.drawstr("Log: " .. tostring(WINDOWS_SETUP.logFile))
+    y = y + 20
+    gfx.x = 18
+    gfx.y = y
+    gfx.drawstr("Recent log lines (newest last):")
+    y = y + 20
+
+    gfx.setfont(1, "Courier New", 16)
+    for _, line in ipairs(logLines) do
+        local wrapped = wrapLine(line, 120)
+        for _, wl in ipairs(wrapped) do
+            gfx.x = 18
+            gfx.y = y
+            gfx.drawstr(wl)
+            y = y + 18
+        end
+    end
+end
+
+local function drawWindowsFinal(finalLines, finalSuccess)
+    local w, h = gfx.w, gfx.h
+    gfx.set(0, 0, 0, 1)
+    gfx.rect(0, 0, w, h, 1)
+    gfx.set(1, 1, 1, 1)
+
+    local y = 18
+    drawStemwerkTitleWindows(y, 26)
+    y = y + 30
+    gfx.setfont(1, "Arial Bold", 28)
+    gfx.x = 18
+    gfx.y = y
+    if finalSuccess then
+        gfx.set(0.2, 0.9, 0.2, 1)
+        local headline = "Setup complete — run STEMwerk.lua from the REAPER Action List"
+        local wrapped = wrapLine(headline, 90)
+        for _, wl in ipairs(wrapped) do
+            gfx.drawstr(wl)
+            y = y + 26
+            gfx.x = 18
+            gfx.y = y
+        end
+        y = y - 26
+    else
+        gfx.set(1.0, 0.4, 0.1, 1)
+        gfx.drawstr("Setup was not completely successful.")
+    end
+    gfx.set(1, 1, 1, 1)
+    y = y + 34
+
+    gfx.setfont(1, "Arial", 18)
+    local startIdx = 1
+    if finalSuccess and finalLines and finalLines[1] == "Setup complete — run STEMwerk.lua from the REAPER Action List" then
+        startIdx = 2
+    elseif (not finalSuccess) and finalLines and finalLines[1] == "Setup was not completely successful." then
+        startIdx = 2
+    end
+    for i = startIdx, #(finalLines or {}) do
+        local line = finalLines[i]
+        local wrapped = wrapLine(line, 120)
+        for _, wl in ipairs(wrapped) do
+            gfx.x = 18
+            gfx.y = y
+            gfx.drawstr(wl)
+            y = y + 18
+        end
+    end
+
+    gfx.setfont(1, "Arial", 14)
+    gfx.x = 18
+    gfx.y = h - 28
+    gfx.drawstr("Press Esc or close this window to continue.")
+
+    if WINDOWS_SETUP and finalSuccess then
+        local btnW = 200
+        local btnH = 26
+        local btnY = h - 64
+        WINDOWS_SETUP.buttons = {
+            { label = "Open Action List", x = 18, y = btnY, w = btnW, h = btnH, action = "open_action_list" },
+        }
+        gfx.setfont(1, "Arial", 13)
+        for _, b in ipairs(WINDOWS_SETUP.buttons) do
+            drawButton(b.label, b.x, b.y, b.w, b.h)
+        end
+    end
+end
+
+local function finalizeWindowsSetup(result)
+    if not WINDOWS_SETUP or not result then return end
+    WINDOWS_SETUP.finalized = true
+    local finalMessage = (type(result) == "table" and type(result.finalMessage) == "table") and result.finalMessage or {
+        "Setup was not completely successful.",
+        "Reason: invalid result payload."
+    }
+    WINDOWS_SETUP.finalMessage = finalMessage
+    WINDOWS_SETUP.finalSuccess = result.success == true
+    WINDOWS_SETUP.summaryText = table.concat(finalMessage, "\n")
+    writeBootstrapGuard(
+        WINDOWS_SETUP.guardPath,
+        WINDOWS_SETUP.finalSuccess and "ok" or "failed",
+        WINDOWS_SETUP.finalSuccess and "completed" or "bootstrap_failed",
+        WINDOWS_SETUP.bootstrapScript,
+        readBootstrapPid(WINDOWS_SETUP.pidFile)
+    )
+end
+
+local function windowsSetupTick()
+    if not WINDOWS_SETUP or not gfx then return end
+
+    local optionalRuntimeMode = WINDOWS_SETUP.mode == "drumsep-runtime"
+        or WINDOWS_SETUP.mode == "drumsep-cuda-runtime"
+        or WINDOWS_SETUP.mode == "drumsep-rocm-runtime"
+        or WINDOWS_SETUP.mode == "drumsep-directml-runtime"
+    local function buildOptionalRuntimeResult(localState)
+        localState = type(localState) == "table" and localState or {}
+        local isCuda = WINDOWS_SETUP.mode == "drumsep-cuda-runtime"
+        local isRocm = WINDOWS_SETUP.mode == "drumsep-rocm-runtime"
+        local isDirectml = WINDOWS_SETUP.mode == "drumsep-directml-runtime"
+        local runtimeLabel = "Drum Kit Split runtime"
+        if isCuda then
+            runtimeLabel = "Drum Kit Split CUDA runtime"
+        elseif isRocm then
+            runtimeLabel = "Drum Kit Split ROCm runtime"
+        elseif isDirectml then
+            runtimeLabel = "Drum Kit Split DirectML runtime"
+        end
+        local modelStatus = trim(localState.DRUMSEP_CUDA_MODEL_STATUS or localState.DRUMSEP_DIRECTML_MODEL_STATUS or localState.DRUMSEP_ROCM_MODEL_STATUS or localState.DRUMSEP_MODEL_STATUS or "")
+        local runtimePython = trim(localState.DRUMSEP_CUDA_PYTHON or localState.DRUMSEP_DIRECTML_PYTHON or localState.DRUMSEP_ROCM_PYTHON or localState.DRUMSEP_PYTHON or localState.PYTHON_PATH or "")
+        local modelFile = trim(localState.DRUMSEP_CUDA_MODEL_FILE or localState.DRUMSEP_DIRECTML_MODEL_FILE or localState.DRUMSEP_ROCM_MODEL_FILE or localState.DRUMSEP_MODEL_FILE or "")
+        local modelYaml = trim(localState.DRUMSEP_CUDA_MODEL_YAML or localState.DRUMSEP_DIRECTML_MODEL_YAML or localState.DRUMSEP_ROCM_MODEL_YAML or localState.DRUMSEP_MODEL_YAML or "")
+        local status = trim(localState.STATUS or localState.DRUMSEP_CUDA_RUNTIME_STATUS or localState.DRUMSEP_DIRECTML_RUNTIME_STATUS or localState.DRUMSEP_ROCM_RUNTIME_STATUS or localState.DRUMSEP_RUNTIME_STATUS or "")
+        local reason = trim(localState.STATUS_REASON or localState.DRUMSEP_CUDA_RUNTIME_DETAIL or localState.DRUMSEP_DIRECTML_RUNTIME_DETAIL or localState.DRUMSEP_ROCM_RUNTIME_DETAIL or localState.DRUMSEP_RUNTIME_DETAIL or "")
+        if status == "ok" then
+            return {
+                success = true,
+                finalMessage = {
+                    runtimeLabel .. " is ready.",
+                    "Python: " .. (runtimePython ~= "" and runtimePython or "(unknown)"),
+                    "Model status: " .. (modelStatus ~= "" and modelStatus or "ok"),
+                    "Model file: " .. (modelFile ~= "" and modelFile or "(unknown)"),
+                    "Model YAML: " .. (modelYaml ~= "" and modelYaml or "(unknown)"),
+                    "Log: " .. tostring(WINDOWS_SETUP.logFile or ""),
+                }
+            }
+        end
+        local displayReason = reason ~= "" and reason or (status ~= "" and status or "install_failed")
+        return {
+            success = false,
+            finalMessage = {
+                runtimeLabel .. " could not be installed.",
+                "Reason: " .. tostring(displayReason),
+                "Python: " .. (runtimePython ~= "" and runtimePython or "(missing)"),
+                "Model status: " .. (modelStatus ~= "" and modelStatus or "missing"),
+                "Model file: " .. (modelFile ~= "" and modelFile or "(missing)"),
+                "Model YAML: " .. (modelYaml ~= "" and modelYaml or "(missing)"),
+                "Check internet connection and run Support Bundle if this persists.",
+                "Log: " .. tostring(WINDOWS_SETUP.logFile or ""),
+            }
+        }
+    end
+
+    local state = parseStateFile(WINDOWS_SETUP.stateFile)
+    local logLines = readTail(WINDOWS_SETUP.logFile, 32)
+    local pid = readBootstrapPid(WINDOWS_SETUP.pidFile)
+    local pidAlive = false
+    if pid then
+        pidAlive = isWindowsProcessAlive(pid)
+    end
+
+    if not WINDOWS_SETUP.finalized then
+        local status = state.STATUS or ""
+        local elapsed = os.time() - (WINDOWS_SETUP.startedAt or os.time())
+        if status ~= "" and status ~= "running" then
+            local result
+            if optionalRuntimeMode then
+                result = buildOptionalRuntimeResult(state)
+            else
+                result = safePerformPostBootstrap(WINDOWS_SETUP.runtime, WINDOWS_SETUP.stateFile, WINDOWS_SETUP.logFile, status == "ok", state, WINDOWS_SETUP.separatorScript)
+            end
+            finalizeWindowsSetup(result)
+        elseif status == "launch_failed" then
+            local result
+            if optionalRuntimeMode then
+                result = buildOptionalRuntimeResult(state)
+            else
+                result = safePerformPostBootstrap(WINDOWS_SETUP.runtime, WINDOWS_SETUP.stateFile, WINDOWS_SETUP.logFile, false, state, WINDOWS_SETUP.separatorScript)
+            end
+            finalizeWindowsSetup(result)
+        elseif pid == nil and (status == "" or status == "running") and elapsed >= 5 then
+            local result
+            if optionalRuntimeMode then
+                if state.STATUS == "" or state.STATUS == nil then
+                    state.STATUS = "launch_failed"
+                    state.STATUS_REASON = "bootstrap_pid_missing"
+                end
+                result = buildOptionalRuntimeResult(state)
+            else
+                result = safePerformPostBootstrap(WINDOWS_SETUP.runtime, WINDOWS_SETUP.stateFile, WINDOWS_SETUP.logFile, false, state, WINDOWS_SETUP.separatorScript)
+            end
+            finalizeWindowsSetup(result)
+        elseif pid ~= nil and not pidAlive and (status == "" or status == "running") and elapsed >= 5 then
+            local stateDead = parseStateFile(WINDOWS_SETUP.stateFile)
+            if stateDead.STATUS == "" or stateDead.STATUS == nil then
+                stateDead.STATUS = "pid_dead"
+                stateDead.STATUS_REASON = "bootstrap_process_exited"
+            end
+            local result
+            if optionalRuntimeMode then
+                result = buildOptionalRuntimeResult(stateDead)
+            else
+                result = safePerformPostBootstrap(WINDOWS_SETUP.runtime, WINDOWS_SETUP.stateFile, WINDOWS_SETUP.logFile, false, stateDead, WINDOWS_SETUP.separatorScript)
+            end
+            finalizeWindowsSetup(result)
+        elseif elapsed >= 1800 then
+            local stateTimeout = parseStateFile(WINDOWS_SETUP.stateFile)
+            if stateTimeout.STATUS == "" or stateTimeout.STATUS == nil then
+                stateTimeout.STATUS = "timeout"
+                stateTimeout.STATUS_REASON = "bootstrap_timeout"
+            end
+            local result
+            if optionalRuntimeMode then
+                result = buildOptionalRuntimeResult(stateTimeout)
+            else
+                result = safePerformPostBootstrap(WINDOWS_SETUP.runtime, WINDOWS_SETUP.stateFile, WINDOWS_SETUP.logFile, false, stateTimeout, WINDOWS_SETUP.separatorScript)
+            end
+            finalizeWindowsSetup(result)
+        end
+    end
+
+    if WINDOWS_SETUP.finalized then
+        drawWindowsFinal(WINDOWS_SETUP.finalMessage, WINDOWS_SETUP.finalSuccess)
+    else
+        windowsDrawStatus(state, logLines, pidAlive, pid)
+    end
+
+    gfx.update()
+    if WINDOWS_SETUP and WINDOWS_SETUP.finalized and WINDOWS_SETUP.buttons then
+        local cap = gfx.mouse_cap
+        local last = WINDOWS_SETUP.lastMouseCap or 0
+        local clicked = (cap & 1) == 1 and (last & 1) == 0
+        WINDOWS_SETUP.lastMouseCap = cap
+        if clicked then
+            for _, b in ipairs(WINDOWS_SETUP.buttons) do
+                if isMouseIn(b.x, b.y, b.w, b.h) then
+                    if b.action == "open_action_list" then
+                        openActionList()
+                    end
+                    break
+                end
+            end
+        end
+    end
+    local key = gfx.getchar()
+    if key == 27 or key == -1 then
+        if not WINDOWS_SETUP.finalized then
+            writeBootstrapGuard(WINDOWS_SETUP.guardPath, "failed", "user_closed", WINDOWS_SETUP.bootstrapScript)
+            if WINDOWS_SETUP.summaryText == "" then
+                local result
+                if optionalRuntimeMode then
+                    local stateClosed = parseStateFile(WINDOWS_SETUP.stateFile)
+                    if stateClosed.STATUS == "" or stateClosed.STATUS == nil then
+                        stateClosed.STATUS = "failed"
+                        stateClosed.STATUS_REASON = "user_closed"
+                    end
+                    result = buildOptionalRuntimeResult(stateClosed)
+                else
+                    result = safePerformPostBootstrap(
+                        WINDOWS_SETUP.runtime,
+                        WINDOWS_SETUP.stateFile,
+                        WINDOWS_SETUP.logFile,
+                        false,
+                        parseStateFile(WINDOWS_SETUP.stateFile),
+                        WINDOWS_SETUP.separatorScript
+                    )
+                end
+                finalizeWindowsSetup(result)
+            end
+        end
+        gfx.quit()
+        WINDOWS_SETUP = nil
+        return
+    end
+
+    reaper.defer(windowsSetupTick)
+end
+
+-- Finding 7 (2.3.1.1 adversarial review): global (not local) so the real
+-- fail-closed guard below -- and the real production dispatch that decides
+-- when to call this function at all -- can be exercised executably by a
+-- headless test, instead of only proven by reading the source. No second,
+-- test-only dispatch implementation exists anywhere: a test calls this
+-- exact function.
+function startWindowsSetup(runtime, separatorScript, mode, reuseWindow)
+    -- Fail-closed defense in depth: normal Windows install/repair/uninstall
+    -- is owned by the external STEMwerk .exe installer, never by this
+    -- in-REAPER Setup UI. The choices list this function is dispatched from
+    -- no longer offers any action that reaches here on Windows, but if it is
+    -- ever still reached -- a stale ExtState value, a direct call, or some
+    -- other internal dispatch route -- refuse to mutate anything and point
+    -- the user at the real installer instead.
+    if OS == "Windows" then
+        msgBox(
+            "STEMwerk Setup",
+            "Windows install, repair, and uninstall are handled by the STEMwerk installer, not by this in-REAPER Setup menu.\n\n"
+                .. "Nothing was changed.\n\n"
+                .. "Download and run the current STEMwerk-Setup.exe (or the bundled variant) from the STEMwerk-reaper releases page. "
+                .. "Use Check only or Save Support Bundle here for read-only diagnostics.",
+            0
+        )
+        return false
+    end
+    mode = tostring(mode or "repair")
+    local isDrumsepRuntime = mode == "drumsep-runtime"
+    local isDrumsepCudaRuntime = mode == "drumsep-cuda-runtime"
+    local isDrumsepRocmRuntime = mode == "drumsep-rocm-runtime"
+    local isDrumsepDirectmlRuntime = mode == "drumsep-directml-runtime"
+    local isReadyToGoVerify = mode == "ready-to-go-verify"
+    local stateFile = runtime.runtimeState .. PATH_SEP .. ((isDrumsepRuntime and "drumsep_runtime.env") or (isDrumsepCudaRuntime and "drumsep_runtime_cuda.env") or (isDrumsepRocmRuntime and "drumsep_runtime_rocm.env") or (isDrumsepDirectmlRuntime and "drumsep_runtime_directml.env") or (isReadyToGoVerify and "ready_to_go.env") or "bootstrap.env")
+    local logFile = runtime.runtimeLogs .. PATH_SEP .. ((isDrumsepRuntime and "drumsep_install.log") or (isDrumsepCudaRuntime and "drumsep_cuda_install.log") or (isDrumsepRocmRuntime and "drumsep_rocm_install.log") or (isDrumsepDirectmlRuntime and "drumsep_directml_install.log") or (isReadyToGoVerify and "ready_to_go_verify.log") or "bootstrap.log")
+    local pidFile = runtime.runtimeState .. PATH_SEP .. ((isDrumsepRuntime and "drumsep_runtime.pid") or (isDrumsepCudaRuntime and "drumsep_cuda_runtime.pid") or (isDrumsepRocmRuntime and "drumsep_rocm_runtime.pid") or (isDrumsepDirectmlRuntime and "drumsep_directml_runtime.pid") or (isReadyToGoVerify and "ready_to_go_verify.pid") or "bootstrap.pid")
+    local scriptPath = PATH_HELPER.getBootstrapScriptPath(INSTALL_ROOT, OS, PATH_SEP)
+    local guardPath = PATH_HELPER.getBootstrapGuardPath(runtime.runtimeState, PATH_SEP)
+    ensureDir(runtime.runtimeState)
+    ensureDir(runtime.runtimeLogs)
+
+    local busy, scriptInUse = isBootstrapBusy(guardPath, pidFile)
+    if busy then
+        msgBox(
+            "STEMwerk Setup",
+            "Another setup task is already running.\n\nScript: " .. tostring(scriptInUse or "") .. "\n\nWait for it to finish and try again.",
+            0
+        )
+        return false
+    end
+    recoverStaleBootstrapGuard(guardPath, pidFile)
+
+    if not fileExists(scriptPath) then
+        msgBox("STEMwerk Setup", "Bootstrap script missing:\n\n" .. tostring(scriptPath), 16)
+        return false
+    end
+
+    local launchMode = (isDrumsepRuntime or isDrumsepCudaRuntime or isDrumsepRocmRuntime or isDrumsepDirectmlRuntime or isReadyToGoVerify) and mode or "repair"
+    local powershellPath = os.getenv("SystemRoot")
+    if powershellPath and powershellPath ~= "" then
+        powershellPath = powershellPath .. "\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    else
+        powershellPath = "powershell.exe"
+    end
+    local cmd = powershellPath
+        .. " -NoProfile -ExecutionPolicy Bypass -Command "
+        .. psSingleQuote(
+            "$p = Start-Process -FilePath " .. psSingleQuote(powershellPath)
+            .. " -ArgumentList @("
+            .. psSingleQuote("-NoProfile") .. ","
+            .. psSingleQuote("-ExecutionPolicy") .. ","
+            .. psSingleQuote("Bypass") .. ","
+            .. psSingleQuote("-File") .. ","
+            .. psSingleQuote(scriptPath) .. ","
+            .. psSingleQuote("-RuntimeBase") .. ","
+            .. psSingleQuote(runtime.base) .. ","
+            .. psSingleQuote("-StateFile") .. ","
+            .. psSingleQuote(stateFile) .. ","
+            .. psSingleQuote("-LogFile") .. ","
+            .. psSingleQuote(logFile) .. ","
+            .. psSingleQuote("-Mode") .. ","
+            .. psSingleQuote(launchMode)
+            .. ") -WindowStyle Hidden -PassThru; "
+            .. "[System.IO.File]::WriteAllText(" .. psSingleQuote(pidFile) .. ", [string]$p.Id, [System.Text.Encoding]::ASCII)"
+        )
+
+    PATH_HELPER.writeEnvFile(stateFile, {
+        STATUS = "running",
+        STATUS_REASON = "launching",
+    })
+    writeBootstrapGuard(guardPath, "running", "launching", scriptPath)
+
+    local rc = select(1, exec(cmd, 1800000))
+    if rc ~= 0 then
+        PATH_HELPER.writeEnvFile(stateFile, {
+            STATUS = "launch_failed",
+            STATUS_REASON = "launch_failed",
+        })
+        writeBootstrapGuard(guardPath, "failed", "launch_failed", scriptPath)
+        msgBox("STEMwerk Setup", "Could not launch Windows setup task.\n\nScript:\n" .. tostring(scriptPath), 16)
+        return false
+    end
+
+    if not reuseWindow then
+        gfx.init(setupWindowTitle("Windows"), 900, 620, 0, 140, 100)
+    end
+    WINDOWS_SETUP = {
+        runtime = runtime,
+        separatorScript = separatorScript,
+        stateFile = stateFile,
+        logFile = logFile,
+        pidFile = pidFile,
+        guardPath = guardPath,
+        bootstrapScript = scriptPath,
+        startedAt = os.time(),
+        finalized = false,
+        finalSuccess = false,
+        summaryText = "",
+        mode = launchMode,
+    }
+    reaper.defer(windowsSetupTick)
+    return true
+end
+
+local function verifyRuntimePaths(state, publishExtState)
+    state = state or {}
+    if publishExtState == nil then publishExtState = true end
+    local pythonCandidate = state.PYTHON_PATH or ""
+    if OS == "macOS" then
+        local venvCandidate = trim(state.VENV_PYTHON_PATH or state.VENV_PYTHON or "")
+        if venvCandidate ~= "" then
+            pythonCandidate = venvCandidate
+        end
+    end
+    local resolvedFfmpegPath = resolvePath(state.FFMPEG_PATH or "")
+    if OS ~= "Windows" and (resolvedFfmpegPath == "" or not fileExists(resolvedFfmpegPath) or not canRunFfmpegPair(resolvedFfmpegPath, false)) then
+        local autoFfmpegPath = resolveUnixFfmpegFallback()
+        if autoFfmpegPath ~= "" then
+            resolvedFfmpegPath = resolvePath(autoFfmpegPath)
+        end
+    end
+    local resolved = {
+        pythonPath = resolvePath(pythonCandidate ~= "" and pythonCandidate or state.VENV_PYTHON or ""),
+        ffmpegPath = resolvedFfmpegPath,
+    }
+    local errors = {}
+    local pythonOk = false
+    local ffmpegOk = false
+    local ffmpegReason = ""
+    local ffprobePath = ""
+    local audioOk = false
+    local torchRuntime = {
+        ok = false,
+        torchVersion = "",
+        torchaudioVersion = "",
+        torchSupported = "unknown",
+        torchaudioPresent = "unknown",
+        driftDetected = "unknown",
+        driftReason = "",
+    }
+    local detectedPythonVersion = trim(state.DETECTED_PYTHON_VERSION or "")
+    local supportedPythonFound = trim(state.SUPPORTED_PYTHON_FOUND or "")
+    local supportedPythonRange = trim(state.SUPPORTED_PYTHON_RANGE or "")
+    if supportedPythonRange == "" and (OS == "Linux" or OS == "macOS") then
+        supportedPythonRange = "3.10-3.12"
+    end
+
+    if resolved.pythonPath == "" then
+        if trim(state.STATUS_REASON or "") == "python_unsupported" then
+            errors[#errors + 1] = "python_unsupported"
+        elseif knownRuntimeFailureState(state) and hasPythonDiagnosticPath(state) then
+            errors[#errors + 1] = "runtime_incomplete"
+        else
+            errors[#errors + 1] = "python_missing"
+        end
+    else
+        detectedPythonVersion = detectedPythonVersion ~= "" and detectedPythonVersion or pythonVersionText(resolved.pythonPath)
+        if canRunPython(resolved.pythonPath) then
+            pythonOk = true
+            supportedPythonFound = supportedPythonFound ~= "" and supportedPythonFound or "yes"
+            if publishExtState then setExt("pythonPath", resolved.pythonPath) end
+        else
+            if (OS == "Linux" or OS == "macOS") and detectedPythonVersion ~= "" then
+                errors[#errors + 1] = "python_unsupported"
+                supportedPythonFound = "no"
+            else
+                errors[#errors + 1] = "python_unusable"
+            end
+        end
+    end
+    if supportedPythonFound == "" then
+        supportedPythonFound = pythonOk and "yes" or "no"
+    end
+
+    if resolved.ffmpegPath == "" then
+        errors[#errors + 1] = "ffmpeg_missing"
+    else
+        local pairOk, pairReason, resolvedFfprobe = canRunFfmpegPair(resolved.ffmpegPath)
+        if pairOk then
+            ffmpegOk = true
+            ffprobePath = resolvedFfprobe
+            if publishExtState then setExt("ffmpegPath", resolved.ffmpegPath) end
+        else
+            ffmpegReason = pairReason ~= "" and pairReason or "ffmpeg_unusable"
+            errors[#errors + 1] = ffmpegReason
+        end
+    end
+
+    if pythonOk and ffmpegOk and not canImportAudioSeparator(resolved.pythonPath) then
+        errors[#errors + 1] = "audio_separator_missing"
+        audioOk = false
+    else
+        audioOk = pythonOk and ffmpegOk
+    end
+
+    if pythonOk and ffmpegOk and not canImportStemwerkCore(resolved.pythonPath) then
+        errors[#errors + 1] = "stemwerk_core_missing"
+    end
+    if pythonOk then
+        torchRuntime = checkPinnedTorchRuntime(resolved.pythonPath)
+        if not torchRuntime.ok and torchRuntime.error then
+            errors[#errors + 1] = torchRuntime.error
+        end
+    end
+
+    return {
+        pythonPath = resolved.pythonPath,
+        ffmpegPath = resolved.ffmpegPath,
+        ffprobePath = ffprobePath,
+        pythonOk = pythonOk,
+        ffmpegOk = ffmpegOk,
+        ffmpegReason = ffmpegReason,
+        audioOk = audioOk,
+        detectedPythonVersion = detectedPythonVersion,
+        supportedPythonFound = supportedPythonFound,
+        supportedPythonRange = supportedPythonRange,
+        torchVersion = torchRuntime.torchVersion,
+        torchaudioVersion = torchRuntime.torchaudioVersion,
+        torchSupported = torchRuntime.torchSupported,
+        torchaudioPresent = torchRuntime.torchaudioPresent,
+        runtimeDriftDetected = torchRuntime.driftDetected,
+        runtimeDriftReason = torchRuntime.driftReason,
+        errors = errors,
+    }
+end
+
+local function performPostBootstrap(runtime, stateFile, logFile, bootstrapSuccess, bootstrapState, separatorScript, publish)
+    if publish == nil then publish = true end
+    local state = {}
+    if type(bootstrapState) == "table" then
+        for k, v in pairs(bootstrapState) do
+            state[k] = v
+        end
+    end
+    local latestState = parseStateFile(stateFile)
+    if type(latestState) == "table" then
+        for k, v in pairs(latestState) do
+            if v ~= nil and v ~= "" then
+                state[k] = v
+            end
+        end
+    end
+
+    if (not state.PYTHON_PATH or state.PYTHON_PATH == "") and (not state.VENV_PYTHON or state.VENV_PYTHON == "") then
+        local extPythonPath = getExt("pythonPath")
+        if extPythonPath ~= "" then
+            state.PYTHON_PATH = extPythonPath
+        end
+    end
+    if OS == "macOS" then
+        local venvPython = resolvePath(state.VENV_PYTHON or "")
+        if venvPython ~= "" and fileExists(venvPython) and canRunPython(venvPython) then
+            state.PYTHON_PATH = venvPython
+            -- Check-only (publish=false) verifies current truth without
+            -- persisting it: keep the in-memory resolution for verification
+            -- but never write it back to bootstrap.env.
+            if publish then
+                updateBootstrapEnv(stateFile, { PYTHON_PATH = venvPython })
+            end
+        end
+    end
+    if not state.FFMPEG_PATH or state.FFMPEG_PATH == "" then
+        local extFfmpegPath = getExt("ffmpegPath")
+        if extFfmpegPath ~= "" then
+            state.FFMPEG_PATH = extFfmpegPath
+        end
+        if (not state.FFMPEG_PATH or state.FFMPEG_PATH == "") and OS ~= "Windows" then
+            local autoFfmpegPath = resolveUnixFfmpegFallback()
+            if autoFfmpegPath ~= "" then
+                state.FFMPEG_PATH = autoFfmpegPath
+            end
+        end
+    end
+
+    -- Check-only (publish=false) must not create, replace, normalize or clear
+    -- runtime-path ExtState. These writes are Setup/install publication only;
+    -- verifyRuntimePaths() below is likewise told not to publish so the
+    -- verify path stays fully non-mutating (see also verifyExistingSetup).
+    if publish then
+        if state.PYTHON_PATH and state.PYTHON_PATH ~= "" then
+            setExt("pythonPath", state.PYTHON_PATH)
+        elseif state.VENV_PYTHON and state.VENV_PYTHON ~= "" then
+            setExt("pythonPath", state.VENV_PYTHON)
+        end
+        if state.FFMPEG_PATH and state.FFMPEG_PATH ~= "" then
+            setExt("ffmpegPath", state.FFMPEG_PATH)
+        end
+    end
+
+    local verification = verifyRuntimePaths(state, publish)
+    local errors = verification.errors
+    local verifiedRuntimeOk = verification.pythonOk and verification.ffmpegOk and #errors == 0
+    local function hasBootstrapRuntimeVerificationPass()
+        if not fileExists(logFile) then return false end
+        local f = io.open(logFile, "r")
+        if not f then return false end
+        local text = f:read("*a") or ""
+        f:close()
+        local pinnedRuntimeOk = text:find("Pinned runtime assertion passed", 1, true) ~= nil
+            or text:find("Pinned torch assertion passed", 1, true) ~= nil
+        return text:find("Runtime verification passed.", 1, true) ~= nil
+            and pinnedRuntimeOk
+    end
+    local authoritativeBootstrapVerified = (
+        trim(state.STATUS or "") == "ok"
+        and hasBootstrapRuntimeVerificationPass()
+    )
+    local currentBootstrapFailureReason = trim(state.STATUS_REASON or "")
+    local windowsFfmpegVerificationFailed = OS == "Windows"
+        and (trim(state.STATUS or "") == "missing_ffmpeg"
+            or currentBootstrapFailureReason == "ffmpeg_install_failed")
+    local windowsTorchaudioVerificationFailed = false
+    if OS == "Windows" then
+        for _, verificationError in ipairs(errors or {}) do
+            if verificationError == "torchaudio_missing_for_demucs"
+                or verificationError == "torchaudio_version_mismatch" then
+                windowsTorchaudioVerificationFailed = true
+            elseif verificationError == "ffmpeg_missing"
+                or verificationError == "ffmpeg_unusable"
+                or verificationError == "ffmpeg_executable_missing"
+                or verificationError == "ffmpeg_validation_failed"
+                or verificationError == "ffprobe_executable_missing"
+                or verificationError == "ffprobe_validation_failed" then
+                windowsFfmpegVerificationFailed = true
+            end
+        end
+    end
+    local authoritativeRuntimeVerified = authoritativeBootstrapVerified
+        and not windowsTorchaudioVerificationFailed
+        and not windowsFfmpegVerificationFailed
+    local runtimePolicyBlocked = runtimePolicyRequiresRebuild(state)
+    local effectiveBootstrapSuccess = (not runtimePolicyBlocked)
+        and (bootstrapSuccess or verifiedRuntimeOk or authoritativeRuntimeVerified)
+
+    if verifiedRuntimeOk and not runtimePolicyBlocked then
+        -- Only the publishing (Setup/install) path actually normalizes stored
+        -- bootstrap state. Check-only resolves the same status in memory for
+        -- this report and writes nothing back, so it must not claim otherwise.
+        local normalizationNote = publish
+            and "INFO: post-bootstrap verification succeeded; normalizing stale bootstrap state to ok"
+            or "INFO: post-bootstrap verification succeeded; reporting runtime as ok (check-only, stored state left unchanged)"
+        if appendLogLine then
+            appendLogLine(logFile, normalizationNote)
+        else
+            local lf = io.open(logFile, "a")
+            if lf then
+                lf:write(normalizationNote .. "\n")
+                lf:close()
+            end
+        end
+        state.STATUS = "ok"
+        state.STATUS_REASON = ""
+        state.RUNTIME_VERIFY_DETAIL = "ok"
+    end
+    if authoritativeRuntimeVerified and not runtimePolicyBlocked then
+        state.STATUS = "ok"
+        state.STATUS_REASON = ""
+        state.RUNTIME_VERIFY_DETAIL = "ok"
+    end
+    if windowsFfmpegVerificationFailed then
+        state.STATUS = "missing_ffmpeg"
+        state.STATUS_REASON = currentBootstrapFailureReason ~= ""
+            and currentBootstrapFailureReason or "ffmpeg_validation_failed"
+        state.RUNTIME_VERIFY_DETAIL = state.STATUS_REASON
+    end
+
+    local finalMessage = {}
+    local failureClass = nil
+
+    local deviceOut, probeRc, probeErr = probeRuntimeDevices(verification.pythonPath, separatorScript)
+    local envJson = extractEnvJson(deviceOut or "")
+    local deviceNames = collectDeviceNames(deviceOut or "")
+    if OS == "Linux" then
+        local torchVer = envJsonValue(envJson, "torch")
+        local hipVer = envJsonValue(envJson, "torch_hip")
+        local cudaAvail = envJsonValue(envJson, "cuda_available")
+        local cudaCount = envJsonValue(envJson, "cuda_count")
+        local lf = io.open(logFile, "a")
+        if lf then
+            lf:write(
+                "CAP_PROBE torch=" .. tostring(torchVer)
+                .. " hip=" .. tostring(hipVer)
+                .. " cuda_available=" .. tostring(cudaAvail)
+                .. " cuda_count=" .. tostring(cudaCount)
+                .. " devices=" .. tostring(deviceNames)
+                .. "\n"
+            )
+            lf:close()
+        end
+    end
+    local backend, backendReason = detectBackendFromProbe(deviceOut, envJson)
+    local function hasError(key)
+        for _, e in ipairs(errors or {}) do
+            if e == key then return true end
+        end
+        return false
+    end
+    if probeErr and probeErr ~= "" then
+        backendReason = probeErr
+    end
+    if OS == "Windows" and verifiedRuntimeOk and (probeErr == "device_probe_failed" or deviceOut == nil or deviceOut == "") then
+        local bootstrapBackend = trim(state.BACKEND or "")
+        local bootstrapProfile = trim(state.PROFILE or "")
+        if bootstrapBackend == "cuda" and bootstrapProfile == "windows-cuda" then
+            backend = "cuda"
+            backendReason = "bootstrap_cuda_confirmed"
+        elseif bootstrapBackend == "directml" and bootstrapProfile == "windows-directml" then
+            backend = "directml"
+            backendReason = "bootstrap_directml_confirmed"
+        end
+    end
+    if OS == "Windows" and backend == "cpu" and verifiedRuntimeOk then
+        local bootstrapBackend = trim(state.BACKEND or "")
+        local bootstrapProfile = trim(state.PROFILE or "")
+        local envCudaAvail = envJsonValue(envJson, "cuda_available") == "true"
+        local envCudaCount = tonumber(envJsonValue(envJson, "cuda_count")) or 0
+        local sawCudaRuntime = envCudaAvail or envCudaCount > 0
+            or (deviceOut and (deviceOut:find("STEMWERK_TORCH_GPU\tcuda:") or deviceOut:find("STEMWERK_SELECTED_DEVICE\tcuda:")))
+        local sawDirectMlRuntime = deviceOut and (
+            deviceOut:find("STEMWERK_DEVICE\tdirectml")
+            or deviceOut:find("STEMWERK_DML_DEVICE\tdirectml")
+            or deviceOut:find("STEMWERK_SELECTED_DEVICE\tdirectml")
+        )
+        if bootstrapBackend == "cuda" and sawCudaRuntime then
+            backend = "cuda"
+            backendReason = "bootstrap_cuda_confirmed"
+        elseif bootstrapBackend == "directml" and sawDirectMlRuntime and bootstrapProfile == "windows-directml" then
+            backend = "directml"
+            backendReason = "bootstrap_directml_confirmed"
+        end
+    end
+    if hasError("audio_separator_missing") and trim(state.STATUS_REASON or "") == "audio_separator_install_failed" then
+        backendReason = "audio_separator_install_failed"
+    elseif hasError("audio_separator_missing") and stalePythonBackendReason(backendReason) and verification.pythonOk then
+        backendReason = "audio_separator_missing"
+    elseif stalePythonBackendReason(backendReason) and verification.pythonOk then
+        backendReason = ""
+    end
+    if state.BACKEND_REASON and state.BACKEND_REASON ~= "" then
+        local priorBackend = trim(state.BACKEND or "")
+        local sameBackend = (priorBackend == "") or (priorBackend == backend)
+        if stalePythonBackendReason(state.BACKEND_REASON) and verification.pythonOk then
+            -- Ignore stale Python discovery failures once managed/venv Python verifies.
+        elseif backend == "cpu" or sameBackend then
+            if backendReason ~= "" then
+                backendReason = backendReason .. "; " .. state.BACKEND_REASON
+            else
+                backendReason = state.BACKEND_REASON
+            end
+        end
+    end
+    if knownRuntimeFailureState(state) and hasPythonDiagnosticPath(state) then
+        local cleaned = {}
+        for raw in tostring(backendReason or ""):gmatch("[^;]+") do
+            local part = trim(raw)
+            if part ~= "" and not stalePythonBackendReason(part) then
+                cleaned[#cleaned + 1] = part
+            end
+        end
+        backendReason = table.concat(cleaned, "; ")
+        if backendReason == "" then
+            local statusReason = trim(state.STATUS_REASON or "")
+            local savedReason = trim(state.BACKEND_REASON or "")
+            if statusReason ~= "" and not stalePythonBackendReason(statusReason) then
+                backendReason = statusReason
+            elseif savedReason ~= "" and not stalePythonBackendReason(savedReason) then
+                backendReason = savedReason
+            else
+                backendReason = "runtime_incomplete"
+            end
+        end
+    end
+    local backendReasonLabel = prettyBackendReason(backendReason)
+    local backendNote = state.BACKEND_NOTE and tostring(state.BACKEND_NOTE) or ""
+    local backendNoteLabel = prettyBackendNote(backendNote)
+    local profile = profileForBackend(backend)
+
+    local venvExists = runtime and runtime.venvPython and fileExists(runtime.venvPython)
+    local audioStatus = "ok"
+    local coreStatus = "ok"
+    if not verification.pythonOk or not venvExists then
+        audioStatus = venvExists and "not_checked" or "no_runtime"
+        coreStatus = venvExists and "not_checked" or "no_runtime"
+    else
+        audioStatus = hasError("audio_separator_missing") and "missing" or "ok"
+        coreStatus = hasError("stemwerk_core_missing") and "missing" or "ok"
+    end
+    local verificationSuccess = ((effectiveBootstrapSuccess and (state.STATUS == "ok" or state.STATUS == nil) and (#errors == 0 or authoritativeRuntimeVerified))
+        or (OS == "macOS"
+            and MAC_ARCH == "x86_64"
+            and profile == "mac-cpu"
+            and backend == "cpu"
+            and trim(state.STATUS or "") == "ok"
+            and verification.pythonOk
+            and verification.ffmpegOk
+            and #errors == 0
+            and (trim(backendReason or "") == "" or trim(backendReason or "") == "mps_unavailable"))
+        or (OS == "macOS"
+            and MAC_ARCH == "x86_64"
+            and profile == "mac-cpu"
+            and backend == "cpu"
+            and effectiveBootstrapSuccess
+            and trim(state.STATUS or "") == "ok"
+            and trim(state.STATUS_REASON or "") == ""
+            and trim(state.AUDIO_SEPARATOR_IMPORT or "") == "ok"
+            and trim(state.AUDIO_SEPARATOR_DEPS_COMPLETE or "") == "yes"
+            and trim(state.BACKEND_DEPS_COMPLETE or "") ~= "no"
+            and trim(verification.pythonPath or "") ~= ""
+            and trim(verification.ffmpegPath or "") ~= ""
+            and (trim(backendReason or "") == "" or trim(backendReason or "") == "mps_unavailable"))
+        or (OS == "Linux"
+            and profile == "linux-cpu"
+            and backend == "cpu"
+            and effectiveBootstrapSuccess
+            and trim(state.STATUS or "") == "ok"
+            and trim(state.STATUS_REASON or "") == ""
+            and trim(state.AUDIO_SEPARATOR_IMPORT or "") == "ok"
+            and trim(state.AUDIO_SEPARATOR_DEPS_COMPLETE or "") == "yes"
+            and trim(state.BACKEND_DEPS_COMPLETE or "") ~= "no"
+            and trim(verification.pythonPath or "") ~= ""
+            and trim(verification.ffmpegPath or "") ~= ""
+            and (trim(backendReason or "") == "" or trim(backendReason or "") == "no_gpu_detected")))
+    local verificationStatus = verificationSuccess and "ok" or "failed"
+    local runtimeDriftDetected = verification.runtimeDriftDetected
+    local runtimeDriftReason = verification.runtimeDriftReason
+    local windowsTorchaudioContractFailed = OS == "Windows"
+        and (runtimeDriftReason == "torchaudio_missing_for_demucs"
+            or runtimeDriftReason == "torchaudio_version_mismatch")
+    authoritativeRuntimeVerified = authoritativeRuntimeVerified
+        and not windowsTorchaudioContractFailed
+    if windowsTorchaudioContractFailed then
+        state.STATUS = "repair_required"
+        state.STATUS_REASON = runtimeDriftReason
+        state.RUNTIME_VERIFY_DETAIL = runtimeDriftReason
+    end
+    if verificationSuccess or authoritativeRuntimeVerified then
+        runtimeDriftDetected = "no"
+        runtimeDriftReason = ""
+    end
+    local resolvedTorchVersion = trim(verification.torchVersion or "")
+    if resolvedTorchVersion == "" then
+        resolvedTorchVersion = trim(envJsonValue(envJson, "torch_version"))
+    end
+    if resolvedTorchVersion == "" then
+        resolvedTorchVersion = trim(envJsonValue(envJson, "torch"))
+    end
+    local resolvedTorchaudioVersion = trim(verification.torchaudioVersion or "")
+    if resolvedTorchaudioVersion == "" then
+        resolvedTorchaudioVersion = trim(envJsonValue(envJson, "torchaudio_version"))
+    end
+    local resolvedTorchvisionVersion = firstNonEmpty(state.TORCHVISION_VERSION, envJsonValue(envJson, "torchvision_version"))
+    local resolvedNumpyVersion = firstNonEmpty(state.NUMPY_VERSION, envJsonValue(envJson, "numpy_version"))
+    local resolvedNumbaVersion = firstNonEmpty(state.NUMBA_VERSION, envJsonValue(envJson, "numba_version"))
+    local resolvedLlvmLiteVersion = firstNonEmpty(state.LLVMLITE_VERSION, envJsonValue(envJson, "llvmlite_version"))
+    local resolvedAudioSeparatorVersion = firstNonEmpty(state.AUDIO_SEPARATOR_VERSION, envJsonValue(envJson, "audio_separator_version"))
+    local resolvedOnnxRuntimeVersion = firstNonEmpty(state.ONNXRUNTIME_VERSION, envJsonValue(envJson, "onnxruntime_version"))
+    local resolvedSamplerateVersion = firstNonEmpty(state.SAMPLERATE_VERSION, envJsonValue(envJson, "samplerate_version"))
+    local resolvedSamplerateModulePath = firstNonEmpty(state.SAMPLERATE_MODULE_PATH, envJsonValue(envJson, "samplerate_module"))
+    local resolvedSamplerateDylibPath = firstNonEmpty(state.SAMPLERATE_DYLIB_PATH, envJsonValue(envJson, "samplerate_dylib"))
+    local resolvedSamplerateDylibArch = firstNonEmpty(state.SAMPLERATE_DYLIB_ARCH, envJsonValue(envJson, "samplerate_dylib_file"))
+    local resolvedSampleratePlatformMachine = firstNonEmpty(state.SAMPLERATE_PLATFORM_MACHINE, envJsonValue(envJson, "platform_machine"))
+    local resolvedSamplerateSysconfigPlatform = firstNonEmpty(state.SAMPLERATE_SYSCONFIG_PLATFORM, envJsonValue(envJson, "sysconfig_platform"))
+    local resolvedSamplerateArchMatch = firstNonEmpty(state.SAMPLERATE_ARCH_MATCH, envJsonValue(envJson, "samplerate_arch_match"))
+    local resolvedSamplerateRepairAttempted = firstNonEmpty(state.SAMPLERATE_REPAIR_ATTEMPTED, envJsonValue(envJson, "samplerate_repair_attempted"))
+    local resolvedCudaAvailable = firstNonEmpty(state.CUDA_AVAILABLE, envJsonValue(envJson, "cuda_available"))
+    local resolvedCudaCount = firstNonEmpty(state.CUDA_COUNT, envJsonValue(envJson, "cuda_count"))
+    local resolvedTorchHip = firstNonEmpty(state.TORCH_HIP, envJsonValue(envJson, "torch_hip"))
+    local resolvedRuntimeVerifyDetail = trim(state.RUNTIME_VERIFY_DETAIL or "")
+    if verificationSuccess or authoritativeRuntimeVerified then
+        resolvedRuntimeVerifyDetail = "ok"
+    elseif resolvedRuntimeVerifyDetail == "" then
+        resolvedRuntimeVerifyDetail = trim(state.STATUS_REASON or "")
+    end
+    local bootstrapReason = (verificationSuccess or authoritativeRuntimeVerified) and "" or (state.STATUS_REASON or "")
+    local resolvedTorchSupported = trim(verification.torchSupported or "")
+    local resolvedTorchaudioPresent = trim(verification.torchaudioPresent or "")
+    if verificationSuccess or authoritativeRuntimeVerified then
+        if resolvedTorchSupported == "" or resolvedTorchSupported == "no" then
+            resolvedTorchSupported = "yes"
+        end
+        if resolvedTorchaudioPresent == "" or resolvedTorchaudioPresent == "no" then
+            resolvedTorchaudioPresent = "yes"
+        end
+    end
+    local backendDepsReason = state.BACKEND_DEPS_REASON or ""
+    if verificationSuccess and trim(state.BACKEND_DEPS_COMPLETE or "") == "yes" then
+        backendDepsReason = ""
+    end
+    local readyState = readReadyState(runtime)
+    local drumsepStatus, dksSupported, normalStemsSupported = resolveDrumsepPolicyState(readyState, profile, backend)
+
+    local capPath = runtime.runtimeState .. PATH_SEP .. "capabilities.env"
+    if publish then
+    -- Creating the state directory is publication, not verification: a
+    -- Check-only run must not mkdir it on an otherwise clean machine.
+    ensureDir(runtime.runtimeState)
+    local wroteCaps, capsErr = writeCapabilities(capPath, {
+        profile = profile,
+        backend = backend,
+        backendReason = backendReason,
+        backendNote = backendNote,
+        supportedPythonFound = verification.supportedPythonFound,
+        detectedPythonVersion = verification.detectedPythonVersion,
+        supportedPythonRange = verification.supportedPythonRange,
+        managedPythonEnabled = state.MANAGED_PYTHON_ENABLED or "",
+        managedPythonStatus = state.MANAGED_PYTHON_STATUS or "",
+        managedPythonVersion = state.MANAGED_PYTHON_VERSION or "",
+        managedPythonRelease = state.MANAGED_PYTHON_RELEASE or "",
+        managedPythonPlatform = state.MANAGED_PYTHON_PLATFORM or "",
+        managedPythonArch = state.MANAGED_PYTHON_ARCH or "",
+        managedPythonUrl = state.MANAGED_PYTHON_URL or "",
+        managedPythonSha256Ok = state.MANAGED_PYTHON_SHA256_OK or "",
+        managedPythonPath = state.MANAGED_PYTHON_PATH or "",
+        managedPythonReplaced = state.MANAGED_PYTHON_REPLACED or "",
+        managedPythonRollback = state.MANAGED_PYTHON_ROLLBACK or "",
+        audioSeparatorImport = state.AUDIO_SEPARATOR_IMPORT or "",
+        audioSeparatorDepsComplete = state.AUDIO_SEPARATOR_DEPS_COMPLETE or "",
+        backendDepsComplete = state.BACKEND_DEPS_COMPLETE or "",
+        backendDepsReason = backendDepsReason,
+        buildToolsMissing = state.BUILD_TOOLS_MISSING or "",
+        systemPythonPath = state.SYSTEM_PYTHON_PATH or "",
+        systemPythonVersion = state.SYSTEM_PYTHON_VERSION or "",
+        systemPythonUsed = state.SYSTEM_PYTHON_USED or "",
+        venvPythonPath = state.VENV_PYTHON_PATH or state.VENV_PYTHON or "",
+        torchVersion = resolvedTorchVersion,
+        torchaudioVersion = resolvedTorchaudioVersion,
+        torchvisionVersion = resolvedTorchvisionVersion,
+        numpyVersion = resolvedNumpyVersion,
+        numbaVersion = resolvedNumbaVersion,
+        llvmliteVersion = resolvedLlvmLiteVersion,
+        audioSeparatorVersion = resolvedAudioSeparatorVersion,
+        onnxruntimeVersion = resolvedOnnxRuntimeVersion,
+        samplerateVersion = resolvedSamplerateVersion,
+        samplerateModulePath = resolvedSamplerateModulePath,
+        samplerateDylibPath = resolvedSamplerateDylibPath,
+        samplerateDylibArch = resolvedSamplerateDylibArch,
+        sampleratePlatformMachine = resolvedSampleratePlatformMachine,
+        samplerateSysconfigPlatform = resolvedSamplerateSysconfigPlatform,
+        samplerateArchMatch = resolvedSamplerateArchMatch,
+        samplerateRepairAttempted = resolvedSamplerateRepairAttempted,
+        torchSupported = resolvedTorchSupported,
+        torchaudioPresent = resolvedTorchaudioPresent,
+        runtimeDriftDetected = runtimeDriftDetected,
+        runtimeDriftReason = runtimeDriftReason,
+        runtimeDriftDetail = (verificationSuccess or authoritativeRuntimeVerified) and "" or runtimeDriftReason,
+        runtimeVerifyDetail = resolvedRuntimeVerifyDetail,
+        pythonPath = verification.pythonPath,
+        ffmpegPath = verification.ffmpegPath,
+        runtimeBase = runtime.base,
+        status = (verificationSuccess or authoritativeRuntimeVerified) and "ok" or (state.STATUS or ""),
+        bootstrapStatus = state.STATUS or "",
+        bootstrapReason = bootstrapReason,
+        verification = (verificationSuccess or authoritativeRuntimeVerified) and "ok" or verificationStatus,
+        audioSeparator = (verificationSuccess or authoritativeRuntimeVerified) and "ok" or audioStatus,
+        stemwerkCore = (verificationSuccess or authoritativeRuntimeVerified) and "ok" or coreStatus,
+        deviceNames = deviceNames,
+        torchRuntimePolicy = state.TORCH_RUNTIME_POLICY or "",
+        cudaAvailable = resolvedCudaAvailable,
+        cudaCount = resolvedCudaCount,
+        torchHip = resolvedTorchHip,
+        selectedTorchIndex = state.SELECTED_TORCH_INDEX or "",
+        selectedTorchStack = state.SELECTED_TORCH_STACK or "",
+        rocmDetectedDevices = state.ROCM_DETECTED_DEVICES or "",
+        rocmSelectedDevice = state.ROCM_SELECTED_DEVICE or "",
+        rocmFallbackReason = state.ROCM_FALLBACK_REASON or "",
+        drumsepStatus = drumsepStatus,
+        dksSupported = dksSupported,
+        normalStemsSupported = normalStemsSupported,
+        envJson = envJson,
+    }, deviceOut)
+    if not wroteCaps then
+        local lf = io.open(logFile, "a")
+        if lf then
+            lf:write("WARN: failed to write capabilities file: " .. tostring(capPath) .. " reason=" .. tostring(capsErr) .. "\n")
+            lf:close()
+        end
+    end
+    local syncKv = {
+        PROFILE = profile or "",
+        BACKEND = backend or "",
+        BACKEND_REASON = backendReason or "",
+        BACKEND_NOTE = backendNote or "",
+        STEMWERK_SETUP_VERSION = SETUP_VERSION or "",
+    }
+    if verificationStatus == "ok" or authoritativeRuntimeVerified then
+        syncKv.STATUS = "ok"
+        syncKv.STATUS_REASON = ""
+        syncKv.RUNTIME_VERIFY_DETAIL = "ok"
+    end
+    local synced = updateBootstrapEnv(stateFile, syncKv)
+    if not synced then
+        local lf = io.open(logFile, "a")
+        if lf then
+            lf:write("WARN: failed to sync bootstrap.env with capability profile/backend\n")
+            lf:close()
+        end
+    end
+    end -- publish
+
+    if ((effectiveBootstrapSuccess and (state.STATUS == "ok" or state.STATUS == nil) and (#errors == 0 or authoritativeRuntimeVerified))
+        or (OS == "macOS"
+            and MAC_ARCH == "x86_64"
+            and profile == "mac-cpu"
+            and backend == "cpu"
+            and trim(state.STATUS or "") == "ok"
+            and verification.pythonOk
+            and verification.ffmpegOk
+            and #errors == 0
+            and (trim(backendReason or "") == "" or trim(backendReason or "") == "mps_unavailable"))
+        or (OS == "macOS"
+            and MAC_ARCH == "x86_64"
+            and profile == "mac-cpu"
+            and backend == "cpu"
+            and effectiveBootstrapSuccess
+            and trim(state.STATUS or "") == "ok"
+            and trim(state.STATUS_REASON or "") == ""
+            and trim(state.AUDIO_SEPARATOR_IMPORT or "") == "ok"
+            and trim(state.AUDIO_SEPARATOR_DEPS_COMPLETE or "") == "yes"
+            and trim(state.BACKEND_DEPS_COMPLETE or "") ~= "no"
+            and trim(verification.pythonPath or "") ~= ""
+            and trim(verification.ffmpegPath or "") ~= ""
+            and (trim(backendReason or "") == "" or trim(backendReason or "") == "mps_unavailable"))
+        or (OS == "Linux"
+            and profile == "linux-cpu"
+            and backend == "cpu"
+            and effectiveBootstrapSuccess
+            and trim(state.STATUS or "") == "ok"
+            and trim(state.STATUS_REASON or "") == ""
+            and trim(state.AUDIO_SEPARATOR_IMPORT or "") == "ok"
+            and trim(state.AUDIO_SEPARATOR_DEPS_COMPLETE or "") == "yes"
+            and trim(state.BACKEND_DEPS_COMPLETE or "") ~= "no"
+            and trim(verification.pythonPath or "") ~= ""
+            and trim(verification.ffmpegPath or "") ~= ""
+            and (trim(backendReason or "") == "" or trim(backendReason or "") == "no_gpu_detected"))) then
+        finalMessage[#finalMessage + 1] = "Setup complete — run STEMwerk.lua from the REAPER Action List"
+        if OS == "macOS" and MAC_ARCH == "x86_64" and profile == "mac-cpu" and backend == "cpu" then
+            finalMessage[#finalMessage + 1] = "Setup completed using Intel macOS CPU fallback."
+            finalMessage[#finalMessage + 1] = "MPS is unavailable on Intel Macs; CPU processing is expected."
+            finalMessage[#finalMessage + 1] = "Drum Kit Split is not enabled on Intel Macs in this release."
+        end
+        finalMessage[#finalMessage + 1] = ""
+        finalMessage[#finalMessage + 1] = "Python path: " .. tostring(verification.pythonPath)
+        finalMessage[#finalMessage + 1] = "FFmpeg path: " .. tostring(verification.ffmpegPath)
+        finalMessage[#finalMessage + 1] = "Profile: " .. tostring(profile)
+        finalMessage[#finalMessage + 1] = "Backend: " .. tostring(backend)
+        if backendReasonLabel and backendReasonLabel ~= "" then
+            finalMessage[#finalMessage + 1] = "Backend reason: " .. tostring(backendReasonLabel)
+        end
+        if backendNoteLabel ~= "" then
+            finalMessage[#finalMessage + 1] = "Note: " .. tostring(backendNoteLabel)
+        end
+        if deviceNames and deviceNames ~= "" then
+            finalMessage[#finalMessage + 1] = "Devices: " .. tostring(deviceNames)
+        end
+        finalMessage[#finalMessage + 1] = "Capabilities: " .. tostring(capPath)
+        finalMessage[#finalMessage + 1] = "Log: " .. tostring(logFile)
+        finalMessage[#finalMessage + 1] = ""
+        return { success = true, finalMessage = finalMessage }
+    end
+
+    if state.STATUS and state.STATUS ~= "ok" then
+        failureClass = "bootstrap_failed"
+    else
+        failureClass = "verification_failed"
+    end
+
+    finalMessage[#finalMessage + 1] = "Setup was not completely successful."
+    finalMessage[#finalMessage + 1] = ""
+    finalMessage[#finalMessage + 1] = "Status: " .. tostring(prettySetupStatus(state.STATUS or "unknown"))
+    if state.STATUS_REASON and state.STATUS_REASON ~= "" then
+        local reasonText = prettySetupReason(state.STATUS_REASON)
+        if OS == "Windows" then reasonText = windowsSafeReasonText(reasonText) end
+        finalMessage[#finalMessage + 1] = "Reason: " .. tostring(reasonText)
+    end
+    finalMessage[#finalMessage + 1] = "Failure: " .. failureClass
+    local checksText = formatCheckErrors(errors)
+    if OS == "Windows" then checksText = windowsSafeReasonText(checksText) end
+    finalMessage[#finalMessage + 1] = "Checks: " .. checksText
+    if hasError("python_unsupported") or trim(state.STATUS_REASON or "") == "python_unsupported" then
+        local detected = trim(verification.detectedPythonVersion or state.DETECTED_PYTHON_VERSION or "")
+        finalMessage[#finalMessage + 1] = ""
+        local pythonUnsupportedText
+        if detected ~= "" then
+            pythonUnsupportedText = "System Python " .. detected .. " is unsupported. STEMwerk will use its managed Python runtime for Repair/Rebuild."
+        else
+            pythonUnsupportedText = "System Python is unsupported. STEMwerk will use its managed Python runtime for Repair/Rebuild."
+        end
+        if OS == "Windows" then pythonUnsupportedText = windowsSafeReasonText(pythonUnsupportedText) end
+        finalMessage[#finalMessage + 1] = pythonUnsupportedText
+    end
+    if trim(state.STATUS_REASON or "") ~= "core_model_download_failed" and (hasError("torch_too_new_for_demucs") or hasError("torch_runtime_unsupported")) then
+        local torchVersion = trim(verification.torchVersion or "")
+        finalMessage[#finalMessage + 1] = ""
+        local torchTooNewText = "Unsupported Torch runtime detected: torch "
+            .. (torchVersion ~= "" and torchVersion or "unknown")
+            .. ". STEMwerk requires the pinned Torch stack for Demucs/audio-separator 0.23. Run Repair/Rebuild to restore the supported runtime."
+        if OS == "Windows" then torchTooNewText = windowsSafeReasonText(torchTooNewText) end
+        finalMessage[#finalMessage + 1] = torchTooNewText
+    end
+    if hasError("torchaudio_missing_for_demucs") then
+        finalMessage[#finalMessage + 1] = ""
+        local torchaudioMissingText = "Incomplete Torch runtime detected: torchaudio is missing. Run Repair/Rebuild to restore the supported runtime."
+        if OS == "Windows" then torchaudioMissingText = windowsSafeReasonText(torchaudioMissingText) end
+        finalMessage[#finalMessage + 1] = torchaudioMissingText
+    end
+    if OS == "macOS" and (hasError("ffmpeg_missing") or hasError("ffmpeg_unusable") or trim(state.STATUS or "") == "missing_ffmpeg") then
+        finalMessage[#finalMessage + 1] = ""
+        finalMessage[#finalMessage + 1] = "Missing FFmpeg"
+        finalMessage[#finalMessage + 1] = "STEMwerk could not find FFmpeg."
+        finalMessage[#finalMessage + 1] = ""
+        finalMessage[#finalMessage + 1] = "Install FFmpeg with Homebrew:"
+        finalMessage[#finalMessage + 1] = "  brew install ffmpeg"
+        finalMessage[#finalMessage + 1] = "Already installed? Use Set FFmpeg Path."
+    end
+    finalMessage[#finalMessage + 1] = ""
+    finalMessage[#finalMessage + 1] = "Python path: " .. tostring(verification.pythonPath)
+    finalMessage[#finalMessage + 1] = "FFmpeg path: " .. tostring(verification.ffmpegPath)
+    finalMessage[#finalMessage + 1] = "Profile: " .. tostring(profile)
+    finalMessage[#finalMessage + 1] = "Backend: " .. tostring(backend)
+    if backendReasonLabel and backendReasonLabel ~= "" then
+        finalMessage[#finalMessage + 1] = "Backend reason: " .. tostring(backendReasonLabel)
+    end
+    if backendNoteLabel ~= "" then
+        finalMessage[#finalMessage + 1] = "Note: " .. tostring(backendNoteLabel)
+    end
+    if deviceNames and deviceNames ~= "" then
+        finalMessage[#finalMessage + 1] = "Devices: " .. tostring(deviceNames)
+    end
+    finalMessage[#finalMessage + 1] = "Capabilities: " .. tostring(capPath)
+    finalMessage[#finalMessage + 1] = "Log: " .. tostring(logFile)
+    finalMessage[#finalMessage + 1] = ""
+    finalMessage[#finalMessage + 1] = "You can run setup again or fix paths manually."
+    return { success = false, finalMessage = finalMessage }
+end
+
+safePerformPostBootstrap = function(runtime, stateFile, logFile, bootstrapSuccess, bootstrapState, separatorScript, publish)
+    local ok, result = pcall(performPostBootstrap, runtime, stateFile, logFile, bootstrapSuccess, bootstrapState, separatorScript, publish)
+    if ok and type(result) == "table" then
+        return result
+    end
+    local state = type(bootstrapState) == "table" and bootstrapState or parseStateFile(stateFile)
+    if type(state) ~= "table" then
+        state = {}
+    end
+    local lf = io.open(logFile, "a")
+    if lf then
+        lf:write("WARN: performPostBootstrap failed, falling back to hard fail path.\n")
+        if not ok and type(result) == "string" then
+            lf:write("WARN: " .. tostring(result) .. "\n")
+        end
+        lf:close()
+    end
+    return {
+        success = false,
+        finalMessage = {
+            "Setup was not completely successful.",
+            "",
+            "Status: " .. tostring(prettySetupStatus(state.STATUS or "unknown")),
+            "Reason: " .. tostring(prettySetupReason("postbootstrap_failed")),
+            "",
+            "An internal setup reporting step failed.",
+            "Please run STEMwerk-SETUP.lua again.",
+        },
+    }
+end
+
+appendLogLine = function(logFile, line)
+    if not logFile or logFile == "" then return end
+    local lf = io.open(logFile, "a")
+    if not lf then return end
+    lf:write(tostring(line or "") .. "\n")
+    lf:close()
+end
+
+local function runPipInstall(pythonPath, package, logFile)
+    if not pythonPath or pythonPath == "" or not package or package == "" then return false end
+    local cmd = quoteArg(pythonPath) .. " -m pip install " .. package
+    if logFile and logFile ~= "" then
+        cmd = cmd .. " >> " .. quoteArg(logFile) .. " 2>&1"
+    end
+    local rc = select(1, exec(cmd, 180000))
+    return rc == 0
+end
+
+local function isWindowsFfmpegShimPath(path)
+    if not path or path == "" then return false end
+    local p = tostring(path):lower()
+    -- WindowsApps App Execution Alias stubs are non-functional without a
+    -- Store install and can prompt the Store when invoked directly, so they
+    -- stay rejected by path alone. WinGet's per-executable "Links" shims are
+    -- ordinary, directly runnable files -- whether one actually works is
+    -- decided by the real `-version` probe in canRunFfmpegPair, not by where
+    -- it lives on disk.
+    return p:find("\\windowsapps\\ffmpeg", 1, true)
+        or p:find("/windowsapps/ffmpeg", 1, true)
+end
+
+local function summarizeInstallerState(state)
+    local lines = {}
+    if state and next(state) ~= nil then
+        lines[#lines + 1] = "Installer status: " .. tostring(prettySetupStatus(state.STATUS or "unknown"))
+        if state.STATUS_REASON and state.STATUS_REASON ~= "" then
+            lines[#lines + 1] = "Installer reason: " .. tostring(windowsSafeReasonText(prettySetupReason(state.STATUS_REASON)))
+        end
+        if state.PYTHON_PATH and state.PYTHON_PATH ~= "" then
+            lines[#lines + 1] = "Python: " .. tostring(state.PYTHON_PATH)
+        end
+        if state.FFMPEG_PATH and state.FFMPEG_PATH ~= "" and not isWindowsFfmpegShimPath(state.FFMPEG_PATH) then
+            lines[#lines + 1] = "FFmpeg: " .. tostring(state.FFMPEG_PATH)
+        end
+    else
+        lines[#lines + 1] = "Installer state not found. Please run the STEMwerk Setup Installer again."
+    end
+    return lines
+end
+
+local function isWindowsStorePythonPath(path)
+    if not path or path == "" then return false end
+    local p = tostring(path):lower()
+    return p:find("\\microsoft\\windowsapps\\python", 1, true)
+        or p:find("/microsoft/windowsapps/python", 1, true)
+end
+
+local function findWindowsPythonFallback()
+    local h = io.popen("where python 2>nul")
+    if not h then return "" end
+    local out = h:read("*a") or ""
+    h:close()
+    for line in out:gmatch("[^\r\n]+") do
+        local p = trim(line)
+        if p ~= "" and fileExists(p) and not isWindowsStorePythonPath(p) then
+            return p
+        end
+    end
+    return ""
+end
+
+local function findWindowsRuntimeFfmpeg(runtime)
+    local candidates = {
+        runtime.base .. "\\ffmpeg\\bin\\ffmpeg.exe",
+        runtime.base .. "\\ffmpeg\\ffmpeg.exe",
+        runtime.base .. "\\bin\\ffmpeg.exe",
+    }
+    for _, p in ipairs(candidates) do
+        if fileExists(p) then
+            return p
+        end
+    end
+    return ""
+end
+
+local function findWindowsFfmpegFallback(runtime)
+    local runtimePath = findWindowsRuntimeFfmpeg(runtime)
+    if runtimePath ~= "" then
+        return runtimePath
+    end
+    local h = io.popen("where ffmpeg 2>nul")
+    if not h then return "" end
+    local out = h:read("*a") or ""
+    h:close()
+    for line in out:gmatch("[^\r\n]+") do
+        local p = trim(line)
+        if p ~= "" and fileExists(p) and not isWindowsFfmpegShimPath(p) then
+            return p
+        end
+    end
+    return ""
+end
+local function isValidFfmpegPath(path)
+    if path == "" or not fileExists(path) or isWindowsFfmpegShimPath(path) then return false end
+    return canRunFfmpegPair(path)
+end
+
+local WINDOWS_VERIFY = nil
+
+local function drawWindowsVerify()
+    if not WINDOWS_VERIFY or not gfx then return end
+    local w, h = gfx.w, gfx.h
+    gfx.set(0, 0, 0, 1)
+    gfx.rect(0, 0, w, h, 1)
+    gfx.set(1, 1, 1, 1)
+
+    local y = 16
+    drawStemwerkTitleWindows(y, 24)
+    y = y + 30
+
+    gfx.setfont(1, "Arial", 18)
+    gfx.x = 18
+    gfx.y = y
+    if WINDOWS_VERIFY.finalized and WINDOWS_VERIFY.finalSuccess then
+        gfx.set(0.2, 0.9, 0.2, 1)
+    else
+        gfx.set(1, 1, 1, 1)
+    end
+    gfx.drawstr(WINDOWS_VERIFY.title or "Verifying runtime...")
+    gfx.set(1, 1, 1, 1)
+    y = y + 24
+
+    gfx.setfont(1, "Arial", 16)
+    for _, line in ipairs(WINDOWS_VERIFY.statusLines or {}) do
+        local wrapped = wrapLine(line, 120)
+        for _, wl in ipairs(wrapped) do
+            gfx.x = 18
+            gfx.y = y
+            gfx.drawstr(wl)
+            y = y + 18
+        end
+    end
+
+    if WINDOWS_VERIFY.finalized then
+        gfx.setfont(1, "Arial", 14)
+        gfx.x = 18
+        gfx.y = h - 28
+        gfx.drawstr("Press Esc or close this window to continue.")
+    end
+end
+
+local function finalizeWindowsVerify(success, lines)
+    if not WINDOWS_VERIFY then return end
+    local runtime = WINDOWS_VERIFY.runtime
+    local separatorScript = WINDOWS_VERIFY.separatorScript
+    local stateFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+    local logFile = runtime.runtimeLogs .. PATH_SEP .. "bootstrap.log"
+    local finalLines = lines or WINDOWS_VERIFY.statusLines or {}
+    if success and finalLines[1] == "Setup complete — run STEMwerk.lua from the REAPER Action List" then
+        table.remove(finalLines, 1)
+    end
+    WINDOWS_VERIFY = nil
+    reaper.defer(function()
+        showDeferredFinalWindow(runtime, stateFile, logFile, finalLines, success == true, separatorScript, true)
+    end)
+end
+
+local function windowsVerifyTick()
+    if not WINDOWS_VERIFY or not gfx then return end
+
+    drawWindowsVerify()
+    gfx.update()
+
+    local key = gfx.getchar()
+    if key == 27 or key == -1 then
+        gfx.quit()
+        WINDOWS_VERIFY = nil
+        return
+    end
+
+    if WINDOWS_VERIFY.finalized then
+        reaper.defer(windowsVerifyTick)
+        return
+    end
+
+    -- First frame drawn; begin stepwise checks on subsequent ticks
+    local step = WINDOWS_VERIFY.step or 0
+    if step == 0 then
+        WINDOWS_VERIFY.step = 1
+        reaper.defer(windowsVerifyTick)
+        return
+    end
+
+    local runtime = WINDOWS_VERIFY.runtime
+    local stateFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+    local logFile = runtime.runtimeLogs .. PATH_SEP .. "bootstrap.log"
+
+    if step == 1 then
+        WINDOWS_VERIFY.statusLines = { "Reading installer state..." }
+        WINDOWS_VERIFY.state = parseStateFile(stateFile)
+        WINDOWS_VERIFY.hasState = (WINDOWS_VERIFY.state and next(WINDOWS_VERIFY.state) ~= nil)
+        WINDOWS_VERIFY.step = 2
+        reaper.defer(windowsVerifyTick)
+        return
+    end
+
+    if step == 2 then
+        WINDOWS_VERIFY.statusLines = { "Resolving Python path..." }
+        local state = WINDOWS_VERIFY.state or {}
+        local pythonPath = resolvePath((state.PYTHON_PATH and state.PYTHON_PATH ~= "" and state.PYTHON_PATH)
+            or (state.VENV_PYTHON and state.VENV_PYTHON ~= "" and state.VENV_PYTHON)
+            or runtime.venvPython)
+        if pythonPath == "" or isWindowsStorePythonPath(pythonPath) then
+            pythonPath = resolvePath(findWindowsPythonFallback())
+        end
+        WINDOWS_VERIFY.pythonPath = pythonPath
+        WINDOWS_VERIFY.step = 3
+        reaper.defer(windowsVerifyTick)
+        return
+    end
+
+    if step == 3 then
+        WINDOWS_VERIFY.statusLines = { "Resolving FFmpeg path..." }
+        local state = WINDOWS_VERIFY.state or {}
+        local ffmpegPath = ""
+        local shimFound = ""
+
+        -- 1) local runtime FFmpeg
+        ffmpegPath = resolvePath(findWindowsRuntimeFfmpeg(runtime))
+        if not isValidFfmpegPath(ffmpegPath) then
+            ffmpegPath = ""
+        end
+
+        -- 2) explicit/current user override (ExtState) -- a deliberate user
+        -- choice outranks stale persisted bootstrap state. Check only
+        -- verifies current truth; it never writes ExtState/bootstrap.env.
+        local extPath = resolvePath(getExt("ffmpegPath"))
+        if extPath ~= "" and isWindowsFfmpegShimPath(extPath) then
+            shimFound = extPath
+            extPath = ""
+        end
+        if ffmpegPath == "" and isValidFfmpegPath(extPath) then
+            ffmpegPath = extPath
+        end
+
+        -- 3) persisted/bootstrap.env FFMPEG_PATH -- candidate/evidence only,
+        -- still re-validated live above via isValidFfmpegPath.
+        local statePath = resolvePath(state.FFMPEG_PATH or "")
+        if statePath ~= "" and isWindowsFfmpegShimPath(statePath) then
+            if shimFound == "" then shimFound = statePath end
+            statePath = ""
+            state.FFMPEG_PATH = ""
+        end
+        if ffmpegPath == "" and isValidFfmpegPath(statePath) then
+            ffmpegPath = statePath
+        end
+
+        -- 4) PATH fallback (non-shim only)
+        if ffmpegPath == "" then
+            ffmpegPath = resolvePath(findWindowsFfmpegFallback(runtime))
+            if ffmpegPath ~= "" and isWindowsFfmpegShimPath(ffmpegPath) then
+                if shimFound == "" then shimFound = ffmpegPath end
+                ffmpegPath = ""
+            end
+        end
+
+        if shimFound ~= "" then
+            WINDOWS_VERIFY.ffmpegShim = shimFound
+        end
+        if ffmpegPath == "" and shimFound ~= "" then
+            state.STATUS = "missing_ffmpeg"
+            state.STATUS_REASON = "ffmpeg_shim_path"
+        end
+
+        WINDOWS_VERIFY.ffmpegPath = ffmpegPath
+        WINDOWS_VERIFY.step = 4
+        reaper.defer(windowsVerifyTick)
+        return
+    end
+
+    if step == 4 then
+        WINDOWS_VERIFY.statusLines = { "Checking Python..." }
+        local pythonOk = WINDOWS_VERIFY.pythonPath ~= "" and fileExists(WINDOWS_VERIFY.pythonPath)
+            and canRunPython(WINDOWS_VERIFY.pythonPath)
+        WINDOWS_VERIFY.pythonOk = pythonOk
+        WINDOWS_VERIFY.step = 5
+        reaper.defer(windowsVerifyTick)
+        return
+    end
+
+    if step == 5 then
+        WINDOWS_VERIFY.statusLines = { "Checking FFmpeg and ffprobe..." }
+        local ffmpegOk, ffmpegReason, ffprobePath = canRunFfmpegPair(WINDOWS_VERIFY.ffmpegPath)
+        WINDOWS_VERIFY.ffmpegOk = ffmpegOk
+        WINDOWS_VERIFY.ffmpegReason = ffmpegReason
+        WINDOWS_VERIFY.ffprobePath = ffprobePath
+        WINDOWS_VERIFY.step = 6
+        reaper.defer(windowsVerifyTick)
+        return
+    end
+
+    if step == 6 then
+        WINDOWS_VERIFY.statusLines = { "Checking stemwerk-core..." }
+        local coreOk = false
+        if WINDOWS_VERIFY.pythonOk then
+            coreOk = canImportStemwerkCore(WINDOWS_VERIFY.pythonPath)
+        end
+        WINDOWS_VERIFY.coreOk = coreOk
+        WINDOWS_VERIFY.step = 7
+        reaper.defer(windowsVerifyTick)
+        return
+    end
+
+    if step == 7 then
+        WINDOWS_VERIFY.statusLines = { "Checking audio-separator..." }
+        local sepOk = false
+        if WINDOWS_VERIFY.pythonOk then
+            sepOk = canImportAudioSeparator(WINDOWS_VERIFY.pythonPath)
+        end
+        WINDOWS_VERIFY.sepOk = sepOk
+        WINDOWS_VERIFY.step = 8
+        reaper.defer(windowsVerifyTick)
+        return
+    end
+
+    if step == 8 then
+        local state = WINDOWS_VERIFY.state or {}
+        local lines = {}
+        local ok = WINDOWS_VERIFY.pythonOk and WINDOWS_VERIFY.ffmpegOk and WINDOWS_VERIFY.coreOk and WINDOWS_VERIFY.sepOk
+        local metadataComplete = WINDOWS_VERIFY.hasState and state.INSTALLER == "1"
+        if ok then
+            state.STATUS = "ok"
+            state.STATUS_REASON = ""
+            state.PYTHON_PATH = WINDOWS_VERIFY.pythonPath
+            state.FFMPEG_PATH = WINDOWS_VERIFY.ffmpegPath
+            state.FFPROBE_PATH = WINDOWS_VERIFY.ffprobePath
+            -- Check only verifies current truth; it never persists it.
+            local result = safePerformPostBootstrap(runtime, stateFile, logFile, true, state, WINDOWS_VERIFY.separatorScript, false)
+            if not metadataComplete then
+                result.finalMessage[#result.finalMessage + 1] = ""
+                result.finalMessage[#result.finalMessage + 1] = "Note: Installer metadata was incomplete, but runtime checks passed."
+            end
+            finalizeWindowsVerify(true, result.finalMessage)
+            return
+        end
+
+        lines[#lines + 1] = "STEMwerk runtime is not ready yet."
+        lines[#lines + 1] = ""
+        for _, line in ipairs(summarizeInstallerState(state)) do
+            lines[#lines + 1] = line
+        end
+        if WINDOWS_VERIFY.ffmpegShim and WINDOWS_VERIFY.ffmpegShim ~= "" then
+            lines[#lines + 1] = ""
+            lines[#lines + 1] = "Detected unsupported Windows FFmpeg shim:"
+            lines[#lines + 1] = "  " .. tostring(WINDOWS_VERIFY.ffmpegShim)
+        end
+        if not WINDOWS_VERIFY.ffmpegOk and WINDOWS_VERIFY.ffmpegReason and WINDOWS_VERIFY.ffmpegReason ~= "" then
+            state.STATUS = "missing_ffmpeg"
+            state.STATUS_REASON = state.STATUS_REASON ~= "" and state.STATUS_REASON or WINDOWS_VERIFY.ffmpegReason
+        end
+        lines[#lines + 1] = ""
+        if not WINDOWS_VERIFY.pythonOk then
+            lines[#lines + 1] = "Python runtime is missing or unusable. Please run the STEMwerk Setup Installer again."
+            lines[#lines + 1] = "Manual/test ZIP installs require a working Python 3.11 (64-bit) runtime."
+        elseif not WINDOWS_VERIFY.ffmpegOk then
+            lines[#lines + 1] = "FFmpeg is missing."
+            lines[#lines + 1] = "Install FFmpeg or re-run the installer, then re-run setup."
+            if WINDOWS_VERIFY.ffmpegShim and WINDOWS_VERIFY.ffmpegShim ~= "" then
+                lines[#lines + 1] = "Windows shim paths (WinGet/WindowsApps) are not supported."
+            end
+        elseif not WINDOWS_VERIFY.coreOk or not WINDOWS_VERIFY.sepOk then
+            lines[#lines + 1] = "Dependencies are incomplete."
+            lines[#lines + 1] = "Re-run the installer to repair the runtime."
+        else
+            lines[#lines + 1] = "Repair could not complete."
+            lines[#lines + 1] = "Re-run the installer or check the log for details."
+        end
+        lines[#lines + 1] = ""
+        lines[#lines + 1] = "Log: " .. tostring(logFile)
+        finalizeWindowsVerify(false, lines)
+        return
+    end
+end
+
+local function windowsVerifyStart(runtime, separatorScript, reuseWindow)
+    ensureDir(runtime.runtimeState)
+    ensureDir(runtime.runtimeLogs)
+    if not reuseWindow then
+        gfx.init(setupWindowTitle("Windows"), 900, 620, 0, 140, 100)
+    end
+    WINDOWS_VERIFY = {
+        runtime = runtime,
+        separatorScript = separatorScript,
+        step = 0,
+        statusLines = { "Starting verification..." },
+        title = "Verifying runtime...",
+        finalized = false,
+        finalSuccess = false,
+    }
+    reaper.defer(windowsVerifyTick)
+end
+
+local function windowsVerifyRepair(runtime, separatorScript)
+    windowsVerifyStart(runtime, separatorScript)
+end
+
+local LINUX_SETUP = nil
+-- Finding 2 (2.3.1.1 second adversarial review): invocation-local evidence
+-- from the most recent live device/capability probe (probeRuntimeDevices)
+-- that actually ran in THIS running script process -- never read from or
+-- written to disk, so a fresh REAPER trigger of the Setup action (which
+-- re-executes this entire file via dofile()) always resets it to nil.
+-- Persisted capabilities.env/ready_to_go.env/bootstrap.env prove only what
+-- some earlier run once observed, never what this invocation has actually
+-- verified -- see verifyExistingSetup (the only writer) and
+-- startExistingRuntimeSetupMenu (the only reader, which merges it into the
+-- state table passed to buildSetupMenuChoices/resolveLinuxDrumsepGpuCapability
+-- as CURRENT_PROBE_* fields) below.
+local CURRENT_LINUX_PROBE = nil
+if STEMWERK_SETUP_HEADLESS_TEST and type(STEMWERK_SETUP_TEST_HOOKS) == "table" then
+    STEMWERK_SETUP_TEST_HOOKS.getCurrentLinuxProbe = function()
+        if not CURRENT_LINUX_PROBE then return nil end
+        local copy = {}
+        for k, v in pairs(CURRENT_LINUX_PROBE) do copy[k] = v end
+        return copy
+    end
+end
+local SETUP_MENU = nil
+local SETUP_MENU_DEFAULT_W = 1260
+local SETUP_MENU_DEFAULT_H = 904
+local LINUX_SETUP_FONT_SCALE_KEY = "linuxSetupFontScale"
+local LINUX_SETUP_FONT_SCALE_DEFAULT = 1.0
+local LINUX_SETUP_FONT_SCALE_MIN = 0.7
+local LINUX_SETUP_FONT_SCALE_MAX = 3.0
+local LINUX_SETUP_FONT_SCALE_STEP = 0.1
+
+local function clamp(value, minValue, maxValue)
+    if value < minValue then return minValue end
+    if value > maxValue then return maxValue end
+    return value
+end
+
+local function getLinuxSetupFontScale()
+    local raw = tonumber(getExt(LINUX_SETUP_FONT_SCALE_KEY) or "")
+    if not raw then return LINUX_SETUP_FONT_SCALE_DEFAULT end
+    return clamp(raw, LINUX_SETUP_FONT_SCALE_MIN, LINUX_SETUP_FONT_SCALE_MAX)
+end
+
+local function saveLinuxSetupFontScale(scale)
+    setExt(LINUX_SETUP_FONT_SCALE_KEY, string.format("%.2f", clamp(scale, LINUX_SETUP_FONT_SCALE_MIN, LINUX_SETUP_FONT_SCALE_MAX)))
+end
+
+local function linuxFontSize(baseSize)
+    local scale = (LINUX_SETUP and LINUX_SETUP.fontScale)
+        or (SETUP_MENU and SETUP_MENU.fontScale)
+        or getLinuxSetupFontScale()
+    return math.max(10, math.floor((baseSize * scale) + 0.5))
+end
+
+local function linuxWrapWidth(baseWidth)
+    local scale = (LINUX_SETUP and LINUX_SETUP.fontScale)
+        or (SETUP_MENU and SETUP_MENU.fontScale)
+        or getLinuxSetupFontScale()
+    return math.max(48, math.floor((baseWidth / scale) + 0.5))
+end
+
+local function linuxInfoWrapCharsForColumn(colW)
+    local labelW = math.max(90, math.floor(colW * 0.22))
+    local valueW = math.max(72, colW - labelW - 8)
+    local charW = math.max(6, linuxFontSize(13) * 0.56)
+    return math.max(18, math.floor(valueW / charW))
+end
+
+local function linuxLineHeight(baseHeight)
+    local scale = (LINUX_SETUP and LINUX_SETUP.fontScale)
+        or (SETUP_MENU and SETUP_MENU.fontScale)
+        or getLinuxSetupFontScale()
+    return math.max(12, math.floor((baseHeight * scale) + 0.5))
+end
+
+local function adjustLinuxSetupFontScale(delta)
+    local target = LINUX_SETUP or SETUP_MENU
+    if not target then return end
+    local nextScale = clamp((target.fontScale or 1.0) + delta, LINUX_SETUP_FONT_SCALE_MIN, LINUX_SETUP_FONT_SCALE_MAX)
+    if math.abs(nextScale - (target.fontScale or 1.0)) < 0.001 then return end
+    target.fontScale = nextScale
+    saveLinuxSetupFontScale(nextScale)
+end
+
+local function resetLinuxSetupFontScale()
+    local target = LINUX_SETUP or SETUP_MENU
+    if not target then return end
+    target.fontScale = LINUX_SETUP_FONT_SCALE_DEFAULT
+    saveLinuxSetupFontScale(LINUX_SETUP_FONT_SCALE_DEFAULT)
+end
+
+local function linuxPidAlive(pidFile)
+    local f = io.open(pidFile, "r")
+    if not f then return false, nil end
+    local pidText = trim(f:read("*a") or "")
+    local pid = tonumber(pidText)
+    f:close()
+    if not pid then return false, nil end
+    local ok = os.execute("kill -0 " .. pid .. " >/dev/null 2>&1")
+    return (ok == true or ok == 0), pid
+end
+
+local function captureLinuxWindowGeometry()
+    if not (gfx and gfx.dock) then return nil end
+    local dockState, wx, wy, ww, wh = gfx.dock(-1, 0, 0, 0, 0)
+    if type(wx) ~= "number" or type(wy) ~= "number" or type(ww) ~= "number" or type(wh) ~= "number" then
+        return nil
+    end
+    if ww <= 0 or wh <= 0 then
+        return nil
+    end
+    return {
+        dockState = dockState or 0,
+        x = math.floor(wx),
+        y = math.floor(wy),
+        w = math.floor(ww),
+        h = math.floor(wh),
+    }
+end
+
+function enforceSetupWindowMinimum(state)
+    if not (gfx and gfx.dock) then return end
+    local dockState, wx, wy, ww, wh = gfx.dock(-1, 0, 0, 0, 0)
+    if type(ww) ~= "number" or type(wh) ~= "number" then return end
+    local needW = ww < 1120
+    local needH = wh < 760
+    if not (needW or needH) then
+        if state then state.windowSizeClamped = false end
+        return
+    end
+    local targetW = needW and 1120 or ww
+    local targetH = needH and 760 or wh
+    gfx.dock(dockState or 0, wx or 0, wy or 0, targetW, targetH)
+    if state then state.windowSizeClamped = true end
+end
+
+local function restoreLinuxWindowGeometry()
+    if not (LINUX_SETUP and LINUX_SETUP.windowGeometry and gfx and gfx.dock) then return end
+    if LINUX_SETUP.geometryRestored then return end
+    local g = LINUX_SETUP.windowGeometry
+    gfx.dock(g.dockState or 0, g.x or 0, g.y or 0, g.w or 0, g.h or 0)
+    LINUX_SETUP.geometryRestored = true
+end
+
+local function tryExec(cmd)
+    local ok = os.execute(cmd)
+    return ok == true or ok == 0
+end
+
+local function copyToClipboard(text)
+    if reaper and reaper.CF_SetClipboard then
+        reaper.CF_SetClipboard(text or "")
+        return true
+    end
+    if OS == "macOS" then
+        local tmp = os.tmpname()
+        local f = io.open(tmp, "w")
+        if f then
+            f:write(text or "")
+            f:close()
+        end
+        local ok = tryExec("pbcopy < " .. quoteArg(tmp) .. " 2>/dev/null")
+        os.remove(tmp)
+        return ok
+    end
+    if OS == "Linux" then
+        local tmp = os.tmpname()
+        local f = io.open(tmp, "w")
+        if f then
+            f:write(text or "")
+            f:close()
+        end
+        local ok = tryExec("wl-copy < " .. quoteArg(tmp) .. " 2>/dev/null")
+        if not ok then
+            ok = tryExec("xclip -selection clipboard < " .. quoteArg(tmp) .. " 2>/dev/null")
+        end
+        os.remove(tmp)
+        return ok
+    end
+    return false
+end
+
+local function openPath(path)
+    if not path or path == "" then return end
+    if reaper and reaper.CF_ShellExecute then
+        reaper.CF_ShellExecute(path)
+        return
+    end
+    if OS == "macOS" then
+        tryExec("open " .. quoteArg(path) .. " >/dev/null 2>&1 &")
+        return
+    end
+    if OS == "Linux" then
+        tryExec("xdg-open " .. quoteArg(path) .. " >/dev/null 2>&1 &")
+    end
+end
+
+function openCapabilitiesPath(path)
+    local capPath = trim(path or "")
+    if capPath == "" then
+        msgBox("STEMwerk Setup", "Capabilities path is empty.", 0)
+        return false
+    end
+    if not fileExists(capPath) then
+        msgBox("STEMwerk Setup", "Capabilities file not found:\n\n" .. tostring(capPath), 0)
+        return false
+    end
+    if OS == "macOS" then
+        if tryExec("open -R " .. quoteArg(capPath) .. " >/dev/null 2>&1 &") then
+            return true
+        end
+        local capDir = capPath:match("^(.*)[/\\][^/\\]+$") or ""
+        if capDir ~= "" and tryExec("open " .. quoteArg(capDir) .. " >/dev/null 2>&1 &") then
+            return true
+        end
+        if reaper and reaper.CF_ShellExecute then
+            reaper.CF_ShellExecute(capPath)
+            return true
+        end
+        msgBox("STEMwerk Setup", "Could not open/reveal capabilities file:\n\n" .. tostring(capPath), 0)
+        return false
+    end
+    openPath(capPath)
+    return true
+end
+
+local function isWindowsPythonAliasPath(path)
+    local p = trim(path):lower()
+    return p == "python" or p == "python.exe" or p == "py" or p == "py.exe"
+end
+
+local function setupResolveWindowsPython(runtime, state, capState)
+    local capPython = resolvePath(capState and capState.PYTHON_PATH or "")
+    local statePython = resolvePath((state and (state.PYTHON_PATH or state.VENV_PYTHON)) or "")
+    local extPythonRaw = trim(getExt("pythonPath") or "")
+    local extPython = resolvePath(extPythonRaw)
+
+    local function usablePath(p)
+        if p == "" then return false end
+        if not isAbsolutePath(p) then return false end
+        if isWindowsStorePythonPath(p) then return false end
+        return fileExists(p)
+    end
+
+    local extValid = usablePath(extPython) and (not isWindowsPythonAliasPath(extPythonRaw))
+    if extValid then
+        return extPython, "ExtState"
+    end
+    if usablePath(capPython) then
+        return capPython, "capabilities.env"
+    end
+    if usablePath(statePython) then
+        return statePython, "bootstrap.env"
+    end
+    local runtimePython = resolvePath(runtime and runtime.venvPython or "")
+    if usablePath(runtimePython) then
+        return runtimePython, "runtime venv"
+    end
+    return extPython ~= "" and extPython or statePython, "unresolved"
+end
+
+-- Declared as a plain global function (not `local function`), matching
+-- buildCheckOnlyVerdict/buildLinuxFinalRows/buildCheckOnlyFinalMessage
+-- above: this makes it reachable by the headless behavioral test harness
+-- (tests/support/run_setup_final_rows_headless.lua), which dofile()s this
+-- script and can only see globals afterward. No functional change.
+function buildWindowsSetupOverview(runtime, setupVersion, lastSetupVersion)
+    local stateFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+    local capFile = runtime.runtimeState .. PATH_SEP .. "capabilities.env"
+    local readyFile = runtime.runtimeState .. PATH_SEP .. "ready_to_go.env"
+    local state = fileExists(stateFile) and parseStateFile(stateFile) or {}
+    local capState = fileExists(capFile) and parseStateFile(capFile) or {}
+    local readyState = fileExists(readyFile) and parseStateFile(readyFile) or {}
+    local extPythonRaw = trim(getExt("pythonPath") or "")
+    local extFfmpeg = trim(getExt("ffmpegPath") or "")
+    local profile = trim(capState.PROFILE or state.PROFILE or "")
+    local backend = trim(capState.BACKEND or state.BACKEND or "")
+    local verification = trim(capState.VERIFICATION or "")
+    local status = trim(state.STATUS or "")
+    local reason = trim(state.STATUS_REASON or "")
+    local capabilityBootstrapStatus = trim(capState.BOOTSTRAP_STATUS or "")
+    local staleFailedVerification = (
+        status == "ok"
+        and (capabilityBootstrapStatus == "" or capabilityBootstrapStatus == "ok")
+        and verification == "failed"
+    )
+    if staleFailedVerification then
+        verification = ""
+    end
+    local ffmpeg = trim(resolvePath(capState.FFMPEG_PATH or state.FFMPEG_PATH or extFfmpeg))
+    local python, pythonSource = setupResolveWindowsPython(runtime, state, capState)
+    local readyHealthy = (
+        trim(readyState.READY_TO_GO_STATUS or "") == "ok"
+        and trim(readyState.MAIN_RUNTIME_STATUS or "") == "ok"
+        and trim(capState.AUDIO_SEPARATOR or "") == "ok"
+        and trim(capState.STEMWERK_CORE or "") == "ok"
+    )
+    -- Without same-run identity linking bootstrap.env/ready_to_go.env/
+    -- bootstrap.log to this specific run, neither a cached readyHealthy
+    -- snapshot nor an append-only bootstrap.log's historical "Bootstrap
+    -- complete" line may rewrite the CURRENT bootstrap.env STATUS (running,
+    -- deps_failed, guard_failed, etc) to ok -- that was exactly the
+    -- release-blocking false positive this closes. status/reason above
+    -- (read directly from the current bootstrap.env) are authoritative and
+    -- are no longer overridden here; a running state stays running, a
+    -- failed state stays failed with its exact current reason.
+    if verification == "" and readyHealthy then
+        verification = "ok"
+    end
+    local needsRepair = false
+
+    if status ~= "" and status ~= "ok" then needsRepair = true end
+    if verification ~= "" and verification ~= "ok" then needsRepair = true end
+    if trim(capState.AUDIO_SEPARATOR or "") == "missing" then needsRepair = true end
+    if trim(capState.STEMWERK_CORE or "") == "missing" then needsRepair = true end
+    -- ready_to_go.env is always a CACHED snapshot here (this overview does no
+    -- live probe of its own -- see classifyReadyState). A stale/old
+    -- READY_TO_GO_STATUS of anything other than "ok" (e.g. a broken reading
+    -- from months ago) must not, by itself, force needsRepair when every
+    -- other current-ish signal above (status/verification/deps/paths) is
+    -- healthy -- that was exactly the false-positive "needs Repair" bug.
+    if python == "" or (not isAbsolutePath(python)) or (not fileExists(python)) then needsRepair = true end
+    if ffmpeg == "" or (not fileExists(ffmpeg)) then needsRepair = true end
+
+    local deps = {
+        audio_separator = trim(capState.AUDIO_SEPARATOR or ""),
+        stemwerk_core = trim(capState.STEMWERK_CORE or ""),
+        samplerate = trim(capState.SAMPLERATE or state.SAMPLERATE or ""),
+        julius = trim(capState.JULIUS or state.JULIUS or ""),
+    }
+    for k, v in pairs(deps) do
+        if v == "" or v == "not_checked" then deps[k] = "not checked" end
+    end
+
+    return {
+        runtimeBase = runtime.base or "",
+        modelDir = getModelCacheDir(),
+        setupStatus = (status ~= "" and status or "unknown"),
+        setupReason = reason,
+        profile = (profile ~= "" and profile or "unknown"),
+        backend = (backend ~= "" and backend or "unknown"),
+        pythonPath = python or "",
+        pythonSource = pythonSource or "unknown",
+        extPython = extPythonRaw ~= "" and extPythonRaw or "(empty)",
+        ffmpegPath = ffmpeg ~= "" and ffmpeg or "unknown",
+        verification = verification ~= "" and verification or "not checked",
+        readyToGoStatus = trim(readyState.READY_TO_GO_STATUS or "") ~= "" and trim(readyState.READY_TO_GO_STATUS or "") or "unknown",
+        readyToGoDetail = trim(readyState.READY_TO_GO_DETAIL or ""),
+        -- Explicit provenance for readyToGoStatus/readyToGoDetail above: this
+        -- overview never performs a live readiness probe, so ready_to_go.env
+        -- can only ever be "cached"/"historical"/"invalid" here, never
+        -- current. Callers must use readyToGoCurrentness to decide whether
+        -- readyToGoStatus may be shown as a current fact (it may not).
+        readyToGoCurrentness = classifyReadyState(readyState).currentness,
+        readyToGoCachedAt = trim(readyState.READY_TO_GO_LAST_CHECK_UTC or ""),
+        deps = deps,
+        updateDetected = lastSetupVersion ~= "" and setupVersion ~= "" and lastSetupVersion ~= setupVersion,
+        needsRepair = needsRepair,
+    }
+end
+
+local function drawButton(label, x, y, w, h, style)
+    local bg = setupThemeColor("buttonBg", { 0.2, 0.2, 0.2 })
+    local border = setupThemeColor("border", { 1, 1, 1 })
+    local text = setupThemeColor("buttonText", { 1, 1, 1 })
+    if style == "primary" then
+        bg = setupThemeColor("buttonPrimaryBg", { 0.96, 0.48, 0.10 })
+        border = setupThemeColor("accent", { 1, 0.78, 0.40 })
+    end
+    gfx.set(bg[1], bg[2], bg[3], 1)
+    gfx.rect(x, y, w, h, 1)
+    gfx.set(border[1], border[2], border[3], 1)
+    gfx.rect(x, y, w, h, 0)
+    gfx.setfont(1, "Arial", linuxFontSize(13))
+    gfx.set(text[1], text[2], text[3], 1)
+    gfx.x = x + 8
+    gfx.y = y + math.max(2, math.floor((h - linuxLineHeight(13)) / 2))
+    gfx.drawstr(label)
+end
+
+local function isMouseIn(x, y, w, h)
+    return gfx.mouse_x >= x and gfx.mouse_x <= (x + w) and gfx.mouse_y >= y and gfx.mouse_y <= (y + h)
+end
+
+local function drawLinuxPanel(x, y, w, h, bg, border)
+    gfx.set(bg[1], bg[2], bg[3], bg[4] or 1)
+    gfx.rect(x, y, w, h, 1)
+    gfx.set(border[1], border[2], border[3], border[4] or 1)
+    gfx.rect(x, y, w, h, 0)
+end
+
+local buildLinuxLogDisplayLines
+local drawLinuxScrollbar
+
+local function linuxValueColor(kind, isSuccess)
+    if kind == "python_path" then
+        return { 1.0, 100 / 255, 100 / 255, 1 }
+    elseif kind == "ffmpeg_path" then
+        return { 100 / 255, 200 / 255, 1.0, 1 }
+    elseif kind == "cap_path" then
+        return { 150 / 255, 100 / 255, 1.0, 1 }
+    elseif kind == "log_path" then
+        return { 100 / 255, 1.0, 150 / 255, 1 }
+    elseif kind == "status_ok" then
+        return { 0.25, 0.95, 0.35, 1 }
+    elseif kind == "status_fail" then
+        return { 1.0, 0.45, 0.15, 1 }
+    elseif kind == "note" then
+        return { 0.96, 0.76, 0.45, 1 }
+    elseif kind == "muted" then
+        return { 0.72, 0.74, 0.78, 1 }
+    elseif isSuccess then
+        return { 0.96, 0.96, 0.97, 1 }
+    end
+    return { 0.92, 0.92, 0.94, 1 }
+end
+
+local function resolveLinuxPythonPath(state)
+    for _, candidate in ipairs({
+        state.PYTHON_PATH or "",
+        state.VENV_PYTHON or "",
+        (LINUX_SETUP and LINUX_SETUP.runtime and LINUX_SETUP.runtime.venvPython) or "",
+    }) do
+        local resolved = resolvePath(candidate)
+        if resolved ~= "" and (fileExists(resolved) or resolved:match("/%.venv/bin/python$")) then
+            return resolved
+        end
+    end
+    return ""
+end
+
+local function resolveLinuxFfmpegPath(state)
+    if OS == "macOS" then
+        local unixPath = resolveVerifyOnlyFfmpegPath(state or {}, {})
+        if unixPath ~= "" then
+            return unixPath
+        end
+    end
+    for _, candidate in ipairs({
+        state.FFMPEG_PATH or "",
+        getExt("ffmpegPath"),
+        "/usr/bin/ffmpeg",
+        "/usr/local/bin/ffmpeg",
+        "/opt/local/bin/ffmpeg",
+        "/snap/bin/ffmpeg",
+    }) do
+        local resolved = resolvePath(candidate)
+        if resolved ~= "" and fileExists(resolved) then
+            return resolved
+        end
+    end
+    return ""
+end
+
+local function measureLinuxInfoRows(rows, wrapWidth)
+    local total = 0
+    for _, row in ipairs(rows or {}) do
+        local wrapped = wrapLine(tostring(row.value or ""), wrapWidth)
+        local rowLines = math.max(1, #wrapped)
+        if row.maxLines and row.maxLines > 0 then
+            rowLines = math.min(rowLines, row.maxLines)
+        end
+        total = total + rowLines
+    end
+    return total
+end
+
+local function drawLinuxInfoRows(x, y, w, rows, wrapWidth, rowGap, successMode)
+    gfx.setfont(1, "Arial Bold", linuxFontSize(13))
+    local longestLabelW = 0
+    for _, row in ipairs(rows or {}) do
+        local lw = gfx.measurestr((row.label or "") .. ":")
+        if lw > longestLabelW then longestLabelW = lw end
+    end
+    local labelW = math.max(100, math.min(math.floor(w * 0.42), math.floor(longestLabelW + 16)))
+    local valueX = x + labelW
+    local lineH = linuxLineHeight(18)
+    rowGap = rowGap or linuxLineHeight(4)
+    wrapWidth = wrapWidth or linuxWrapWidth(90)
+
+    for _, row in ipairs(rows or {}) do
+        local wrapped = wrapLine(tostring(row.value or ""), wrapWidth)
+        if row.maxLines and row.maxLines > 0 and #wrapped > row.maxLines then
+            local clipped = {}
+            for i = 1, row.maxLines do
+                clipped[i] = wrapped[i]
+            end
+            clipped[row.maxLines] = tostring(clipped[row.maxLines] or "") .. " ..."
+            wrapped = clipped
+        end
+        gfx.setfont(1, "Arial Bold", linuxFontSize(13))
+        gfx.set(0.72, 0.74, 0.78, 1)
+        gfx.x = x
+        gfx.y = y
+        gfx.drawstr((row.label or "") .. ":")
+
+        gfx.setfont(1, "Arial", linuxFontSize(13))
+        local color = linuxValueColor(row.kind, successMode)
+        gfx.set(color[1], color[2], color[3], color[4] or 1)
+        for idx, line in ipairs(wrapped) do
+            gfx.x = valueX
+            gfx.y = y
+            gfx.drawstr(line)
+            if idx < #wrapped then
+                y = y + lineH
+            end
+        end
+        y = y + lineH + rowGap
+    end
+    return y
+end
+
+local function splitLinuxInfoRows(rows, leftLabels)
+    local left = {}
+    local right = {}
+    local labelSet = {}
+    for _, label in ipairs(leftLabels or {}) do
+        labelSet[tostring(label)] = true
+    end
+    for _, row in ipairs(rows or {}) do
+        local key = tostring(row.label or "")
+        if labelSet[key] then
+            left[#left + 1] = row
+        else
+            right[#right + 1] = row
+        end
+    end
+    if #left == 0 and #right > 0 then
+        left[#left + 1] = right[1]
+        table.remove(right, 1)
+    end
+    return left, right
+end
+
+local function normalizeLinuxUiState(state, pidAlive)
+    local out = {}
+    for k, v in pairs(state or {}) do
+        out[k] = v
+    end
+    if pidAlive and trim(out.STATUS or "") == "ok" then
+        out.STATUS = "running"
+    end
+    return out
+end
+
+local function buildLinuxStatusRows(state, pidAlive, pid, lastLogLine)
+    local rows = {}
+    local stepLine = formatStepStatus(state)
+    local note = prettyBackendNote(state.BACKEND_NOTE or "")
+
+    rows[#rows + 1] = {
+        label = "Phase",
+        value = ((state.STATUS == "running" or state.STATUS == "" or not state.STATUS) and "Bootstrapping" or "Finalizing"),
+        kind = "muted",
+    }
+    rows[#rows + 1] = {
+        label = "Status",
+        value = prettySetupStatus(state.STATUS or "running") .. ((LINUX_SETUP and LINUX_SETUP.spinner) and (" [" .. LINUX_SETUP.spinner .. "]") or ""),
+        kind = (trim(state.STATUS or "") == "ok") and "status_ok" or "muted",
+    }
+    if trim(state.STATUS_REASON or "") ~= "" then
+        rows[#rows + 1] = { label = "Reason", value = prettySetupReason(state.STATUS_REASON), kind = "muted", maxLines = 2 }
+    end
+    if stepLine ~= "" then
+        rows[#rows + 1] = { label = "Step", value = stepLine:gsub("^Step%s*", ""), kind = "muted" }
+    end
+    if trim(state.PROFILE or "") ~= "" then
+        rows[#rows + 1] = { label = "Profile", value = tostring(state.PROFILE), kind = "muted" }
+    end
+    if trim(state.BACKEND or "") ~= "" then
+        rows[#rows + 1] = { label = "Backend", value = tostring(state.BACKEND), kind = "muted" }
+    end
+    rows[#rows + 1] = { label = "Python", value = resolveLinuxPythonPath(state), kind = "python_path" }
+    rows[#rows + 1] = { label = "FFmpeg", value = resolveLinuxFfmpegPath(state), kind = "ffmpeg_path" }
+    if trim(lastLogLine or "") ~= "" then
+        rows[#rows + 1] = { label = "Last Log", value = tostring(lastLogLine), kind = "muted", maxLines = 1 }
+    end
+    rows[#rows + 1] = { label = "PID", value = tostring(pid or "") .. " (alive: " .. tostring(pidAlive) .. ")", kind = "muted" }
+    rows[#rows + 1] = { label = "Log", value = tostring(LINUX_SETUP and LINUX_SETUP.logFile or ""), kind = "log_path" }
+    if note ~= "" then
+        rows[#rows + 1] = { label = "Note", value = note, kind = "note", maxLines = 2 }
+    end
+    return rows
+end
+
+-- Resolved Check-only verdict, built ONCE after all live probes and
+-- reconciliation (reconcileCheckVerification) are complete. This is the
+-- ONLY source buildLinuxFinalRows (and the verify-only Copy Summary text)
+-- may use for Python/backend/device display and verifiedRuntimeOk once a
+-- Check-only run has produced one: it must never be rebuilt independently
+-- from stale bootstrap.env/capabilities.env state, which can disagree with
+-- the live result (a previous run's python_missing/backend=cpu, etc).
+-- Lower-authority stale evidence is preserved as provenance text only --
+-- it never feeds verifiedRuntimeOk or the displayed values.
+function buildCheckOnlyVerdict(verification, checkProbe, backend, backendReasonLabel, backendNoteLabel, deviceNames, capState, state)
+    verification = verification or {}
+    checkProbe = checkProbe or {}
+    capState = capState or {}
+    state = state or {}
+    local verdict = {
+        isCheckOnly = true,
+        verifiedRuntimeOk = checkProbe.verifiedRuntimeOk == true,
+        pythonPath = trim(verification.pythonPath or ""),
+        pythonOk = verification.pythonOk == true,
+        ffmpegPath = trim(verification.ffmpegPath or ""),
+        ffmpegOk = verification.ffmpegOk == true,
+        backend = trim(backend or ""),
+        backendReason = trim(backendReasonLabel or ""),
+        backendNote = trim(backendNoteLabel or ""),
+        deviceNames = trim(deviceNames or ""),
+        adjustedErrors = checkProbe.adjustedErrors or {},
+        staleProvenance = {},
+    }
+    -- notProvenOnly: true only when the current verdict is not verified ok
+    -- AND the sole reason is that the Torch runtime probe itself could not
+    -- complete this invocation (never a genuine detected drift/failure). See
+    -- isNotProvenOnlyErrorSet above. Consumers (buildLinuxFinalRows,
+    -- buildCheckOnlyFinalMessage) use this to avoid presenting an incomplete
+    -- verification as if it were a genuine current failure.
+    verdict.notProvenOnly = (not verdict.verifiedRuntimeOk) and isNotProvenOnlyErrorSet(verdict.adjustedErrors)
+    -- Record (never apply) conflicts between stale recorded state and the
+    -- resolved current verdict, only when the current verdict is healthy --
+    -- a stale failure sitting alongside a genuinely current failure isn't a
+    -- "conflict", it's just more of the same current problem.
+    if verdict.verifiedRuntimeOk then
+        local staleReason = trim(state.STATUS_REASON or "")
+        if staleReason ~= "" and stalePythonBackendReason(staleReason) then
+            verdict.staleProvenance[#verdict.staleProvenance + 1] =
+                "stale bootstrap state reported " .. staleReason .. ", ignored because the current Python probe succeeded"
+        end
+        local staleBackend = trim(capState.BACKEND or state.BACKEND or "")
+        if staleBackend ~= "" and staleBackend:lower() ~= verdict.backend:lower() then
+            verdict.staleProvenance[#verdict.staleProvenance + 1] =
+                "stale capabilities reported backend=" .. staleBackend .. ", ignored because the current probe reported backend=" .. verdict.backend
+        end
+        if checkProbe.usedCachedReadyStateFallback then
+            verdict.staleProvenance[#verdict.staleProvenance + 1] =
+                "macOS cached ready_to_go/capabilities state also reported healthy; noted for context only, it was not used to decide the current Runtime result above"
+        end
+    end
+    return verdict
+end
+
+-- Small, pure, headlessly-testable three-state presentation mapping. This is
+-- the ONLY place that decides ok/failed/not_proven for a Linux Setup final
+-- result -- both the drawn window (buildLinuxFinalRows/linuxDrawFinal) and
+-- Copy Summary (buildCheckOnlyFinalMessage) render from its output rather
+-- than each re-deriving their own true/false split, so they cannot disagree.
+--
+-- `runtimeState` reflects the Torch runtime probe alone (ok/not_proven/failed
+-- from `verdict`) and is NEVER widened by an unrelated basic-check failure --
+-- a not-proven runtime stays not_proven even when, say, FFmpeg is missing
+-- (see the MIXED-state tests). `overallState`/`state`/`headline` fold in
+-- `allBasicChecksOk` too: a not-proven-only *overall* result additionally
+-- requires every basic file/dir check to have passed, because a genuine
+-- unrelated failure must never be hidden behind "verification was
+-- incomplete". `allBasicChecksOk` may be omitted (nil) by callers that only
+-- care about `runtimeState` and have no basic-checks list of their own --
+-- nil is treated as "no unrelated failure known", never as a false one.
+function deriveLinuxFinalPresentation(finalSuccess, allBasicChecksOk, verdict)
+    verdict = verdict or {}
+    local isCheckOnly = verdict.isCheckOnly == true
+
+    local runtimeState
+    if isCheckOnly then
+        if verdict.verifiedRuntimeOk then
+            runtimeState = "ok"
+        elseif verdict.notProvenOnly == true then
+            runtimeState = "not_proven"
+        else
+            runtimeState = "failed"
+        end
+    else
+        runtimeState = finalSuccess and "ok" or "failed"
+    end
+
+    -- runtimeKind mirrors runtimeState into the linuxValueColor "kind" vocabulary
+    -- (status_ok/note/status_fail) already used by buildLinuxFinalRows's Backend/
+    -- Reason rows, so any other Runtime-specific rendering (e.g. the step legend's
+    -- "1. Runtime" segment) can share the exact same not_proven-safe color mapping
+    -- instead of re-deriving its own.
+    local runtimeKind
+    if runtimeState == "ok" then
+        runtimeKind = "status_ok"
+    elseif runtimeState == "not_proven" then
+        runtimeKind = "note"
+    else
+        runtimeKind = "status_fail"
+    end
+
+    if finalSuccess then
+        return { state = "ok", headline = "Setup complete.", runtimeState = runtimeState, runtimeKind = runtimeKind, overallState = "ok" }
+    end
+
+    local notProvenOnly = allBasicChecksOk ~= false and verdict.notProvenOnly == true
+    if notProvenOnly then
+        return { state = "not_proven", headline = "Setup verification was incomplete.", runtimeState = runtimeState, runtimeKind = runtimeKind, overallState = "not_proven" }
+    end
+
+    return { state = "failed", headline = "Setup was not completely successful.", runtimeState = runtimeState, runtimeKind = runtimeKind, overallState = "failed" }
+end
+
+-- `verdict`, when supplied (the resolved Check-only verdict above), is the
+-- ONLY source for Python/backend/device rows -- capState/state are only
+-- consulted as a fallback for callers (Repair/bootstrap) that have not
+-- produced a resolved verdict of their own.
+function buildLinuxFinalRows(state, capState, runtime, logFile, finalSuccess, verdict)
+    local rows = {}
+    local pythonPath, ffmpegPath, profile, backend, backendReason, backendNote, deviceNames, verifiedRuntimeOk
+
+    if verdict and verdict.isCheckOnly then
+        pythonPath = verdict.pythonPath
+        ffmpegPath = verdict.ffmpegPath
+        profile = trim(capState.PROFILE or state.PROFILE or "")
+        backend = verdict.backend
+        backendReason = prettyBackendReason(verdict.backendReason)
+        backendNote = prettyBackendNote(verdict.backendNote)
+        deviceNames = verdict.deviceNames
+        verifiedRuntimeOk = verdict.verifiedRuntimeOk
+    else
+        pythonPath = trim(capState.PYTHON_PATH or state.PYTHON_PATH or resolveLinuxPythonPath(state))
+        ffmpegPath = trim(capState.FFMPEG_PATH or state.FFMPEG_PATH or resolveLinuxFfmpegPath(state))
+        profile = trim(capState.PROFILE or state.PROFILE or "")
+        backend = trim(capState.BACKEND or state.BACKEND or "")
+        backendReason = prettyBackendReason(capState.BACKEND_REASON or state.BACKEND_REASON or "")
+        backendNote = prettyBackendNote(capState.BACKEND_NOTE or state.BACKEND_NOTE or "")
+        deviceNames = trim(capState.DEVICE_NAMES or "")
+        verifiedRuntimeOk = finalSuccess
+    end
+
+    -- Backend/Reason rows below are Runtime-specific: their color must track
+    -- the Torch runtime's OWN state (deriveLinuxFinalPresentation's
+    -- runtimeState), not the overall finalSuccess flag -- otherwise a
+    -- not-proven-only Check (nothing found broken, verification just
+    -- incomplete) would render with the same red kind as a genuine current
+    -- failure. allBasicChecksOk is intentionally omitted (nil) here: an
+    -- unrelated basic-check failure must not repaint the Runtime rows
+    -- themselves, only the overall headline (see MIXED-state tests).
+    local presentation = deriveLinuxFinalPresentation(finalSuccess, nil, verdict)
+    local runtimeKind
+    if presentation.runtimeState == "ok" then
+        runtimeKind = "status_ok"
+    elseif presentation.runtimeState == "not_proven" then
+        runtimeKind = "note"
+    else
+        runtimeKind = "status_fail"
+    end
+
+    rows[#rows + 1] = { label = "Python", value = pythonPath, kind = "python_path" }
+    rows[#rows + 1] = { label = "FFmpeg", value = ffmpegPath, kind = "ffmpeg_path" }
+    if profile ~= "" then
+        rows[#rows + 1] = { label = "Profile", value = profile, kind = "muted" }
+    end
+    if backend ~= "" then
+        rows[#rows + 1] = { label = "Backend", value = backend, kind = runtimeKind }
+    end
+    if not (verdict and verdict.isCheckOnly) and trim(state.STATUS_REASON or "") ~= "" then
+        rows[#rows + 1] = { label = "Reason", value = prettySetupReason(state.STATUS_REASON), kind = "muted", maxLines = 2 }
+    end
+    -- A Check-only current failure must be visible here too, not only in
+    -- Copy Summary (buildCheckOnlyFinalMessage) -- otherwise the visible
+    -- window can show all-[not colored red]-looking rows while the concrete
+    -- current reason only exists in the copyable text.
+    if verdict and verdict.isCheckOnly and not verifiedRuntimeOk then
+        local reasonText = formatCheckErrors(verdict.adjustedErrors)
+        if reasonText ~= "" and reasonText ~= "none" then
+            -- A not-proven-only reason (the Torch probe itself could not
+            -- complete, nothing was actually found broken) must not render
+            -- with the same red "status_fail" kind as a genuine current
+            -- failure -- that would visually claim a failure that was never
+            -- established. Same runtimeKind as the Backend row above, so the
+            -- two never disagree.
+            rows[#rows + 1] = { label = "Reason", value = reasonText, kind = runtimeKind, maxLines = 3 }
+        end
+    end
+    if backendReason ~= "" then
+        rows[#rows + 1] = { label = "Backend reason", value = backendReason, kind = "muted", maxLines = 2 }
+    end
+    if backendNote ~= "" then
+        rows[#rows + 1] = { label = "Note", value = backendNote, kind = "note", maxLines = 2 }
+    end
+    if deviceNames ~= "" then
+        rows[#rows + 1] = { label = "Devices", value = deviceNames, kind = "muted", maxLines = 1 }
+    end
+    rows[#rows + 1] = { label = "Capabilities", value = tostring((runtime and runtime.runtimeState or "") .. PATH_SEP .. "capabilities.env"), kind = "cap_path", maxLines = 1 }
+    rows[#rows + 1] = { label = "Log", value = tostring(logFile or ""), kind = "log_path", maxLines = 1 }
+    if verdict and verdict.isCheckOnly and verdict.staleProvenance and #verdict.staleProvenance > 0 then
+        rows[#rows + 1] = { label = "Historical", value = table.concat(verdict.staleProvenance, " | "), kind = "muted", maxLines = 3 }
+    end
+    return rows
+end
+
+-- Finding 3 (2.3.1.1 adversarial review): shared with labelHistoricalCheckOnlyLogLines
+-- below so drawLinuxLogPanel can reliably detect and peel this exact marker
+-- line off the scrollable buffer. Declared as a global function (not a
+-- top-level local) for the same headless-testability reason as
+-- labelHistoricalCheckOnlyLogLines/linuxLogPanelDefaultScrollToTop, and to
+-- avoid spending another slot of this file's 200-local-per-scope budget.
+function historicalCheckOnlyLogMarkerText()
+    return "--- Previous bootstrap/repair log (historical; not from this Check) ---"
+end
+
+-- Pure split, headlessly testable: if logLines[1] is the historical-provenance
+-- marker, peel it off and return it separately from the remaining body lines;
+-- otherwise return no banner and the original lines untouched. This lets the
+-- marker be rendered as a fixed, always-visible banner instead of living
+-- inside the scrollable console body, so the console can safely default to
+-- showing its actual current end-lines (bottom) without ever scrolling the
+-- provenance notice out of view.
+function splitHistoricalLogBanner(logLines)
+    if not logLines or logLines[1] ~= historicalCheckOnlyLogMarkerText() then
+        return nil, logLines or {}
+    end
+    local body = {}
+    for i = 2, #logLines do
+        body[#body + 1] = logLines[i]
+    end
+    return logLines[1], body
+end
+
+local function drawLinuxLogPanel(logX, logY, logW, logH, logLines, footerText)
+    drawLinuxPanel(logX, logY, logW, logH, { 0.06, 0.06, 0.07, 1 }, { 0.22, 0.22, 0.24, 1 })
+
+    local logHeaderY = logY + 12
+    gfx.setfont(1, "Arial Bold", linuxFontSize(14))
+    gfx.set(1, 1, 1, 1)
+    gfx.x = logX + 14
+    gfx.y = logHeaderY
+    gfx.drawstr("Console output")
+
+    local logInnerPad = 14
+    local scrollbarW = 24
+    local logBodyY = logHeaderY + 22
+    local footerH = 28
+    local wrapWidth = linuxWrapWidth(132)
+
+    local bannerText, bodyLogLines = splitHistoricalLogBanner(logLines)
+    if bannerText then
+        local bannerLineH = linuxLineHeight(11)
+        gfx.setfont(1, "Arial Bold", linuxFontSize(11))
+        gfx.set(0.95, 0.78, 0.30, 1)
+        local by = logBodyY
+        for _, bl in ipairs(wrapLine(bannerText, wrapWidth)) do
+            gfx.x = logX + logInnerPad
+            gfx.y = by
+            gfx.drawstr(bl)
+            by = by + bannerLineH
+        end
+        gfx.set(0.30, 0.30, 0.33, 1)
+        gfx.line(logX + 1, by, logX + logW - 2, by)
+        gfx.set(1, 1, 1, 1)
+        logBodyY = by + 6
+    end
+
+    local availableBodyH = logH - (logBodyY - logY) - footerH - logInnerPad
+    local logBodyH = math.max(80, availableBodyH)
+    local logTextX = logX + logInnerPad
+    local logTextY = logBodyY
+    local logTextW = math.max(120, logW - (logInnerPad * 2) - scrollbarW - 8)
+    local logLineH = linuxLineHeight(14)
+    local displayLines = buildLinuxLogDisplayLines(bodyLogLines, wrapWidth)
+    local visibleLines = math.max(1, math.floor(logBodyH / logLineH))
+    local totalLines = #displayLines
+    syncLinuxLogScroll(displayLines, visibleLines)
+    local startIdx = math.max(1, totalLines - visibleLines - (LINUX_SETUP.logScroll or 0) + 1)
+    local endIdx = math.min(totalLines, startIdx + visibleLines - 1)
+
+    LINUX_SETUP.logRect = { x = logTextX, y = logTextY, w = logTextW, h = logBodyH }
+    LINUX_SETUP.scrollbarRect = { x = logX + logW - logInnerPad - scrollbarW, y = logBodyY, w = scrollbarW, h = logBodyH }
+    LINUX_SETUP.visibleLogLines = visibleLines
+    LINUX_SETUP.totalLogLines = totalLines
+
+    gfx.setfont(1, "Courier New", linuxFontSize(12))
+    local drawY = logTextY
+    for i = startIdx, endIdx do
+        local item = displayLines[i]
+        setLinuxLogLineColor(item and item.source or "")
+        gfx.x = logTextX
+        gfx.y = drawY
+        gfx.drawstr(item and item.text or "")
+        drawY = drawY + logLineH
+    end
+
+    drawLinuxScrollbar(LINUX_SETUP.scrollbarRect, totalLines, visibleLines)
+    local footerY = logY + logH - footerH
+    gfx.set(0.30, 0.30, 0.33, 1)
+    gfx.line(logX + 1, footerY - 1, logX + logW - 2, footerY - 1)
+    gfx.set(0.11, 0.11, 0.12, 1)
+    gfx.rect(logX + 1, footerY, logW - 2, footerH, 1)
+    gfx.set(0.24, 0.24, 0.26, 1)
+    gfx.rect(logX + 1, footerY, logW - 2, footerH, 0)
+    gfx.set(0.70, 0.70, 0.72, 1)
+    gfx.setfont(1, "Arial", linuxFontSize(11))
+    gfx.x = logX + 14
+    gfx.y = footerY + math.max(4, math.floor((footerH - linuxFontSize(11)) / 2) - 1)
+    gfx.drawstr(footerText or "Console wheel scrolls. Wheel outside console zooms text. Use +/- or 0 for text size.")
+    gfx.set(1, 1, 1, 1)
+end
+
+local function drawIntroActionButton(label, x, y, w, h, accent, hovered, primary)
+    local fill = primary and { accent[1], accent[2], accent[3], hovered and 0.95 or 0.82 } or { 0.16, 0.16, 0.18, hovered and 1 or 0.92 }
+    local border = primary and { accent[1], accent[2], accent[3], 1 } or { 0.34, 0.34, 0.38, 1 }
+    gfx.set(fill[1], fill[2], fill[3], fill[4])
+    gfx.rect(x, y, w, h, 1)
+    gfx.set(border[1], border[2], border[3], border[4])
+    gfx.rect(x, y, w, h, 0)
+    gfx.set(1, 1, 1, 1)
+    gfx.setfont(1, primary and "Arial Bold" or "Arial", linuxFontSize(13))
+    local tw = gfx.measurestr(label)
+    gfx.x = x + math.floor((w - tw) / 2)
+    gfx.y = y + math.max(4, math.floor((h - linuxFontSize(13)) / 2) - 1)
+    gfx.drawstr(label)
+end
+
+local function showStyledIntroDialog(runtime)
+    local runtimeBase = tostring(runtime and runtime.base or "")
+    local intro =
+        "Run this setup once in REAPER before using STEMwerk.lua.\n\n"
+        .. "STEMwerk will check and repair components if needed:\n\n"
+        .. "- Python runtime\n"
+        .. "- FFmpeg\n"
+        .. "- STEMwerk venv in:\n  " .. runtimeBase .. "\n\n"
+        .. "Continue?"
+    return msgBox("STEMwerk Setup", intro, 4) == 6
+end
+
+buildLinuxLogDisplayLines = function(logLines, wrapWidth)
+    local out = {}
+    logLines = logLines or {}
+    for sourceIndex, line in ipairs(logLines) do
+        local wrapped = wrapLine(line, wrapWidth, true)
+        for segmentIndex, segment in ipairs(wrapped) do
+            local before, after = {}, {}
+            for distance = 1, 4 do
+                before[distance] = logLines[sourceIndex - distance]
+                after[distance] = logLines[sourceIndex + distance]
+            end
+            out[#out + 1] = {
+                text = segment.text,
+                source = line,
+                sourceIndex = sourceIndex,
+                segmentIndex = segmentIndex,
+                segmentCount = #wrapped,
+                charStart = segment.charStart,
+                charEnd = segment.charEnd,
+                sourceBefore = before,
+                sourceAfter = after,
+            }
+        end
+    end
+    return out
+end
+
+if STEMWERK_SETUP_HEADLESS_TEST and type(STEMWERK_SETUP_TEST_HOOKS) == "table" then
+    STEMWERK_SETUP_TEST_HOOKS.buildLinuxLogDisplayLines = buildLinuxLogDisplayLines
+end
+
+local function copyLogContext(values)
+    local copy = {}
+    for i = 1, 4 do copy[i] = values and values[i] or nil end
+    return copy
+end
+
+local function captureLinuxLogAnchor(displayLines, displayIndex)
+    local item = displayLines and displayLines[displayIndex]
+    if not item then return nil end
+    local occurrence, reverseOccurrence = 0, 0
+    for _, candidate in ipairs(displayLines) do
+        if candidate.segmentIndex == 1 and candidate.source == item.source then
+            if candidate.sourceIndex <= item.sourceIndex then occurrence = occurrence + 1 end
+            if candidate.sourceIndex >= item.sourceIndex then reverseOccurrence = reverseOccurrence + 1 end
+        end
+    end
+    return {
+        source = item.source,
+        charStart = item.charStart or 1,
+        occurrence = occurrence,
+        reverseOccurrence = reverseOccurrence,
+        sourceBefore = copyLogContext(item.sourceBefore),
+        sourceAfter = copyLogContext(item.sourceAfter),
+    }
+end
+
+local function findLinuxLogAnchor(displayLines, anchor)
+    if not anchor then return nil end
+    local candidates = {}
+    local occurrence = 0
+    for index, item in ipairs(displayLines or {}) do
+        if item.segmentIndex == 1 and item.source == anchor.source then
+            occurrence = occurrence + 1
+            candidates[#candidates + 1] = { index = index, item = item, occurrence = occurrence }
+        end
+    end
+    local totalMatches = #candidates
+    local best, bestScore
+    for _, candidate in ipairs(candidates) do
+        local score = 0
+        for distance = 1, 4 do
+            local weight = 5 - distance
+            if anchor.sourceBefore[distance] ~= nil
+                and anchor.sourceBefore[distance] == candidate.item.sourceBefore[distance] then
+                score = score + weight
+            end
+            if anchor.sourceAfter[distance] ~= nil
+                and anchor.sourceAfter[distance] == candidate.item.sourceAfter[distance] then
+                score = score + weight
+            end
+        end
+        if candidate.occurrence == anchor.occurrence then score = score + 1 end
+        if (totalMatches - candidate.occurrence + 1) == anchor.reverseOccurrence then score = score + 1 end
+        if bestScore == nil or score > bestScore then
+            best, bestScore = candidate, score
+        end
+    end
+    if not best then return nil end
+
+    local nearestIndex, nearestDistance
+    for index, item in ipairs(displayLines) do
+        if item.sourceIndex == best.item.sourceIndex then
+            if anchor.charStart >= (item.charStart or 1) and anchor.charStart <= (item.charEnd or 0) then
+                return index
+            end
+            local distance = math.abs((item.charStart or 1) - anchor.charStart)
+            if nearestDistance == nil or distance < nearestDistance then
+                nearestIndex, nearestDistance = index, distance
+            end
+        end
+    end
+    return nearestIndex
+end
+
+-- The first visible source line and wrapped character position are the
+-- stable anchor; numeric distance-from-bottom is only the scrollbar value.
+function syncLinuxLogScroll(displayLines, visibleLines, target)
+    target = target or LINUX_SETUP
+    if not target then return 0 end
+    local totalLines = #(displayLines or {})
+    local maxScroll = math.max(0, totalLines - visibleLines)
+    if target.followTail then
+        target.logScroll = 0
+        target.logAnchor = nil
+    elseif target.logAnchor then
+        local anchorIndex = findLinuxLogAnchor(displayLines, target.logAnchor)
+        if anchorIndex then
+            target.logScroll = totalLines - visibleLines - anchorIndex + 1
+        else
+            target.logScroll = maxScroll
+        end
+    end
+    target.logScroll = clamp(target.logScroll or 0, 0, maxScroll)
+    target.lastDisplayLines = displayLines
+    target.lastVisibleLines = visibleLines
+    if not target.followTail then
+        local firstVisible = math.max(1, totalLines - visibleLines - target.logScroll + 1)
+        target.logAnchor = captureLinuxLogAnchor(displayLines, firstVisible)
+    end
+    return maxScroll
+end
+
+-- Finding 5 (2.3.1.1 first adversarial review): the single shared helper for
+-- every manual scroll-position mutation -- wheel, scrollbar drag, and
+-- keyboard all route through this, so followTail can never drift out of
+-- sync with a site that moves the scroll position by hand. A deliberate
+-- scroll away from the bottom stops auto-following new log output (see
+-- linuxSetupTick's followTail check); landing back at (or very near) the
+-- Global (not local) and target-parameterized for the same headless-
+-- testability reason as syncLinuxLogScroll above.
+function setLinuxLogScrollManual(newScroll, totalLines, visibleLines, target)
+    target = target or LINUX_SETUP
+    if not target then return end
+    local maxScroll = math.max(0, totalLines - visibleLines)
+    target.logScroll = clamp(newScroll, 0, maxScroll)
+    target.followTail = target.logScroll <= 2
+    if target.followTail then
+        target.logAnchor = nil
+    elseif target.lastDisplayLines and #target.lastDisplayLines == totalLines then
+        local firstVisible = math.max(1, totalLines - visibleLines - target.logScroll + 1)
+        target.logAnchor = captureLinuxLogAnchor(target.lastDisplayLines, firstVisible)
+    else
+        target.logAnchor = nil
+    end
+end
+
+function adjustLinuxLogScroll(delta, totalLines, visibleLines, target)
+    target = target or LINUX_SETUP
+    if not target then return end
+    setLinuxLogScrollManual((target.logScroll or 0) + delta, totalLines, visibleLines, target)
+end
+
+drawLinuxScrollbar = function(rect, totalLines, visibleLines)
+    if not rect then return end
+    local x, y, w, h = rect.x, rect.y, rect.w, rect.h
+    gfx.set(0.10, 0.10, 0.10, 1)
+    gfx.rect(x, y, w, h, 1)
+    gfx.set(0.35, 0.35, 0.35, 1)
+    gfx.rect(x, y, w, h, 0)
+
+    if totalLines <= 0 or visibleLines >= totalLines then
+        gfx.set(0.22, 0.22, 0.22, 1)
+        gfx.rect(x + 2, y + 2, w - 4, h - 4, 1)
+        return
+    end
+
+    local maxScroll = math.max(1, totalLines - visibleLines)
+    local thumbH = math.max(20, math.floor((visibleLines / totalLines) * h))
+    local travel = math.max(1, h - thumbH)
+    local scrollRatio = (LINUX_SETUP and LINUX_SETUP.logScroll or 0) / maxScroll
+    local thumbY = y + math.floor((1 - scrollRatio) * travel)
+    gfx.set(0.34, 0.34, 0.34, 1)
+    gfx.rect(x + 2, thumbY + 2, w - 4, math.max(8, thumbH - 4), 1)
+end
+
+local function defaultSetupStepTotal()
+    return isIntelMacDksUnsupported() and 4 or 5
+end
+
+local function linuxCurrentStep(state)
+    local idx = tonumber(trim(state.STEP_INDEX or ""))
+    local total = tonumber(trim(state.STEP_TOTAL or ""))
+    if not total or total < 1 then
+        total = defaultSetupStepTotal()
+    end
+    if idx and idx >= 1 and idx <= total then
+        if LINUX_SETUP and LINUX_SETUP.lastStepIndex and idx < LINUX_SETUP.lastStepIndex then
+            return LINUX_SETUP.lastStepIndex
+        end
+        if LINUX_SETUP then
+            LINUX_SETUP.lastStepIndex = idx
+        end
+        return idx
+    end
+    if trim(state.STATUS or "") == "ok" then
+        if LINUX_SETUP then
+            LINUX_SETUP.lastStepIndex = total
+        end
+        return total
+    end
+    if LINUX_SETUP and LINUX_SETUP.lastStepIndex and LINUX_SETUP.lastStepIndex >= 1 then
+        return LINUX_SETUP.lastStepIndex
+    end
+    return 1
+end
+
+local function linuxActiveStepFill(state, logLines)
+    if trim(state.STATUS or "") == "ok" then
+        if LINUX_SETUP then
+            LINUX_SETUP.stepFillByIndex = LINUX_SETUP.stepFillByIndex or {}
+            LINUX_SETUP.stepFillByIndex[4] = 1
+        end
+        return 1
+    end
+    local stepIndex = linuxCurrentStep(state)
+    local stepFillByIndex = nil
+    local cachedFill = 0.08
+    if LINUX_SETUP then
+        LINUX_SETUP.stepFillByIndex = LINUX_SETUP.stepFillByIndex or {}
+        stepFillByIndex = LINUX_SETUP.stepFillByIndex
+        cachedFill = tonumber(stepFillByIndex[stepIndex] or 0.08) or 0.08
+        for s = 1, stepIndex - 1 do
+            stepFillByIndex[s] = 1
+        end
+    end
+    for i = #logLines, 1, -1 do
+        local line = tostring(logLines[i] or "")
+        local pct = tonumber(line:match("(%d+)%%"))
+        if pct and pct >= 0 and pct <= 100 then
+            local fill = math.max(cachedFill, clamp(pct / 100, 0.08, 1.0))
+            if stepFillByIndex then
+                stepFillByIndex[stepIndex] = fill
+            end
+            return fill
+        end
+        local current, total = line:match("([%d%.]+)%s*/%s*([%d%.]+)%s*GB")
+        current = tonumber(current)
+        total = tonumber(total)
+        if current and total and total > 0 then
+            local fill = math.max(cachedFill, clamp(current / total, 0.08, 1.0))
+            if stepFillByIndex then
+                stepFillByIndex[stepIndex] = fill
+            end
+            return fill
+        end
+    end
+    local creepFill = clamp(cachedFill + 0.006, 0.08, 0.92)
+    if stepFillByIndex then
+        stepFillByIndex[stepIndex] = creepFill
+    end
+    return creepFill
+end
+
+local function linuxProgressPercent(state, logLines)
+    if trim(state.STATUS or "") == "ok" then
+        if LINUX_SETUP then
+            LINUX_SETUP.lastProgressPct = 100
+        end
+        return 100, 1
+    end
+    local idx = linuxCurrentStep(state)
+    local activeFill = linuxActiveStepFill(state, logLines or {})
+    local total = tonumber(trim(state.STEP_TOTAL or ""))
+    if not total or total < 1 then
+        total = defaultSetupStepTotal()
+    end
+    local segment = 100 / total
+    local completed = (idx - 1) * segment
+    local pct = completed + (activeFill * segment)
+    if LINUX_SETUP then
+        local prev = tonumber(LINUX_SETUP.lastProgressPct or 0) or 0
+        pct = math.max(prev, pct)
+        LINUX_SETUP.lastProgressPct = pct
+    end
+    return math.floor(pct + 0.5), activeFill
+end
+
+local function linuxStageColor(stepIndex)
+    local colors = {
+        { 255, 100, 100 },
+        { 100, 200, 255 },
+        { 150, 100, 255 },
+        { 100, 255, 100 },
+        { 255, 196, 80 },
+    }
+    local c = colors[tonumber(stepIndex or 0) or 0] or colors[4]
+    return c[1] / 255, c[2] / 255, c[3] / 255
+end
+
+local function setupUiLabel()
+    return setupPlatformLabel()
+end
+
+function setupThemeColor(key, fallback)
+    local colors = ACTIVE_THEME and ACTIVE_THEME.colors or nil
+    local value = colors and colors[key]
+    if type(value) == "table" then
+        return value
+    end
+    return fallback
+end
+
+function setupText(key, fallback)
+    local value = T and T(key)
+    local keyText = tostring(key or "")
+    local humanized = keyText:gsub("_", " ")
+    if value ~= nil then
+        value = tostring(value)
+        if value ~= "" and value ~= keyText and value ~= humanized then
+            return value
+        end
+    end
+    return tostring(fallback or keyText)
+end
+
+function setupChoiceLabel(choiceId)
+    local key = ({
+        ["verify"] = "setup_choice_verify_label",
+        ["repair"] = "setup_choice_repair_label",
+        ["rebuild-venv"] = "setup_choice_rebuild_venv_label",
+        ["support-bundle"] = "setup_choice_support_bundle_label",
+        ["open-logs"] = "setup_choice_open_logs_label",
+        ["open-runtime"] = "setup_choice_open_runtime_label",
+        ["drumsep-runtime"] = "setup_choice_drumsep_runtime_label",
+        ["drumsep-rocm-runtime"] = "setup_choice_drumsep_rocm_runtime_label",
+        ["drumsep-cuda-runtime"] = "setup_choice_drumsep_cuda_runtime_label",
+        ["drumsep-directml-runtime"] = "setup_choice_drumsep_directml_runtime_label",
+        ["delete-models"] = "setup_choice_delete_models_label",
+        ["delete-runtime"] = "setup_choice_delete_runtime_label",
+        ["cancel"] = "setup_choice_cancel_label",
+    })[tostring(choiceId or "")]
+    return key and setupText(key, tostring(choiceId or "")) or tostring(choiceId or "")
+end
+
+function setupChoiceSubtitle(choiceId)
+    local key = ({
+        ["verify"] = "setup_choice_verify_sub",
+        ["repair"] = "setup_choice_repair_sub",
+        ["rebuild-venv"] = "setup_choice_rebuild_venv_sub",
+        ["support-bundle"] = "setup_choice_support_bundle_sub",
+        ["open-logs"] = "setup_choice_open_logs_sub",
+        ["open-runtime"] = "setup_choice_open_runtime_sub",
+        ["drumsep-runtime"] = "setup_choice_drumsep_runtime_sub",
+        ["drumsep-rocm-runtime"] = "setup_choice_drumsep_rocm_runtime_sub",
+        ["drumsep-cuda-runtime"] = "setup_choice_drumsep_cuda_runtime_sub",
+        ["drumsep-directml-runtime"] = "setup_choice_drumsep_directml_runtime_sub",
+        ["delete-models"] = "setup_choice_delete_models_sub",
+        ["delete-runtime"] = "setup_choice_delete_runtime_sub",
+        ["cancel"] = "setup_choice_cancel_sub",
+    })[tostring(choiceId or "")]
+    return key and setupText(key, "") or ""
+end
+
+function setupSummaryLabel(choiceId, fallback)
+    local key = ({
+        ["verify"] = "setup_summary_check_only",
+        ["repair"] = "setup_summary_repair",
+        ["rebuild-venv"] = "setup_summary_rebuild_venv",
+        ["support-bundle"] = "setup_summary_save_bundle",
+        ["open-logs"] = "setup_summary_open_logs",
+        ["open-runtime"] = "setup_summary_open_runtime",
+        ["drumsep-runtime"] = "setup_summary_drumkit_cpu",
+        ["drumsep-rocm-runtime"] = "setup_summary_drumkit_rocm",
+        ["drumsep-cuda-runtime"] = "setup_summary_drumkit_cuda",
+        ["drumsep-directml-runtime"] = "setup_summary_drumkit_dml",
+        ["delete-models"] = "setup_summary_delete_models",
+        ["delete-runtime"] = "setup_summary_delete_runtime",
+        ["cancel"] = "setup_summary_cancel",
+    })[tostring(choiceId or "")]
+    return key and setupText(key, fallback or tostring(choiceId or "")) or tostring(fallback or choiceId or "")
+end
+
+function refreshSetupMenuChoiceLabels(menu)
+    for _, choice in ipairs((menu and menu.choices) or {}) do
+        -- Linux only (choice.linuxGpuCapability is nil everywhere else,
+        -- including macOS, which keeps the unchanged generic label below):
+        -- describe the actually-detected route instead of a generic name.
+        -- "unknown" (not yet probed) falls through to the same neutral
+        -- generic label as macOS -- never claim a backend without evidence.
+        if choice.id == "drumsep-runtime" and choice.linuxGpuCapability == "cpu" then
+            choice.label = setupText("setup_choice_drumsep_runtime_cpu_label", "Drum Kit Split CPU runtime")
+            choice.sub = setupText("setup_choice_drumsep_runtime_cpu_sub", "Install/repair optional Drum Kit runtime (CPU)")
+        elseif choice.id == "drumsep-runtime" and choice.linuxGpuCapability == "cuda" then
+            choice.label = setupText("setup_choice_drumsep_runtime_cuda_label", "Drum Kit Split CUDA GPU runtime")
+            choice.sub = setupText("setup_choice_drumsep_runtime_cuda_sub", "Install/repair optional Drum Kit runtime (NVIDIA CUDA GPU)")
+        else
+            choice.label = setupChoiceLabel(choice.id)
+            choice.sub = setupChoiceSubtitle(choice.id)
+        end
+    end
+end
+
+-- Global (not local) and pure/side-effect-free so the exact step labels,
+-- colors, and which steps may ever render as active/completed are
+-- independently, headlessly testable -- same rationale as
+-- buildSetupMenuChoices above. Intel macOS has no Drum Kit runtime phase, so
+-- its legend has four rows. Apple Silicon and Linux retain the five-step DKS
+-- capable presentation.
+function linuxStepLegendModel(intelMacUnsupported)
+    intelMacUnsupported = intelMacUnsupported and true or false
+    local labels = {
+        "1. Runtime",
+        "2. Python + venv",
+        "3. STEMwerk runtime",
+        "4. FFmpeg",
+        "5. Drum Kit runtime",
+    }
+    local colors = {
+        { 255, 100, 100 },
+        { 100, 200, 255 },
+        { 150, 100, 255 },
+        { 100, 255, 100 },
+        { 255, 196, 80 },
+    }
+    local forceNeutral = { false, false, false, false, false }
+    if intelMacUnsupported then
+        labels[5] = nil
+        colors[5] = nil
+        forceNeutral[5] = nil
+    end
+    return labels, colors, forceNeutral
+end
+
+local function drawLinuxStepLegend(x, y, w, state, logLines, runtimeColor)
+    local labels, colors, forceNeutral = linuxStepLegendModel(isIntelMacDksUnsupported())
+    -- Step 1 ("Runtime") is the only step with a resolved pass/fail/not_proven
+    -- state once a Check-only final result exists (deriveLinuxFinalPresentation).
+    -- Unlike steps 2-5 (pure setup progress), it must never render the fixed
+    -- palette's failure red for a not_proven runtime. runtimeColor (0-1 floats,
+    -- e.g. from linuxValueColor(presentation.runtimeKind)) is only passed by the
+    -- FINAL window; the in-progress view (linuxDrawStatus) omits it and keeps the
+    -- pure progress palette, since ok/failed/not_proven isn't resolved yet there.
+    if runtimeColor then
+        colors[1] = { runtimeColor[1] * 255, runtimeColor[2] * 255, runtimeColor[3] * 255 }
+    end
+    local total = tonumber(trim(state.STEP_TOTAL or ""))
+    if not total or total < 1 then
+        total = defaultSetupStepTotal()
+    end
+    local currentStep = linuxCurrentStep(state)
+    local done = trim(state.STATUS or "") == "ok"
+    local gap = 14
+    local colW = math.floor((w - gap * (total - 1)) / total)
+    local trackH = math.max(10, linuxLineHeight(10))
+
+    for i = 1, total do
+        local colX = x + ((i - 1) * (colW + gap))
+        local c = colors[i]
+        local isCompleted = (not forceNeutral[i]) and (done or i < currentStep)
+        local isActive = (not forceNeutral[i]) and (not done) and i == currentStep
+        if isCompleted or isActive then
+            gfx.set(c[1] / 255, c[2] / 255, c[3] / 255, 1)
+            gfx.setfont(1, "Arial Bold", linuxFontSize(13))
+        else
+            gfx.set(0.42, 0.42, 0.42, 1)
+            gfx.setfont(1, "Arial", linuxFontSize(13))
+        end
+        gfx.x = colX
+        gfx.y = y
+        gfx.drawstr(labels[i])
+
+        local trackY = y + linuxLineHeight(20)
+        gfx.set(0.20, 0.20, 0.22, 1)
+        gfx.rect(colX, trackY, colW, trackH, 1)
+        if isCompleted then
+            gfx.set(c[1] / 255, c[2] / 255, c[3] / 255, 1)
+            gfx.rect(colX, trackY, colW, trackH, 1)
+            gfx.set(c[1] / 255, c[2] / 255, c[3] / 255, 1)
+            gfx.rect(colX, trackY, colW, trackH, 0)
+        elseif isActive then
+            gfx.set(0.20, 0.20, 0.22, 1)
+            gfx.rect(colX, trackY, colW, trackH, 1)
+            gfx.set(c[1] / 255, c[2] / 255, c[3] / 255, 1)
+            gfx.rect(colX, trackY, colW, trackH, 0)
+        else
+            gfx.set(0.34, 0.34, 0.36, 1)
+            gfx.rect(colX, trackY, colW, trackH, 0)
+        end
+    end
+end
+
+function linuxDrawStatus(state, logLines, pidAlive, pid)
+    local uiState = normalizeLinuxUiState(state, pidAlive)
+    local lastLogLine = extractLastLogLine(logLines or {})
+    local w, h = gfx.w, gfx.h
+    gfx.set(0.03, 0.03, 0.04, 1)
+    gfx.rect(0, 0, w, h, 1)
+    gfx.set(0.97, 0.55, 0.05, 1)
+    gfx.rect(0, 0, w, math.max(8, linuxLineHeight(8)), 1)
+
+    local outerPad = 18
+    local gap = 16
+    local infoX = outerPad
+    local infoY = 22
+    local infoW = w - (outerPad * 2)
+    local infoIntroLines = {
+        "Setup is running. Keep this window open.",
+        "Progress and logs update in real time.",
+    }
+    local infoRows = buildLinuxStatusRows(uiState, pidAlive, pid, lastLogLine)
+    local leftRows, rightRows = splitLinuxInfoRows(infoRows, {
+        "Phase", "Status", "Step", "Profile", "Backend", "Python", "FFmpeg"
+    })
+    local infoColGap = math.max(10, linuxLineHeight(10))
+    local infoContentW = infoW - 28
+    local infoColW = math.floor((infoContentW - infoColGap) / 2)
+    local leftWrap = linuxInfoWrapCharsForColumn(infoColW)
+    local rightWrap = linuxInfoWrapCharsForColumn(infoColW)
+    local infoHeaderH = linuxLineHeight(24)
+    local infoBodyLineH = linuxLineHeight(18)
+    local infoRowGap = linuxLineHeight(3)
+    local infoRowsLeftH = (measureLinuxInfoRows(leftRows, leftWrap) * infoBodyLineH) + (#leftRows * infoRowGap)
+    local infoRowsRightH = (measureLinuxInfoRows(rightRows, rightWrap) * infoBodyLineH) + (#rightRows * infoRowGap)
+    local infoRowsH = math.max(infoRowsLeftH, infoRowsRightH)
+    local progressH = math.max(18, linuxLineHeight(18))
+    local legendGap = linuxLineHeight(14)
+    local contentBottomY = (infoY + 14) + linuxLineHeight(28) + linuxLineHeight(22) + (#infoIntroLines * infoBodyLineH) + linuxLineHeight(6) + infoRowsH
+    local legendY = contentBottomY + legendGap
+    local progressY = legendY + linuxLineHeight(36)
+    local infoH = (progressY + progressH + 14) - infoY
+    local logX = outerPad
+    local logY = infoY + infoH + gap
+    local logW = infoW
+    local logH = math.max(160, h - logY - outerPad)
+
+    drawLinuxPanel(infoX, infoY, infoW, infoH, { 0.08, 0.08, 0.09, 1 }, { 0.26, 0.26, 0.28, 1 })
+
+    local y = infoY + 14
+    drawStemwerkInline(infoX + 14, y, linuxFontSize(22), "", "werk Setup [" .. setupUiLabel() .. "]")
+    y = y + linuxLineHeight(28)
+
+    gfx.setfont(1, "Arial Bold", linuxFontSize(14))
+    gfx.set(1, 1, 1, 1)
+    gfx.x = infoX + 14
+    gfx.y = y
+    gfx.drawstr("Installing")
+    y = y + linuxLineHeight(22)
+
+    gfx.setfont(1, "Arial", linuxFontSize(13))
+    gfx.set(0.82, 0.85, 0.90, 1)
+    for _, line in ipairs(infoIntroLines) do
+        gfx.x = infoX + 14
+        gfx.y = y
+        gfx.drawstr(line)
+        y = y + infoBodyLineH
+    end
+
+    y = y + linuxLineHeight(6)
+    local rowTopY = y
+    drawLinuxInfoRows(infoX + 14, rowTopY, infoColW, leftRows, leftWrap, infoRowGap, false)
+    drawLinuxInfoRows(infoX + 14 + infoColW + infoColGap, rowTopY, infoColW, rightRows, rightWrap, infoRowGap, false)
+
+    drawLinuxStepLegend(infoX + 14, legendY, infoW - 28, uiState, logLines)
+
+    local progressX = infoX + 14
+    local progressW = infoW - 28
+    local progressPct = linuxProgressPercent(uiState, logLines)
+    local pr, pg, pb = linuxStageColor(linuxCurrentStep(uiState))
+    gfx.set(0.18, 0.18, 0.19, 1)
+    gfx.rect(progressX, progressY, progressW, progressH, 1)
+    gfx.set(0.32, 0.32, 0.34, 1)
+    gfx.rect(progressX, progressY, progressW, progressH, 0)
+    gfx.set(pr, pg, pb, 1)
+    gfx.rect(progressX, progressY, math.floor(progressW * (progressPct / 100)), progressH, 1)
+    drawLinuxLogPanel(logX, logY, logW, logH, logLines, "Console wheel scrolls. Ctrl+wheel outside console zooms text. Use +/- or 0 for text size.")
+end
+
+-- Windows also reaches this shared final window (finalizeWindowsVerify ->
+-- showDeferredFinalWindow), but Windows repair is owned by the external
+-- installer, so in-REAPER Repair/Rebuild venv are offered on Linux/macOS only.
+function linuxFinalOffersInReaperRepair()
+    return OS ~= "Windows"
+end
+
+function linuxDrawFinal(finalLines, finalSuccess, state, logLines, pid)
+    local w, h = gfx.w, gfx.h
+    gfx.set(0.03, 0.03, 0.04, 1)
+    gfx.rect(0, 0, w, h, 1)
+    gfx.set(0.97, 0.55, 0.05, 1)
+    gfx.rect(0, 0, w, math.max(8, linuxLineHeight(8)), 1)
+
+    local outerPad = 18
+    local gap = 16
+    local infoX = outerPad
+    local infoY = 22
+    local infoW = w - (outerPad * 2)
+    local btnGap = 12
+    local actionH = linuxLineHeight(104)
+    local minActionH = linuxLineHeight(84)
+    local minLogH = math.max(96, linuxLineHeight(92))
+    local capState = parseStateFile((LINUX_SETUP and LINUX_SETUP.capFile) or "")
+    local checkVerdict = LINUX_SETUP and LINUX_SETUP.checkVerdict
+    -- Single source of truth for how this window presents ok/failed/
+    -- not_proven -- see deriveLinuxFinalPresentation. linuxDrawFinal (gfx-only,
+    -- not headlessly testable) must only ever RENDER this mapping's fields,
+    -- never recompute its own binary success/failure logic.
+    local presentation = deriveLinuxFinalPresentation(finalSuccess, checkVerdict and checkVerdict.allBasicChecksOk, checkVerdict)
+    local infoRows = buildLinuxFinalRows(state or {}, capState, LINUX_SETUP and LINUX_SETUP.runtime, LINUX_SETUP and LINUX_SETUP.logFile, finalSuccess, checkVerdict)
+    local leftRows, rightRows = splitLinuxInfoRows(infoRows, {
+        "Python", "FFmpeg", "Profile", "Backend"
+    })
+    local infoColGap = math.max(10, linuxLineHeight(10))
+    local infoContentW = infoW - 28
+    local infoColW = math.floor((infoContentW - infoColGap) / 2)
+    local leftWrap = linuxInfoWrapCharsForColumn(infoColW)
+    local rightWrap = linuxInfoWrapCharsForColumn(infoColW)
+    local infoLineH = linuxLineHeight(18)
+    local infoRowGap = linuxLineHeight(2)
+    local infoRowsLeftH = (measureLinuxInfoRows(leftRows, leftWrap) * infoLineH) + (#leftRows * infoRowGap)
+    local infoRowsRightH = (measureLinuxInfoRows(rightRows, rightWrap) * infoLineH) + (#rightRows * infoRowGap)
+    local infoRowsH = math.max(infoRowsLeftH, infoRowsRightH)
+    local progressH = math.max(18, linuxLineHeight(18))
+    local legendGap = linuxLineHeight(14)
+    local contentBottomY = (infoY + 14) + linuxLineHeight(28) + linuxLineHeight(26) + linuxLineHeight(30) + infoRowsH
+    local legendY = contentBottomY + legendGap
+    local progressY = legendY + linuxLineHeight(36)
+    local infoHCalculated = (progressY + progressH + 14) - infoY
+    local maxInfoH = h - outerPad - actionH - gap - infoY - gap - minLogH
+    if maxInfoH < 140 then
+        actionH = minActionH
+        maxInfoH = h - outerPad - actionH - gap - infoY - gap - minLogH
+    end
+    local infoH = math.min(infoHCalculated, math.max(140, maxInfoH))
+    local footerY = h - outerPad - actionH
+    local logX = outerPad
+    local logY = infoY + infoH + gap
+    local logW = infoW
+    local logH = math.max(40, footerY - gap - logY)
+
+    drawLinuxPanel(infoX, infoY, infoW, infoH, { 0.08, 0.08, 0.09, 1 }, { 0.26, 0.26, 0.28, 1 })
+    drawLinuxPanel(outerPad, footerY, infoW, actionH, { 0.08, 0.08, 0.09, 1 }, { 0.26, 0.26, 0.28, 1 })
+
+    local y = infoY + 14
+    drawStemwerkInline(infoX + 14, y, linuxFontSize(22), "", "werk Setup [" .. setupUiLabel() .. "]")
+    y = y + linuxLineHeight(28)
+    gfx.setfont(1, "Arial", linuxFontSize(16))
+    gfx.set(0.92, 0.92, 0.94, 1)
+    gfx.x = infoX + 14
+    gfx.y = y
+    gfx.drawstr(setupUiLabel() .. " live setup UI active")
+    y = y + linuxLineHeight(26)
+    gfx.setfont(1, "Arial Bold", linuxFontSize(20))
+    if presentation.overallState == "ok" then
+        gfx.set(0.20, 0.92, 0.28, 1)
+    elseif presentation.overallState == "not_proven" then
+        -- Existing semantic "note"/warning color (see linuxValueColor's
+        -- "note" kind) -- not a genuine failure claim, but not success either.
+        gfx.set(0.96, 0.76, 0.45, 1)
+    else
+        gfx.set(1.0, 0.42, 0.12, 1)
+    end
+    gfx.x = infoX + 14
+    gfx.y = y
+    gfx.drawstr(presentation.headline)
+    y = y + linuxLineHeight(30)
+    local rowTopY = y
+    drawLinuxInfoRows(infoX + 14, rowTopY, infoColW, leftRows, leftWrap, infoRowGap, finalSuccess)
+    drawLinuxInfoRows(infoX + 14 + infoColW + infoColGap, rowTopY, infoColW, rightRows, rightWrap, infoRowGap, finalSuccess)
+
+    local finalState = {}
+    for k, v in pairs(state or {}) do
+        finalState[k] = v
+    end
+    if finalSuccess then
+        finalState.STATUS = "ok"
+        finalState.STEP_INDEX = trim(finalState.STEP_TOTAL or "") ~= "" and tostring(finalState.STEP_TOTAL) or tostring(defaultSetupStepTotal())
+    end
+
+    -- Runtime step segment must reflect the same runtimeKind used for the
+    -- Backend/Reason rows above (linuxValueColor's status_ok/note/status_fail),
+    -- not the step legend's fixed progress palette -- see drawLinuxStepLegend.
+    drawLinuxStepLegend(infoX + 14, legendY, infoW - 28, finalState, logLines or {}, linuxValueColor(presentation.runtimeKind))
+
+    local progressX = infoX + 14
+    local progressW = infoW - 28
+    local progressPct = finalSuccess and 100 or select(1, linuxProgressPercent(finalState, logLines or {}))
+    local pr, pg, pb = linuxStageColor(linuxCurrentStep(finalState))
+    gfx.set(0.18, 0.18, 0.19, 1)
+    gfx.rect(progressX, progressY, progressW, progressH, 1)
+    gfx.set(0.32, 0.32, 0.34, 1)
+    gfx.rect(progressX, progressY, progressW, progressH, 0)
+    gfx.set(pr, pg, pb, 1)
+    gfx.rect(progressX, progressY, math.floor(progressW * (progressPct / 100)), progressH, 1)
+
+    drawLinuxLogPanel(logX, logY, logW, logH, logLines or {}, "")
+
+    -- Repair/Rebuild venv/Set FFmpeg Path are a genuine-failure-only
+    -- recommendation: a not_proven result (nothing found broken, verification
+    -- just incomplete) must not imply anything needs fixing (see "no Repair
+    -- implication" requirement).
+    local actionButtons = {}
+    if presentation.state == "failed" then
+        if linuxFinalOffersInReaperRepair() then
+            actionButtons[#actionButtons + 1] = { label = "Repair", action = "repair", style = "primary" }
+            actionButtons[#actionButtons + 1] = { label = "Rebuild venv", action = "rebuild_venv" }
+        end
+        actionButtons[#actionButtons + 1] = { label = "Set FFmpeg Path...", action = "set_ffmpeg_path" }
+    else
+        actionButtons[#actionButtons + 1] = { label = "Open STEMwerk", action = "open_stemwerk", style = "primary" }
+    end
+    actionButtons[#actionButtons + 1] = { label = "Open Log", action = "open_log" }
+    actionButtons[#actionButtons + 1] = { label = "Open Capabilities", action = "open_cap" }
+    actionButtons[#actionButtons + 1] = { label = "Save Support Bundle", action = "save_support_bundle" }
+    actionButtons[#actionButtons + 1] = { label = "Open Action List", action = "open_action_list" }
+    actionButtons[#actionButtons + 1] = { label = "Open REAPER Help", action = "open_help" }
+    actionButtons[#actionButtons + 1] = { label = "Copy Summary", action = "copy_summary" }
+    actionButtons[#actionButtons + 1] = { label = "Copy Log Path", action = "copy_log" }
+    actionButtons[#actionButtons + 1] = { label = "Copy Capabilities", action = "copy_cap" }
+    local buttonAreaW = infoW - 28
+    local buttonStartX = outerPad + 14
+    local preferredCols = 4
+    if buttonAreaW < 980 then preferredCols = 3 end
+    if buttonAreaW < 760 then preferredCols = 2 end
+    local footerTextH = linuxLineHeight(18)
+    local footerTextY = footerY + actionH - footerTextH - 8
+    local buttonsTop = footerY + 10
+    local buttonsBottom = footerTextY - 6
+    local rowGap = 8
+    local minBtnH = math.max(18, linuxLineHeight(18))
+
+    local function computeFooterGrid(cols)
+        local rows = math.ceil(#actionButtons / cols)
+        local btnW = math.floor((buttonAreaW - (btnGap * (cols - 1))) / cols)
+        local availH = math.max(0, buttonsBottom - buttonsTop)
+        local btnH = math.floor((availH - (rowGap * (rows - 1))) / rows)
+        return cols, rows, btnW, btnH
+    end
+
+    local cols, rows, btnW, btnH = computeFooterGrid(preferredCols)
+    while btnH < minBtnH and cols < 4 do
+        cols = cols + 1
+        cols, rows, btnW, btnH = computeFooterGrid(cols)
+    end
+    btnH = math.max(16, btnH)
+
+    if LINUX_SETUP then
+        LINUX_SETUP.buttons = {}
+        for i, b in ipairs(actionButtons) do
+            local row = math.floor((i - 1) / cols)
+            local col = (i - 1) % cols
+            local bx = buttonStartX + (col * (btnW + btnGap))
+            local by = buttonsTop + (row * (btnH + rowGap))
+            LINUX_SETUP.buttons[#LINUX_SETUP.buttons + 1] = {
+                label = b.label,
+                x = bx,
+                y = by,
+                w = btnW,
+                h = btnH,
+                action = b.action,
+                style = b.style,
+            }
+        end
+        gfx.setfont(1, "Arial", linuxFontSize(13))
+        for _, b in ipairs(LINUX_SETUP.buttons) do
+            drawButton(b.label, b.x, b.y, b.w, b.h, b.style)
+        end
+    end
+
+    gfx.setfont(1, "Arial", linuxFontSize(12))
+    gfx.set(0.70, 0.70, 0.72, 1)
+    local helpText = "Console wheel: scroll. Ctrl+wheel or +/-/0: text zoom."
+    gfx.x = outerPad + 14
+    gfx.y = footerTextY
+    gfx.drawstr(helpText)
+
+    local footerText = string.format("Esc/close to continue.  Text %.0f%%", ((LINUX_SETUP and LINUX_SETUP.fontScale) or 1.0) * 100)
+    local footerW = gfx.measurestr(footerText)
+    gfx.x = outerPad + infoW - 14 - footerW
+    gfx.y = footerTextY
+    gfx.drawstr(footerText)
+end
+
+-- bootstrap.log is append-only and never truncated/rewritten (see
+-- STEMwerk_Bootstrap_Linux.sh) -- for an ordinary Check (verifyExistingSetup)
+-- no bootstrap process runs at all, so the tail read by linuxSetupTick below
+-- can still be entirely leftover content from a genuinely old repair/rebuild
+-- run (e.g. "Mode: repair", "Successfully installed pip-...") with nothing
+-- distinguishing it from live current-invocation output. isCheckOnly is true
+-- only for the Check-only final window (LINUX_SETUP.checkVerdict is only
+-- ever set by verifyExistingSetup's showDeferredFinalWindow call), where
+-- every line in the tail is therefore historical by construction. This never
+-- deletes/truncates/rewrites the log file itself -- only the in-memory lines
+-- handed to the console renderer gain a leading provenance marker. Declared
+-- as a plain global function for the same headless-testability reason as
+-- buildCheckOnlyVerdict/buildLinuxFinalRows/buildCheckOnlyFinalMessage above.
+function labelHistoricalCheckOnlyLogLines(logLines, isCheckOnly)
+    if not isCheckOnly or not logLines or #logLines == 0 then
+        return logLines or {}
+    end
+    local out = { historicalCheckOnlyLogMarkerText() }
+    for _, line in ipairs(logLines) do
+        out[#out + 1] = line
+    end
+    return out
+end
+
+-- Finding 6 (2.3.1.1 adversarial review): pure decision, headlessly testable
+-- for the same reason as linuxLogPanelDefaultScrollToTop /
+-- resolveLinuxDrumsepGpuCapability above -- should the new 2.3.1.1
+-- completion-follow/autoscroll behavior (the running-phase pull-to-bottom
+-- and the deferred completion scroll reset, both inside linuxSetupTick
+-- below) actually apply on this OS? linuxSetupTick/LINUX_SETUP is shared
+-- code with no OS gate on startLinuxSetup itself -- it is used for both
+-- Linux and macOS Setup windows, and on Windows only as the Check-only
+-- final window (finalizeWindowsVerify -> showDeferredFinalWindow; see
+-- linuxFinalOffersInReaperRepair). This behavior has no
+-- macOS counterpart before 2.3.1.1, so it must stay Linux-only; macOS keeps
+-- its exact pre-2.3.1.1 scroll contract. Both actual gate sites below call
+-- this exact function (not a reimplementation of the same condition).
+function linuxConsoleAutoscrollAppliesOnThisOS()
+    return OS == "Linux"
+end
+
+-- Finding 4 (2.3.1.1 second adversarial review): pure decision, headlessly
+-- testable for the same reason as linuxConsoleAutoscrollAppliesOnThisOS
+-- above -- should the historical-provenance marker/banner (Finding 3) and
+-- the in-memory "Current Check result" section (Finding 5) apply on this
+-- OS? True only for Linux; macOS shares linuxSetupTick/LINUX_SETUP but
+-- never had either of those before 2.3.1.1 and must not gain them now.
+-- Windows never reaches this shared code at all (its own separate
+-- WINDOWS_SETUP/windowsSetupTick).
+function linuxHistoricalBannerAppliesOnThisOS()
+    return OS == "Linux"
+end
+
+-- Finding 5 (2.3.1.1 second adversarial review): verifyExistingSetup never
+-- writes a Check's own output to bootstrap.log (an ordinary Check never runs
+-- a bootstrap process at all), so a console that opens at the bottom (see
+-- Finding 3) would otherwise only ever show whatever the last HISTORICAL
+-- repair/bootstrap run happened to leave there. This builds a compact,
+-- in-memory-only section presenting the ACTUAL result of the Check that
+-- just ran, using ONLY that Check's own already-computed, already-tested
+-- evidence (overallState from deriveLinuxFinalPresentation, backend from
+-- buildCheckOnlyVerdict) -- never any persisted/historical status. Never
+-- written to bootstrap.log or any other file, and never changes product
+-- state; it exists purely as extra in-memory lines appended to what
+-- linuxSetupTick hands the console renderer. Optional fields (Reason/
+-- Profile/Backend) are omitted entirely when empty, never filled in as a
+-- misleading "OK". Pure and global for the same headless-testability
+-- reason as the other decision functions above.
+function buildCurrentLinuxCheckResultLines(overallState, verdict, profile)
+    verdict = verdict or {}
+    local lines = { setupText("current_check_result_title", "--- Current Check result ---") }
+
+    local statusLabel
+    if overallState == "ok" then
+        statusLabel = setupText("current_check_status_ok", "OK")
+    elseif overallState == "not_proven" then
+        statusLabel = setupText("current_check_status_not_proven", "NOT PROVEN")
+    else
+        statusLabel = setupText("current_check_status_failed", "FAILED")
+    end
+    lines[#lines + 1] = setupText("current_check_status_label", "Status: ") .. statusLabel
+
+    local profileText = trim(profile or "")
+    if profileText ~= "" then
+        lines[#lines + 1] = setupText("current_check_profile_label", "Profile: ") .. profileText
+    end
+
+    local backendText = trim(verdict.backend or "")
+    if backendText ~= "" then
+        lines[#lines + 1] = setupText("current_check_backend_label", "Backend: ") .. backendText
+    end
+
+    if overallState ~= "ok" then
+        local reasonText = trim(verdict.backendReason or "")
+        if reasonText == "" and verdict.adjustedErrors and #verdict.adjustedErrors > 0 then
+            reasonText = tostring(verdict.adjustedErrors[1])
+        end
+        if reasonText ~= "" then
+            lines[#lines + 1] = setupText("current_check_reason_label", "Reason: ") .. reasonText
+        end
+    end
+
+    return lines
+end
+
+function linuxSetupTick()
+    if not LINUX_SETUP then return end
+    if not gfx then return end
+
+    -- Console autoscroll (2.3.1.1): the completion transition below can
+    -- restore/resize the window on the very same tick it flips `finalized`
+    -- (see restoreLinuxWindowGeometry), so the log panel's layout metrics
+    -- (visibleLogLines etc.) aren't trustworthy yet on that exact tick.
+    -- Consuming the pending reset here, at the very top of the *next* tick,
+    -- guarantees the jump-to-bottom is computed after that layout has
+    -- actually settled, per a full deferred UI frame.
+    --
+    -- Finding 6 (2.3.1.1 adversarial review): linuxSetupTick/LINUX_SETUP is
+    -- shared code, used for both Linux and macOS Setup windows (there is no
+    -- OS gate on startLinuxSetup itself). This completion-follow transition
+    -- is new 2.3.1.1 behavior with no macOS counterpart before this release,
+    -- so it is gated to Linux only here -- macOS keeps its exact pre-2.3.1.1
+    -- scroll contract (no auto-snap on completion). The flag itself is still
+    -- armed unconditionally at both finalize sites below (harmless on
+    -- macOS, where it is simply never consumed) rather than also gating
+    -- those sites, to keep this fix to the one place that actually produces
+    -- an OS-visible effect.
+    if linuxConsoleAutoscrollAppliesOnThisOS() and LINUX_SETUP.pendingFinalScrollReset then
+        LINUX_SETUP.logScroll = 0
+        LINUX_SETUP.followTail = true
+        LINUX_SETUP.pendingFinalScrollReset = false
+    end
+
+    if LINUX_SETUP.launchPending and LINUX_SETUP.launchCmd then
+        if OS == "macOS" then
+            tryExec(LINUX_SETUP.launchCmd)
+        else
+            exec(LINUX_SETUP.launchCmd, 20000)
+        end
+        LINUX_SETUP.launchPending = false
+    end
+
+    enforceSetupWindowMinimum(LINUX_SETUP)
+
+    local state = parseStateFile(LINUX_SETUP.stateFile)
+    -- Finding 4 (2.3.1.1 second adversarial review): the historical-
+    -- provenance marker/banner (and, by construction, splitHistoricalLogBanner's
+    -- peeling of it in drawLinuxLogPanel) is Linux-only new-in-2.3.1.1 UI --
+    -- linuxSetupTick/LINUX_SETUP is shared with macOS (see
+    -- linuxConsoleAutoscrollAppliesOnThisOS above for the same reasoning
+    -- applied to the completion-follow feature), and macOS never had this
+    -- marker before this release. Passing isCheckOnly=false unconditionally
+    -- on non-Linux OSes means labelHistoricalCheckOnlyLogLines's own,
+    -- already-tested contract leaves the lines completely untouched there,
+    -- restoring macOS to its exact pre-2.3.1.1 Check-only console content.
+    local isLinuxCheckOnly = linuxHistoricalBannerAppliesOnThisOS() and LINUX_SETUP.checkVerdict ~= nil
+    local logLines = labelHistoricalCheckOnlyLogLines(readTail(LINUX_SETUP.logFile, 400), isLinuxCheckOnly)
+    if isLinuxCheckOnly then
+        -- Finding 5: append the actual current Check's own result as a
+        -- compact in-memory section after the historical content -- never
+        -- written to bootstrap.log, never changes product state. Linux-only
+        -- for the same reason as the historical marker above.
+        local presentation = deriveLinuxFinalPresentation(LINUX_SETUP.finalSuccess, LINUX_SETUP.checkVerdict.allBasicChecksOk, LINUX_SETUP.checkVerdict)
+        local currentCheckLines = buildCurrentLinuxCheckResultLines(
+            presentation.overallState, LINUX_SETUP.checkVerdict, profileForBackend(LINUX_SETUP.checkVerdict.backend))
+        for _, line in ipairs(currentCheckLines) do
+            logLines[#logLines + 1] = line
+        end
+    end
+    local pidAlive, pid = linuxPidAlive(LINUX_SETUP.pidFile)
+    if pidAlive then
+        LINUX_SETUP.pidSeen = true
+    end
+
+    local spinner = { "|", "/", "-", "\\" }
+    local idx = (LINUX_SETUP.spinnerIndex or 1)
+    LINUX_SETUP.spinner = spinner[idx]
+    LINUX_SETUP.spinnerIndex = (idx % #spinner) + 1
+    local wheel = gfx.mouse_wheel or 0
+    local lastWheel = LINUX_SETUP.lastMouseWheel or 0
+    if wheel ~= lastWheel then
+        local wheelStep = (wheel > lastWheel) and 3 or -3
+        if LINUX_SETUP.logRect and isMouseIn(LINUX_SETUP.logRect.x, LINUX_SETUP.logRect.y, LINUX_SETUP.logRect.w, LINUX_SETUP.logRect.h) then
+            -- adjustLinuxLogScroll -> setLinuxLogScrollManual already updates
+            -- followTail: manual scroll always wins, and only keeps
+            -- auto-following the tail if this action left the view at (or
+            -- very near) the bottom.
+            adjustLinuxLogScroll(wheelStep, LINUX_SETUP.totalLogLines or 0, LINUX_SETUP.visibleLogLines or 1)
+        else
+            local ctrlHeld = ((gfx.mouse_cap or 0) & 4) == 4
+            if ctrlHeld then
+                if wheel > lastWheel then
+                    adjustLinuxSetupFontScale(LINUX_SETUP_FONT_SCALE_STEP)
+                else
+                    adjustLinuxSetupFontScale(-LINUX_SETUP_FONT_SCALE_STEP)
+                end
+            end
+        end
+        LINUX_SETUP.lastMouseWheel = wheel
+    end
+
+    if not LINUX_SETUP.finalized then
+        local status = state.STATUS or ""
+        if not pidAlive and status ~= "" and status ~= "running" then
+            local result = safePerformPostBootstrap(LINUX_SETUP.runtime, LINUX_SETUP.stateFile, LINUX_SETUP.logFile, status == "ok", state, LINUX_SETUP.separatorScript)
+            LINUX_SETUP.finalized = true
+            LINUX_SETUP.pendingFinalScrollReset = true
+            LINUX_SETUP.finalMessage = result.finalMessage
+            LINUX_SETUP.finalSuccess = result.success
+            LINUX_SETUP.summaryText = table.concat(result.finalMessage or {}, "\n")
+        elseif not pidAlive and (status == "" or status == "running") then
+            local elapsed = os.time() - (LINUX_SETUP.startedAt or os.time())
+            if LINUX_SETUP.pidSeen or elapsed >= 5 then
+                local result = safePerformPostBootstrap(LINUX_SETUP.runtime, LINUX_SETUP.stateFile, LINUX_SETUP.logFile, status == "ok", state, LINUX_SETUP.separatorScript)
+                LINUX_SETUP.finalized = true
+                LINUX_SETUP.pendingFinalScrollReset = true
+                LINUX_SETUP.finalMessage = result.finalMessage
+                LINUX_SETUP.finalSuccess = result.success
+                LINUX_SETUP.summaryText = table.concat(result.finalMessage or {}, "\n")
+            end
+        end
+    end
+
+    if LINUX_SETUP.finalized then
+        restoreLinuxWindowGeometry()
+        linuxDrawFinal(LINUX_SETUP.finalMessage, LINUX_SETUP.finalSuccess, state, logLines, pid)
+        if LINUX_SETUP.finalSuccess
+            and not LINUX_SETUP.postActionRefreshQueued
+            and (LINUX_SETUP.mode == "repair" or LINUX_SETUP.mode == "rebuild-venv") then
+            LINUX_SETUP.postActionRefreshQueued = true
+            local runtime = LINUX_SETUP.runtime
+            local separatorScript = LINUX_SETUP.separatorScript
+            local refreshStateFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+            local refreshCapFile = runtime.runtimeState .. PATH_SEP .. "capabilities.env"
+            local attempts = 0
+            local function reopenWithFreshState()
+                attempts = attempts + 1
+                local freshState = parseStateFile(refreshStateFile)
+                local freshCaps = parseStateFile(refreshCapFile)
+                local stateReady = fileExists(refreshStateFile) and next(freshState) ~= nil
+                local ffmpegReady = trim(freshState.FFMPEG_PATH or freshCaps.FFMPEG_PATH or resolveLinuxFfmpegPath(freshState)) ~= ""
+                if (stateReady and ffmpegReady) or attempts >= 12 then
+                    if gfx then gfx.quit() end
+                    LINUX_SETUP = nil
+                    verifyExistingSetup(runtime, separatorScript)
+                    return
+                end
+                reaper.defer(reopenWithFreshState)
+            end
+            reaper.defer(reopenWithFreshState)
+            return
+        end
+    else
+        -- While running, only auto-follow new log output if the user was
+        -- already at (or hasn't scrolled away from) the bottom; a deliberate
+        -- scroll-up during a running operation must not be overridden here.
+        -- Finding 6: Linux-only, same reasoning as the completion transition
+        -- above -- this active pull-to-bottom is new 2.3.1.1 behavior with
+        -- no macOS counterpart before this release.
+        if linuxConsoleAutoscrollAppliesOnThisOS() and LINUX_SETUP.followTail then
+            LINUX_SETUP.logScroll = 0
+        end
+        linuxDrawStatus(state, logLines, pidAlive, pid)
+    end
+
+    gfx.update()
+    if LINUX_SETUP and LINUX_SETUP.finalized and LINUX_SETUP.buttons then
+        local cap = gfx.mouse_cap
+        local last = LINUX_SETUP.lastMouseCap or 0
+        local clicked = (cap & 1) == 1 and (last & 1) == 0
+        LINUX_SETUP.lastMouseCap = cap
+        if clicked then
+            for _, b in ipairs(LINUX_SETUP.buttons) do
+                if isMouseIn(b.x, b.y, b.w, b.h) then
+                    if b.action == "copy_summary" then
+                        copyToClipboard(LINUX_SETUP.summaryText or "")
+                    elseif b.action == "copy_log" then
+                        copyToClipboard(LINUX_SETUP.logFile or "")
+                    elseif b.action == "copy_cap" then
+                        copyToClipboard(LINUX_SETUP.capFile or "")
+                    elseif b.action == "open_log" then
+                        openPath(LINUX_SETUP.logFile)
+                    elseif b.action == "open_cap" then
+                        openCapabilitiesPath(LINUX_SETUP.capFile)
+                    elseif b.action == "open_action_list" then
+                        openActionList()
+                    elseif b.action == "open_help" then
+                        openPath(LINUX_SETUP.helpFile)
+                    elseif b.action == "save_support_bundle" then
+                        gfx.quit()
+                        LINUX_SETUP = nil
+                        reaper.defer(function()
+                            runSupportBundleAction()
+                        end)
+                        return
+                    elseif b.action == "set_ffmpeg_path" then
+                        gfx.quit()
+                        LINUX_SETUP = nil
+                        reaper.defer(function()
+                            runSetFfmpegPathAction()
+                        end)
+                        return
+                    elseif (b.action == "repair" or b.action == "rebuild_venv") and OS == "Windows" then
+                        -- Windows reaches this shared window via finalizeWindowsVerify; repair
+                        -- belongs to the external installer, so use its fail-closed guard and
+                        -- never fall through to startLinuxSetup (which clears state files).
+                        startWindowsSetup(LINUX_SETUP.runtime, LINUX_SETUP.separatorScript, "repair", true)
+                    elseif b.action == "repair" then
+                        local runtime = LINUX_SETUP.runtime
+                        local separatorScript = LINUX_SETUP.separatorScript or (SCRIPT_DIR .. "audio_separator_process.py")
+                        gfx.quit()
+                        LINUX_SETUP = nil
+                        startLinuxSetup(runtime, separatorScript, "repair")
+                        return
+                    elseif b.action == "rebuild_venv" then
+                        local runtime = LINUX_SETUP.runtime
+                        local separatorScript = LINUX_SETUP.separatorScript or (SCRIPT_DIR .. "audio_separator_process.py")
+                        gfx.quit()
+                        LINUX_SETUP = nil
+                        startLinuxSetup(runtime, separatorScript, "rebuild-venv")
+                        return
+                    elseif b.action == "open_stemwerk" then
+                        gfx.quit()
+                        LINUX_SETUP = nil
+                        reaper.defer(function()
+                            launchMainStemwerkScript()
+                        end)
+                        return
+                    end
+                    break
+                end
+            end
+        end
+    end
+    if LINUX_SETUP and not LINUX_SETUP.finalized then
+        local cap = gfx.mouse_cap
+        local last = LINUX_SETUP.lastMouseCap or 0
+        local clicked = (cap & 1) == 1 and (last & 1) == 0
+        LINUX_SETUP.lastMouseCap = cap
+        if clicked and LINUX_SETUP.scrollbarRect and isMouseIn(LINUX_SETUP.scrollbarRect.x, LINUX_SETUP.scrollbarRect.y, LINUX_SETUP.scrollbarRect.w, LINUX_SETUP.scrollbarRect.h) then
+            local rect = LINUX_SETUP.scrollbarRect
+            local total = LINUX_SETUP.totalLogLines or 0
+            local visible = LINUX_SETUP.visibleLogLines or 1
+            if total > visible then
+                local ratio = clamp((gfx.mouse_y - rect.y) / math.max(1, rect.h), 0, 1)
+                local maxScroll = math.max(0, total - visible)
+                setLinuxLogScrollManual(math.floor((1 - ratio) * maxScroll + 0.5), total, visible)
+            end
+        end
+    end
+    if LINUX_SETUP and LINUX_SETUP.finalized then
+        local cap = gfx.mouse_cap
+        local last = LINUX_SETUP.lastMouseCap or 0
+        local clicked = (cap & 1) == 1 and (last & 1) == 0
+        if clicked and LINUX_SETUP.scrollbarRect and isMouseIn(LINUX_SETUP.scrollbarRect.x, LINUX_SETUP.scrollbarRect.y, LINUX_SETUP.scrollbarRect.w, LINUX_SETUP.scrollbarRect.h) then
+            local rect = LINUX_SETUP.scrollbarRect
+            local total = LINUX_SETUP.totalLogLines or 0
+            local visible = LINUX_SETUP.visibleLogLines or 1
+            if total > visible then
+                local ratio = clamp((gfx.mouse_y - rect.y) / math.max(1, rect.h), 0, 1)
+                local maxScroll = math.max(0, total - visible)
+                setLinuxLogScrollManual(math.floor((1 - ratio) * maxScroll + 0.5), total, visible)
+            end
+        end
+    end
+    local key = gfx.getchar()
+    if key == 43 or key == 61 then
+        adjustLinuxSetupFontScale(LINUX_SETUP_FONT_SCALE_STEP)
+    elseif key == 45 or key == 95 then
+        adjustLinuxSetupFontScale(-LINUX_SETUP_FONT_SCALE_STEP)
+    elseif key == 48 then
+        resetLinuxSetupFontScale()
+    elseif key == 30064 then
+        adjustLinuxLogScroll(5, LINUX_SETUP and LINUX_SETUP.totalLogLines or 0, LINUX_SETUP and LINUX_SETUP.visibleLogLines or 1)
+    elseif key == 1685026670 then
+        adjustLinuxLogScroll(-5, LINUX_SETUP and LINUX_SETUP.totalLogLines or 0, LINUX_SETUP and LINUX_SETUP.visibleLogLines or 1)
+    elseif key == 1885828464 then
+        -- Page Up: a full page (visibleLogLines) further back in the buffer.
+        adjustLinuxLogScroll(LINUX_SETUP and (LINUX_SETUP.visibleLogLines or 5) or 5, LINUX_SETUP and LINUX_SETUP.totalLogLines or 0, LINUX_SETUP and LINUX_SETUP.visibleLogLines or 1)
+    elseif key == 1885824110 then
+        -- Page Down: a full page back toward the bottom.
+        adjustLinuxLogScroll(-(LINUX_SETUP and (LINUX_SETUP.visibleLogLines or 5) or 5), LINUX_SETUP and LINUX_SETUP.totalLogLines or 0, LINUX_SETUP and LINUX_SETUP.visibleLogLines or 1)
+    elseif key == 1752132965 then
+        -- Home: jump to the oldest (top) end of the buffer.
+        if LINUX_SETUP then
+            setLinuxLogScrollManual(math.huge, LINUX_SETUP.totalLogLines or 0, LINUX_SETUP.visibleLogLines or 1)
+        end
+    elseif key == 6647396 then
+        -- End: explicitly return to the bottom and resume live-follow.
+        if LINUX_SETUP then
+            setLinuxLogScrollManual(0, LINUX_SETUP.totalLogLines or 0, LINUX_SETUP.visibleLogLines or 1)
+        end
+    end
+    if key == -1 or (LINUX_SETUP.finalized and key == 27) then
+        gfx.quit()
+        LINUX_SETUP = nil
+        return
+    end
+    reaper.defer(linuxSetupTick)
+end
+
+do
+
+local function appendSetupLog(runtime, line, replace)
+    if not runtime or not runtime.runtimeLogs then return end
+    ensureDir(runtime.runtimeLogs)
+    local logFile = runtime.runtimeLogs .. PATH_SEP .. "bootstrap.log"
+    local mode = replace and "w" or "a"
+    local f = io.open(logFile, mode)
+    if not f then return end
+    f:write(tostring(line or "") .. "\n")
+    f:close()
+end
+
+local function removeDirRecursive(path)
+    if not path or path == "" or OS == "Windows" then
+        return false, "unsupported_or_empty_path", -1, ""
+    end
+    local cmd = "rm -rf " .. quoteArg(path)
+    local rc, out = execCapture(cmd, 120000)
+    out = trim(out or "")
+    if rc == 0 and not pathExists(path) then
+        return true, nil, rc, out
+    end
+    if rc == 0 and pathExists(path) then
+        return false, "path_still_exists_after_delete", rc, out
+    end
+    return false, "rm_failed", rc, out
+end
+
+local function normalizePathForSafety(path)
+    local p = resolvePath(path or "")
+    if p == "" then return "" end
+    p = p:gsub("\\", "/")
+    local prefix = ""
+    local rest = p
+    if rest:match("^//%?/UNC/") then
+        prefix = "//?/UNC/"
+        rest = rest:sub(#prefix + 1)
+    elseif rest:match("^//%?/") then
+        prefix = "//?/"
+        rest = rest:sub(#prefix + 1)
+    elseif rest:match("^//") then
+        prefix = "//"
+        rest = rest:sub(3)
+    end
+    rest = rest:gsub("/+", "/")
+    p = prefix .. rest
+    p = p:gsub("/+$", "")
+    return p
+end
+
+function stemwerkSetupCanonicalOutputToPath(out)
+    local text = tostring(out or "")
+    if text == "" then return nil, "canonical_empty" end
+    local lines = {}
+    for line in text:gmatch("[^\r\n]+") do
+        local trimmed = trim(line or "")
+        if trimmed ~= "" then
+            lines[#lines + 1] = trimmed
+        end
+    end
+    if #lines ~= 1 then
+        return nil, "canonical_multiline_output"
+    end
+    local line = lines[1]
+    local lower = line:lower()
+    if lower:find("terminate called", 1, true)
+        or lower:find("traceback", 1, true)
+        or lower:find("error", 1, true) then
+        return nil, "canonical_error_output"
+    end
+    local canon = normalizePathForSafety(line)
+    if canon == "" then
+        return nil, "canonical_empty"
+    end
+    if not isAbsolutePath(canon) then
+        return nil, "canonical_not_absolute"
+    end
+    return canon, nil
+end
+
+function stemwerkSetupDirectShellCapture(cmd)
+    if OS == "Windows" then return nil, "" end
+    local h = io.popen(cmd .. " 2>&1")
+    if not h then return nil, "" end
+    local content = h:read("*a") or ""
+    local ok, _, code = h:close()
+    local rc = 1
+    if ok == true then
+        rc = 0
+    elseif type(code) == "number" then
+        rc = code
+    end
+    return rc, content
+end
+
+local function canonicalizeDir(path)
+    local raw = resolvePath(path or "")
+    if raw == "" then return nil, "empty_path" end
+    if not pathExists(raw) then return nil, "path_missing" end
+    if OS == "Windows" then
+        local canon = normalizePathForSafety(raw)
+        if canon == "" then return nil, "canonical_empty" end
+        if not isAbsolutePath(canon) then
+            return nil, "canonical_not_absolute"
+        end
+        return canon, nil
+    end
+    local cmd = 'cd ' .. quoteArg(raw) .. ' >/dev/null 2>&1 && pwd -P'
+    local rc, out = execCapture(cmd, 4000)
+    if rc == 0 then
+        local canon, canonErr = stemwerkSetupCanonicalOutputToPath(out)
+        if canon then
+            return canon, nil
+        end
+        if OS ~= "Windows" then
+            local directRc, directOut = stemwerkSetupDirectShellCapture(cmd)
+            if directRc == 0 then
+                local directCanon = stemwerkSetupCanonicalOutputToPath(directOut)
+                if directCanon then
+                    return directCanon, nil
+                end
+            end
+        end
+        return nil, canonErr or "canonical_invalid_output"
+    end
+    if OS ~= "Windows" then
+        local directRc, directOut = stemwerkSetupDirectShellCapture(cmd)
+        if directRc == 0 then
+            local directCanon = stemwerkSetupCanonicalOutputToPath(directOut)
+            if directCanon then
+                return directCanon, nil
+            end
+        end
+    end
+    return nil, "canonical_resolution_failed"
+end
+
+local function canonicalizeParentAndJoin(path)
+    local raw = resolvePath(path or "")
+    if raw == "" then return nil, "empty_path" end
+    local norm = normalizePathForSafety(raw)
+    local parent = norm:match("^(.*)/[^/]+$") or ""
+    local leaf = norm:match("([^/]+)$") or ""
+    if parent == "" or leaf == "" then
+        return nil, "invalid_path"
+    end
+    local canonParent, err = canonicalizeDir(parent)
+    if not canonParent then
+        return nil, err or "canonical_parent_failed"
+    end
+    return canonParent .. "/" .. leaf, nil
+end
+
+local function startsWithPath(path, prefix)
+    path = normalizePathForSafety(path)
+    prefix = normalizePathForSafety(prefix)
+    if path == "" or prefix == "" then return false end
+    return path == prefix or path:sub(1, #prefix + 1) == (prefix .. "/")
+end
+
+local function getCanonicalReaperResourcePath()
+    local rp = PATH_HELPER and PATH_HELPER.getReaperResourcePath and PATH_HELPER.getReaperResourcePath(OS, PATH_SEP) or ""
+    if rp == "" then return nil end
+    return canonicalizeDir(rp)
+end
+
+local function getCanonicalScriptsInstallPath()
+    local canonical = PATH_HELPER and PATH_HELPER.getCanonicalInstallRoot and PATH_HELPER.getCanonicalInstallRoot(OS, PATH_SEP) or ""
+    if canonical == "" then return nil end
+    return canonicalizeParentAndJoin(canonical)
+end
+
+local function validateCanonicalDeleteTarget(targetPath, expectedPath, label, allowMissingTarget)
+    local targetCanon, targetErr
+    if allowMissingTarget and not pathExists(targetPath) then
+        targetCanon, targetErr = canonicalizeParentAndJoin(targetPath)
+    else
+        targetCanon, targetErr = canonicalizeDir(targetPath)
+    end
+    if not targetCanon then
+        return false, targetErr or "target_canonical_failed", nil, nil
+    end
+    local expectedCanon, expectedErr = canonicalizeParentAndJoin(expectedPath)
+    if not expectedCanon then
+        return false, expectedErr or "expected_canonical_failed", targetCanon, nil
+    end
+    if targetCanon ~= expectedCanon then
+        return false, "target_mismatch", targetCanon, expectedCanon
+    end
+    local homeCanon = canonicalizeDir(getHome())
+    if homeCanon and targetCanon == homeCanon then
+        return false, "forbidden_home_path", targetCanon, expectedCanon
+    end
+    local resourceCanon = getCanonicalReaperResourcePath()
+    if resourceCanon and (targetCanon == resourceCanon or startsWithPath(targetCanon, resourceCanon)) then
+        return false, "forbidden_resource_path", targetCanon, expectedCanon
+    end
+    local scriptsCanon = getCanonicalScriptsInstallPath()
+    if scriptsCanon and (targetCanon == scriptsCanon or startsWithPath(targetCanon, scriptsCanon)) then
+        return false, "forbidden_scripts_path", targetCanon, expectedCanon
+    end
+    if targetCanon == "/" then
+        return false, "root_path", targetCanon, expectedCanon
+    end
+    return true, nil, targetCanon, expectedCanon
+end
+
+local function uniqueTrashPath(trashRoot, prefix)
+    if not trashRoot or trashRoot == "" then return nil, "missing_trash_root" end
+    local stamp = os.date("%Y%m%d-%H%M%S")
+    for index = 0, 99 do
+        local suffix = (index == 0) and stamp or (stamp .. "-" .. tostring(index))
+        local candidate = trashRoot .. PATH_SEP .. prefix .. "-" .. suffix
+        if not pathExists(candidate) then
+            return candidate, nil
+        end
+    end
+    return nil, "trash_target_collision"
+end
+
+local function dirIsEmpty(path)
+    if not path or path == "" then return true end
+    local rc, out = execCapture("find " .. quoteArg(path) .. " -mindepth 1 -print -quit", 4000)
+    if rc ~= 0 then
+        return true
+    end
+    return trim(out or "") == ""
+end
+
+local function estimateDirSize(path)
+    if not path or path == "" then return "unknown" end
+    local rc, out = execCapture("du -sh " .. quoteArg(path), 6000)
+    if rc ~= 0 then
+        return "unknown"
+    end
+    local first = trim((out or ""):match("^(%S+)") or "")
+    return first ~= "" and first or "unknown"
+end
+
+local function appendDeleteAudit(line)
+    local auditPath = getHome() .. "/.stemwerk_setup_delete.log"
+    local f = io.open(auditPath, "a")
+    if not f then return end
+    f:write(os.date("%Y-%m-%d %H:%M:%S") .. " " .. tostring(line or "") .. "\n")
+    f:close()
+end
+
+local function getModelsDeleteContext(runtime)
+    local modelDir = resolvePath(getModelCacheDir())
+    local baseDir = resolvePath((runtime and runtime.base) or getRuntimeBase())
+    local modelNorm = normalizePathForSafety(modelDir)
+    local baseNorm = normalizePathForSafety(baseDir)
+    local homeNorm = normalizePathForSafety(getHome())
+    local expectedSuffix = "/STEMwerk/models"
+    local insideBase = (baseNorm ~= "") and (modelNorm == (baseNorm .. "/models") or modelNorm:sub(1, #baseNorm + 1) == (baseNorm .. "/"))
+    local safeSuffix = modelNorm:sub(-#expectedSuffix) == expectedSuffix
+    local unsafe = modelNorm == "" or modelNorm == "/" or modelNorm == baseNorm or modelNorm == homeNorm
+    local canonOk, canonReason, targetCanon, expectedCanon = validateCanonicalDeleteTarget(modelDir, getModelCacheDir(), "models")
+    return {
+        modelDir = modelDir,
+        baseDir = baseDir,
+        unsafe = unsafe,
+        safeSuffix = safeSuffix,
+        insideBase = insideBase,
+        canonOk = canonOk,
+        canonReason = canonReason,
+        targetCanon = targetCanon,
+        expectedCanon = expectedCanon,
+    }
+end
+
+local function deleteDownloadedModels(runtime, opts)
+    opts = opts or {}
+
+    local function fail(text, code)
+        if not opts.noDialogs then
+            msgBox("STEMwerk Setup", text, code or 16)
+        end
+        return false, text
+    end
+
+    local function info(text)
+        if not opts.noDialogs then
+            msgBox("STEMwerk Setup", text, 0)
+        end
+        return true, text
+    end
+
+    if OS == "Windows" then
+        return fail("Delete models is currently available only on Linux/macOS in this setup flow.", 0)
+    end
+
+    local ctx = getModelsDeleteContext(runtime)
+    local modelDir = ctx.modelDir
+    local baseDir = ctx.baseDir
+    local unsafe = ctx.unsafe
+    local safeSuffix = ctx.safeSuffix
+    local insideBase = ctx.insideBase
+    local canonOk = ctx.canonOk
+
+    appendSetupLog(runtime, "Delete-models selected", false)
+    appendSetupLog(runtime, "Delete-models path: " .. tostring(modelDir), false)
+    appendDeleteAudit("Delete-models selected path=" .. tostring(modelDir))
+
+    if not pathExists(modelDir) then
+        appendSetupLog(runtime, "Delete-models: directory does not exist", false)
+        return info(
+            "Model cache directory does not exist.\n\nPath: " .. tostring(modelDir) .. "\n\nNothing was deleted."
+        )
+    end
+
+    if unsafe or not safeSuffix or not insideBase or not canonOk then
+        appendSetupLog(runtime, "Delete-models blocked by safety checks", false)
+        appendDeleteAudit("Delete-models blocked reason=" .. tostring(ctx.canonReason or "path_safety"))
+        return fail(
+            "Safety check blocked model deletion.\n\n"
+                .. "Resolved path: " .. tostring(modelDir) .. "\n"
+                .. "Expected under: " .. tostring(baseDir) .. "/models\n"
+                .. "Canonical target: " .. tostring(ctx.targetCanon or "(unresolved)") .. "\n"
+                .. "Canonical expected: " .. tostring(ctx.expectedCanon or "(unresolved)") .. "\n\n"
+                .. "Nothing was deleted.",
+            16
+        )
+    end
+
+    local sizeText = estimateDirSize(modelDir)
+    local empty = dirIsEmpty(modelDir)
+    appendSetupLog(runtime, "Delete-models exists: yes", false)
+    appendSetupLog(runtime, "Delete-models empty: " .. tostring(empty), false)
+    appendSetupLog(runtime, "Delete-models estimated size: " .. tostring(sizeText), false)
+    if empty then
+        return info("Model cache is already empty.\n\nPath: " .. tostring(modelDir) .. "\n\nNothing was deleted.")
+    end
+
+    if not opts.skipConfirm then
+        local confirm1 =
+            "Delete downloaded STEMwerk models?\n\n"
+            .. "Path: " .. tostring(modelDir) .. "\n"
+            .. "Estimated size: " .. tostring(sizeText) .. "\n\n"
+            .. "This cannot be undone.\n"
+            .. "The models will need to be downloaded again later."
+        if msgBox("STEMwerk Setup", confirm1, 4) ~= 6 then
+            appendSetupLog(runtime, "Delete-models cancelled at first confirmation", false)
+            return false, "Delete models cancelled."
+        end
+
+        local confirm2 =
+            "Final confirmation:\n\n"
+            .. "Delete downloaded STEMwerk models now?\n"
+            .. "Path: " .. tostring(modelDir) .. "\n\n"
+            .. "STEMwerk setup will reopen with live progress after deletion."
+        if msgBox("STEMwerk Setup", confirm2, 4) ~= 6 then
+            appendSetupLog(runtime, "Delete-models cancelled at second confirmation", false)
+            return false, "Delete models cancelled."
+        end
+    end
+
+    local trashRoot = (runtime and runtime.runtimeState or (baseDir .. PATH_SEP .. "state")) .. PATH_SEP .. "model-trash"
+    ensureDir(trashRoot)
+    local trashPath, trashErr = uniqueTrashPath(trashRoot, "models")
+    if not trashPath then
+        appendSetupLog(runtime, "Delete-models aborted: unable to allocate trash path (" .. tostring(trashErr) .. ")", false)
+        appendDeleteAudit("Delete-models aborted trash reason=" .. tostring(trashErr))
+        return fail("Unable to allocate a safe trash destination for models.\n\nNothing was deleted.", 16)
+    end
+
+    local moved = os.rename(modelDir, trashPath)
+    if moved then
+        appendSetupLog(runtime, "Delete-models moved to trash path: " .. tostring(trashPath), false)
+        appendDeleteAudit("Delete-models moved to trash path=" .. tostring(trashPath))
+        ensureDir(modelDir)
+        exec("rm -rf " .. quoteArg(trashPath) .. " >/dev/null 2>&1 &", 1000)
+        appendSetupLog(runtime, "Delete-models background cleanup started", false)
+        appendDeleteAudit("Delete-models background cleanup started")
+        return info(
+            "Downloaded models were removed.\n\n"
+                .. "Removed path: " .. tostring(modelDir) .. "\n\n"
+                .. "STEMwerk setup will now reopen with live progress."
+        )
+    end
+
+    appendSetupLog(runtime, "Delete-models move to trash failed; aborting safely", false)
+    appendDeleteAudit("Delete-models move to trash failed; no direct delete fallback")
+    return fail(
+        "Failed to move downloaded model cache to a safe trash location.\n\nPath: " .. tostring(modelDir) .. "\n\nNothing was deleted.",
+        16
+    )
+end
+
+local function getRuntimeDeleteContext(runtime)
+    local runtimeDir = resolvePath((runtime and runtime.base) or getRuntimeBase())
+    local runtimeNorm = normalizePathForSafety(runtimeDir)
+    local expectedNorm = normalizePathForSafety(getRuntimeBase())
+    local homeNorm = normalizePathForSafety(getHome())
+    local safeSuffix = runtimeNorm:sub(-9) == "/STEMwerk"
+    local unsafe = runtimeNorm == "" or runtimeNorm == "/" or runtimeNorm == homeNorm
+    local matchesExpected = (runtimeNorm ~= "" and expectedNorm ~= "") and PATH_HELPER.pathEquals(runtimeNorm, expectedNorm, OS)
+    local canonOk, canonReason, targetCanon, expectedCanon = validateCanonicalDeleteTarget(runtimeDir, getRuntimeBase(), "runtime")
+    return {
+        runtimeDir = runtimeDir,
+        runtimeNorm = runtimeNorm,
+        expectedNorm = expectedNorm,
+        unsafe = unsafe,
+        safeSuffix = safeSuffix,
+        matchesExpected = matchesExpected,
+        canonOk = canonOk,
+        canonReason = canonReason,
+        targetCanon = targetCanon,
+        expectedCanon = expectedCanon,
+    }
+end
+
+local function deleteRuntimeBase(runtime, opts)
+    opts = opts or {}
+
+    local function fail(text, code)
+        if not opts.noDialogs then
+            msgBox("STEMwerk Setup", text, code or 16)
+        end
+        return false, text
+    end
+
+    local function info(text)
+        if not opts.noDialogs then
+            msgBox("STEMwerk Setup", text, 0)
+        end
+        return true, text
+    end
+
+    if OS == "Windows" then
+        return fail("Delete runtime is currently available only on Linux/macOS in this setup flow.", 0)
+    end
+
+    local ctx = getRuntimeDeleteContext(runtime)
+    local runtimeDir = ctx.runtimeDir
+    local runtimeNorm = ctx.runtimeNorm
+    local expectedNorm = ctx.expectedNorm
+    local safeSuffix = ctx.safeSuffix
+    local unsafe = ctx.unsafe
+    local matchesExpected = ctx.matchesExpected
+    local canonOk = ctx.canonOk
+
+    appendSetupLog(runtime, "Delete-runtime selected", false)
+    appendSetupLog(runtime, "Delete-runtime path: " .. tostring(runtimeDir), false)
+    appendDeleteAudit("Delete-runtime selected path=" .. tostring(runtimeDir))
+
+    if not pathExists(runtimeDir) then
+        appendSetupLog(runtime, "Delete-runtime: directory does not exist", false)
+        appendDeleteAudit("Delete-runtime directory missing")
+        return info("Runtime directory does not exist.\n\nPath: " .. tostring(runtimeDir) .. "\n\nNothing was deleted.")
+    end
+
+    if unsafe or not safeSuffix or not matchesExpected or not canonOk then
+        appendSetupLog(runtime, "Delete-runtime blocked by safety checks", false)
+        appendDeleteAudit("Delete-runtime blocked reason=" .. tostring(ctx.canonReason or "path_safety"))
+        return fail(
+            "Safety check blocked runtime deletion.\n\n"
+                .. "Resolved path: " .. tostring(runtimeDir) .. "\n"
+                .. "Expected runtime: " .. tostring(expectedNorm) .. "\n"
+                .. "Canonical target: " .. tostring(ctx.targetCanon or "(unresolved)") .. "\n"
+                .. "Canonical expected: " .. tostring(ctx.expectedCanon or "(unresolved)") .. "\n\n"
+                .. "Nothing was deleted.",
+            16
+        )
+    end
+
+    local sizeText = estimateDirSize(runtimeDir)
+    local empty = dirIsEmpty(runtimeDir)
+    appendSetupLog(runtime, "Delete-runtime exists: yes", false)
+    appendSetupLog(runtime, "Delete-runtime empty: " .. tostring(empty), false)
+    appendSetupLog(runtime, "Delete-runtime estimated size: " .. tostring(sizeText), false)
+    appendDeleteAudit("Delete-runtime exists=yes empty=" .. tostring(empty) .. " size=" .. tostring(sizeText))
+    if empty then
+        return info("Runtime directory is already empty.\n\nPath: " .. tostring(runtimeDir) .. "\n\nNothing was deleted.")
+    end
+
+    if not opts.skipConfirm then
+        local confirm1 =
+            "Delete runtime - Full reset (venv, state, logs, models)?\n\n"
+            .. "Path: " .. tostring(runtimeDir) .. "\n"
+            .. "Estimated size: " .. tostring(sizeText) .. "\n\n"
+            .. "This deletes runtime, .venv, state, logs, and downloaded models.\n"
+            .. "This cannot be undone."
+        if msgBox("STEMwerk Setup", confirm1, 4) ~= 6 then
+            appendSetupLog(runtime, "Delete-runtime cancelled at first confirmation", false)
+            appendDeleteAudit("Delete-runtime cancelled at first confirmation")
+            return false, "Delete runtime cancelled."
+        end
+
+        local confirm2 =
+            "Final confirmation:\n\n"
+            .. "Delete runtime - Full reset now?\n"
+            .. "Path: " .. tostring(runtimeDir) .. "\n\n"
+            .. "STEMwerk setup will reopen with live progress after deletion."
+        if msgBox("STEMwerk Setup", confirm2, 4) ~= 6 then
+            appendSetupLog(runtime, "Delete-runtime cancelled at second confirmation", false)
+            appendDeleteAudit("Delete-runtime cancelled at second confirmation")
+            return false, "Delete runtime cancelled."
+        end
+    end
+
+    local parent = runtimeNorm:match("^(.*)/[^/]+$") or ""
+    if parent == "" or parent == "/" then
+        appendSetupLog(runtime, "Delete-runtime aborted: unsafe parent", false)
+        appendDeleteAudit("Delete-runtime aborted: unsafe parent")
+        return fail("Runtime deletion aborted due to unsafe parent path.\n\nNothing was deleted.", 16)
+    end
+
+    local trashRoot = parent .. "/.stemwerk-runtime-trash"
+    ensureDir(trashRoot)
+    local trashPath, trashErr = uniqueTrashPath(trashRoot, "runtime")
+    if not trashPath then
+        appendDeleteAudit("Delete-runtime aborted trash reason=" .. tostring(trashErr))
+        return fail("Unable to allocate a safe trash destination for runtime.\n\nNothing was deleted.", 16)
+    end
+
+    local moved = os.rename(runtimeDir, trashPath)
+    if moved then
+        appendDeleteAudit("Delete-runtime moved to trash path=" .. tostring(trashPath))
+        exec("rm -rf " .. quoteArg(trashPath) .. " >/dev/null 2>&1 &", 1000)
+        appendDeleteAudit("Delete-runtime background cleanup started")
+        return info(
+            "Runtime was removed.\n\n"
+                .. "Removed path: " .. tostring(runtimeDir) .. "\n\n"
+                .. "STEMwerk setup will now reopen with live progress."
+        )
+    end
+
+    appendDeleteAudit("Delete-runtime move to trash failed; no direct delete fallback")
+    return fail("Failed to move runtime directory to a safe trash location.\n\nPath: " .. tostring(runtimeDir) .. "\n\nNothing was deleted.", 16)
+end
+
+local function clearTransientSetupState(runtime)
+    local stateFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+    local pidFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.pid"
+    local capFile = runtime.runtimeState .. PATH_SEP .. "capabilities.env"
+    local guardPath = PATH_HELPER.getBootstrapGuardPath(runtime.runtimeState, PATH_SEP)
+    os.remove(stateFile)
+    os.remove(capFile)
+    os.remove(pidFile)
+    if guardPath and guardPath ~= "" then
+        os.remove(guardPath)
+    end
+end
+
+-- Pure decision, headlessly testable for the same reason as
+-- deriveLinuxFinalPresentation: should the final window's log panel open
+-- showing the TOP of the buffer (oldest lines first) instead of the bottom
+-- (most recent, the panel's normal default)?
+--
+-- Linux Check-only windows open at the current result at the bottom. macOS
+-- keeps its pre-2.3.1.1 contract: Check-only opens at the top, while live
+-- setup still opens at the bottom. Windows uses a separate setup window and
+-- must not inherit either branch through this shared helper.
+function linuxLogPanelDefaultScrollToTop(checkVerdict)
+    return OS == "macOS" and checkVerdict ~= nil
+end
+
+-- Verify-only path: fast file-existence checks only, no subprocess, no package import,
+-- no io.popen. Opens the existing LINUX_SETUP window in pre-finalized mode so REAPER
+-- never blocks. Heavy imports (torch, audio_separator) are intentionally skipped.
+showDeferredFinalWindow = function(runtime, stateFile, logFile, finalMessage, finalSuccess, separatorScript, reuseWindow, checkVerdict)
+    if not gfx then
+        msgBox("STEMwerk Setup", table.concat(finalMessage or {}, "\n"), finalSuccess and 0 or 16)
+        return
+    end
+
+    local pidFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.pid"
+    local capFile = runtime.runtimeState .. PATH_SEP .. "capabilities.env"
+    if not reuseWindow then
+        gfx.init(setupWindowTitle(setupUiLabel()), SETUP_MENU_DEFAULT_W, SETUP_MENU_DEFAULT_H, 0, 120, 80)
+    end
+    LINUX_SETUP = {
+        runtime         = runtime,
+        mode            = "final",
+        separatorScript = separatorScript,
+        stateFile       = stateFile,
+        logFile         = logFile,
+        pidFile         = pidFile,
+        capFile         = capFile,
+        helpFile        = (OS == "Linux") and (RAW_SCRIPT_DIR .. "STEMwerk_Linux_Setup_Guide.txt")
+                          or "https://www.reaper.fm/userguide.php",
+        launchCmd       = nil,
+        launchPending   = false,
+        spinnerIndex    = 1,
+        finalized       = true,
+        finalMessage    = finalMessage,
+        finalSuccess    = finalSuccess == true,
+        summaryText     = table.concat(finalMessage or {}, "\n"),
+        checkVerdict    = checkVerdict,
+        pidSeen         = false,
+        startedAt       = os.time(),
+        lastMouseCap    = 0,
+        lastMouseWheel  = gfx.mouse_wheel or 0,
+        fontScale       = getLinuxSetupFontScale(),
+        -- math.huge clamps to the top on the first panel draw. The helper
+        -- preserves the platform-specific Check-only initial position.
+        logScroll       = linuxLogPanelDefaultScrollToTop(checkVerdict) and math.huge or 0,
+        stepFillByIndex = {},
+        lastStepIndex   = 4,
+        lastProgressPct = 100,
+        geometryRestored = false,
+        windowGeometry  = captureLinuxWindowGeometry(),
+    }
+    reaper.defer(linuxSetupTick)
+end
+
+function reconcileCheckVerification(state, capState, readyState, verification, envJson, deviceNames, backend, backendReason, logFile)
+    local adjustedErrors = {}
+    for _, e in ipairs(verification.errors or {}) do
+        adjustedErrors[#adjustedErrors + 1] = e
+    end
+    local function removeError(errKey)
+        local kept = {}
+        for _, e in ipairs(adjustedErrors) do
+            if e ~= errKey then kept[#kept + 1] = e end
+        end
+        adjustedErrors = kept
+    end
+    local function hasError(errKey)
+        for _, e in ipairs(adjustedErrors) do
+            if e == errKey then return true end
+        end
+        return false
+    end
+    local function parseMajorMinor(ver)
+        local maj, min = tostring(ver or ""):match("^(%d+)%.(%d+)")
+        if not maj or not min then return nil, nil end
+        return tonumber(maj), tonumber(min)
+    end
+    local function torchVersionPinnedCompatible(ver)
+        local maj, min = parseMajorMinor(ver)
+        if not maj or not min then return false end
+        if maj < 2 then return true end
+        if maj > 2 then return false end
+        return min < 6
+    end
+    local function hasBootstrapRuntimeVerificationPass(path)
+        if not path or path == "" or not fileExists(path) then return false end
+        local f = io.open(path, "r")
+        if not f then return false end
+        local text = f:read("*a") or ""
+        f:close()
+        local pinnedRuntimeOk = text:find("Pinned runtime assertion passed", 1, true) ~= nil
+            or text:find("Pinned torch assertion passed", 1, true) ~= nil
+        return text:find("Runtime verification passed.", 1, true) ~= nil
+            and pinnedRuntimeOk
+    end
+    local envTorchVersion = firstNonEmpty(envJsonValue(envJson, "torch_version"), envJsonValue(envJson, "torch"))
+    local envTorchaudioVersion = firstNonEmpty(envJsonValue(envJson, "torchaudio_version"))
+    local envTorchHip = firstNonEmpty(envJsonValue(envJson, "torch_hip"))
+    local envCudaAvail = firstNonEmpty(envJsonValue(envJson, "cuda_available"))
+    local envCudaCount = tonumber(firstNonEmpty(envJsonValue(envJson, "cuda_count"))) or 0
+    local rocmPolicy = firstNonEmpty(state.TORCH_RUNTIME_POLICY)
+    local rx9070Seen = tostring(deviceNames or ""):lower():find("rx 9070", 1, true) ~= nil
+    local canAcceptRocm7Torch210 = (
+        backend == "rocm"
+        and rocmPolicy == "rocm_gfx1201_allow_2_10_rocm7"
+        and envTorchVersion:match("^2%.10%.")
+        and envTorchaudioVersion:match("^2%.10%.")
+        and envTorchHip ~= "" and envTorchHip ~= "null"
+        and envCudaAvail == "true"
+        and envCudaCount > 0
+        and rx9070Seen
+    )
+    if canAcceptRocm7Torch210 then
+        removeError("torch_too_new_for_demucs")
+        removeError("torch_runtime_unsupported")
+        removeError("torch_runtime_probe_failed")
+        removeError("torchaudio_missing_for_demucs")
+    end
+    local torchVersion = firstNonEmpty(verification.torchVersion, envTorchVersion)
+    local torchaudioVersion = firstNonEmpty(verification.torchaudioVersion, envTorchaudioVersion)
+    local bootstrapVerified = (
+        trim(state.STATUS or "") == "ok"
+        and hasBootstrapRuntimeVerificationPass(logFile)
+    )
+    local readyHealthy = readyStateIndicatesHealthyRuntime(readyState, capState)
+    local mpsInformational = (
+        trim(backendReason or "") == ""
+        or trim(backendReason or "") == "mps_unavailable"
+    )
+    local hasHardImportFailures = (
+        hasError("audio_separator_missing")
+        or hasError("stemwerk_core_missing")
+        or hasError("python_missing")
+        or hasError("python_unusable")
+        or hasError("python_unsupported")
+        or hasError("ffmpeg_missing")
+        or hasError("ffmpeg_unusable")
+    )
+    local canAcceptMacIntelCpuFallback = (
+        OS == "macOS"
+        and MAC_ARCH == "x86_64"
+        and backend == "cpu"
+        and mpsInformational
+        and verification.pythonOk
+        and verification.ffmpegOk
+        and not hasHardImportFailures
+        and torchVersionPinnedCompatible(torchVersion)
+        and torchaudioVersion ~= ""
+    )
+    local canAcceptMacReadyHealthyState = (
+        OS == "macOS"
+        and readyHealthy
+        and trim(capState.BOOTSTRAP_STATUS or "") ~= "failed"
+        and verification.pythonOk
+        and verification.ffmpegOk
+        and not hasHardImportFailures
+        and (
+            trim(capState.VERIFICATION or "") == "ok"
+            or trim(capState.STATUS or "") == "ok"
+        )
+    )
+    if canAcceptMacIntelCpuFallback or bootstrapVerified then
+        removeError("torch_too_new_for_demucs")
+        removeError("torch_runtime_unsupported")
+        removeError("torch_runtime_probe_failed")
+        if torchaudioVersion ~= "" then
+            removeError("torchaudio_missing_for_demucs")
+        end
+    end
+    -- canAcceptMacReadyHealthyState is NOT applied to adjustedErrors: without
+    -- same-invocation identity between the cached ready_to_go/capabilities
+    -- snapshot and this current probe, cached "healthy" evidence may never
+    -- remove, suppress, or downgrade a current negative probe result (e.g.
+    -- torch_runtime_probe_failed). It is retained only below as disclosure
+    -- provenance via usedCachedReadyStateFallback.
+    local verifiedRuntimeOk = verification.pythonOk and verification.ffmpegOk and #adjustedErrors == 0
+    local result = {
+        adjustedErrors = adjustedErrors,
+        verifiedRuntimeOk = verifiedRuntimeOk,
+        runtimeDriftDetected = verifiedRuntimeOk and "no" or verification.runtimeDriftDetected,
+        runtimeDriftReason = verifiedRuntimeOk and "" or verification.runtimeDriftReason,
+        -- Disclosure only -- cached ready_to_go/capabilities looking healthy
+        -- is surfaced as historical/cached provenance here, but (per the
+        -- comment above) it never removes a current negative probe result,
+        -- so this can never silently fold into an ordinary "current probe
+        -- succeeded" verdict.
+        usedCachedReadyStateFallback = canAcceptMacReadyHealthyState == true,
+    }
+    result.torchVersion = firstNonEmpty(torchVersion, envJsonValue(envJson, "torch_version"), envJsonValue(envJson, "torch"))
+    result.torchaudioVersion = firstNonEmpty(torchaudioVersion, envJsonValue(envJson, "torchaudio_version"))
+    result.torchvisionVersion = firstNonEmpty(state.TORCHVISION_VERSION, envJsonValue(envJson, "torchvision_version"))
+    result.numpyVersion = firstNonEmpty(state.NUMPY_VERSION, envJsonValue(envJson, "numpy_version"))
+    result.numbaVersion = firstNonEmpty(state.NUMBA_VERSION, envJsonValue(envJson, "numba_version"))
+    result.llvmliteVersion = firstNonEmpty(state.LLVMLITE_VERSION, envJsonValue(envJson, "llvmlite_version"))
+    result.audioSeparatorVersion = firstNonEmpty(state.AUDIO_SEPARATOR_VERSION, envJsonValue(envJson, "audio_separator_version"))
+    result.onnxruntimeVersion = firstNonEmpty(state.ONNXRUNTIME_VERSION, envJsonValue(envJson, "onnxruntime_version"))
+    result.cudaAvailable = firstNonEmpty(state.CUDA_AVAILABLE, envJsonValue(envJson, "cuda_available"))
+    result.cudaCount = firstNonEmpty(state.CUDA_COUNT, envJsonValue(envJson, "cuda_count"))
+    result.torchHip = firstNonEmpty(state.TORCH_HIP, envJsonValue(envJson, "torch_hip"))
+    result.torchSupported = trim(verification.torchSupported or "")
+    result.torchaudioPresent = trim(verification.torchaudioPresent or "")
+    if verifiedRuntimeOk then
+        if result.torchSupported == "" or result.torchSupported == "no" then
+            result.torchSupported = "yes"
+        end
+        if result.torchaudioPresent == "" or result.torchaudioPresent == "no" then
+            result.torchaudioPresent = "yes"
+        end
+    end
+    result.runtimeVerifyDetail = trim(state.RUNTIME_VERIFY_DETAIL or "")
+    if verifiedRuntimeOk then
+        result.runtimeVerifyDetail = "ok"
+    elseif result.runtimeVerifyDetail == "" then
+        -- A current failure's exact reason must survive here too -- cached
+        -- ready-state health (canAcceptMacReadyHealthyState) must never
+        -- replace it with a vague "not_checked".
+        result.runtimeVerifyDetail = table.concat(adjustedErrors, ";")
+    end
+    return result
+end
+
+-- Builds the verify-only final message (the same text used for both the
+-- final-window display and Copy Summary -- there is only one text, so they
+-- can never disagree). When the run is not fully OK, every reason
+-- contributing to that -- including adjusted/current-evidence failures that
+-- the 5 basic file/dir checks below don't capture on their own (e.g. an
+-- unsupported Torch runtime with every file/path check still [OK]) -- must
+-- be visible here. A bare "one or more checks failed" with only [OK] rows
+-- underneath it is exactly the bug this closes.
+function buildCheckOnlyFinalMessage(checks, allOk, verdict, backend, drumsepStatus, dksSupported, normalStemsSupported, readyClassification)
+    verdict = verdict or {}
+    local finalMessage = {}
+    local allBasicChecksOk = true
+    for _, c in ipairs(checks or {}) do
+        if not c.ok then allBasicChecksOk = false end
+    end
+    -- A Check-only run where every basic file/dir check passed and the ONLY
+    -- unresolved condition is that the Torch runtime probe itself could not
+    -- complete (verdict.notProvenOnly) is truthfully different from a
+    -- genuine current failure: nothing was actually found broken,
+    -- verification was simply incomplete. Claiming "one or more checks
+    -- failed" / recommending Repair for that case is exactly the
+    -- false-failure-claim this closes -- see isNotProvenOnlyErrorSet.
+    -- deriveLinuxFinalPresentation is the same shared mapping the visible
+    -- final window (buildLinuxFinalRows/linuxDrawFinal) renders from, so
+    -- this text and the drawn UI can never disagree.
+    local presentation = deriveLinuxFinalPresentation(allOk, allBasicChecksOk, verdict)
+    if presentation.state == "ok" then
+        finalMessage[#finalMessage + 1] = "Verify only: runtime checks passed."
+        finalMessage[#finalMessage + 1] = "No files or settings were changed."
+    elseif presentation.state == "not_proven" then
+        finalMessage[#finalMessage + 1] = "Verify only: setup verification was incomplete."
+        finalMessage[#finalMessage + 1] = "Torch runtime could not be re-verified during this Check."
+    else
+        finalMessage[#finalMessage + 1] = "Verify only: one or more checks failed."
+        finalMessage[#finalMessage + 1] = "Run Repair / rerun setup to fix the installation."
+    end
+    finalMessage[#finalMessage + 1] = ""
+    for _, c in ipairs(checks or {}) do
+        finalMessage[#finalMessage + 1] = (c.ok and "[OK]  " or "[--]  ") .. c.label .. ": " .. tostring(c.detail)
+    end
+    if not allOk then
+        local reasonText = formatCheckErrors(verdict.adjustedErrors)
+        if reasonText ~= "none" then
+            finalMessage[#finalMessage + 1] = "[--]  Runtime checks: " .. reasonText
+        end
+    end
+    finalMessage[#finalMessage + 1] = ""
+    finalMessage[#finalMessage + 1] = "Detected backend: " .. tostring(backend)
+    -- drumsepStatus/dksSupported/normalStemsSupported come from
+    -- resolveDrumsepPolicyState, which (in this Check-only flow) has no live
+    -- DrumSep/model probe of its own and falls back to the cached
+    -- ready_to_go.env snapshot. The gating VALUES are unchanged (Repair/menu
+    -- behavior is out of scope for this fix); only the label below is new,
+    -- so a Check never reads as if it just re-verified DrumSep/models.
+    finalMessage[#finalMessage + 1] = "DrumSep: " .. tostring(drumsepStatus) .. " (from cached readiness state, not re-verified by this Check)"
+    finalMessage[#finalMessage + 1] = "DKS supported: " .. tostring(dksSupported)
+    finalMessage[#finalMessage + 1] = "Normal Stems supported: " .. tostring(normalStemsSupported)
+    if verdict.isCheckOnly and verdict.staleProvenance and #verdict.staleProvenance > 0 then
+        finalMessage[#finalMessage + 1] = ""
+        finalMessage[#finalMessage + 1] = "Historical/stale (not used for the result above):"
+        for _, note in ipairs(verdict.staleProvenance) do
+            finalMessage[#finalMessage + 1] = "  - " .. tostring(note)
+        end
+    end
+    if readyClassification and readyClassification.currentness ~= "invalid" then
+        finalMessage[#finalMessage + 1] = ""
+        finalMessage[#finalMessage + 1] = formatCachedReadyStateLine(readyClassification)
+        finalMessage[#finalMessage + 1] = "(cached/historical readiness above is not current -- it is not used to decide the Runtime result above)"
+    end
+    return finalMessage
+end
+
+function validatedCurrentLinuxProbe(deviceOut, probeErr, envJson, backend, profile)
+    if not deviceOut or trim(deviceOut) == "" then return nil end
+    if probeErr and trim(probeErr) ~= "" then return nil end
+    if not envJson or trim(envJson) == "" then return nil end
+
+    local candidate = {
+        ok = "true",
+        backend = trim(backend or ""),
+        profile = trim(profile or ""),
+        cudaAvailable = trim(envJsonValue(envJson, "cuda_available")),
+        cudaCount = trim(envJsonValue(envJson, "cuda_count")),
+        torchHip = trim(envJsonValue(envJson, "torch_hip")),
+    }
+    local cudaCount = tonumber(candidate.cudaCount)
+    local hipVersion = candidate.torchHip:match("^%d+%.%d+") ~= nil
+    local hipAbsent = candidate.torchHip == "" or candidate.torchHip == "null"
+
+    if candidate.profile ~= "linux-" .. candidate.backend then return nil end
+    if candidate.cudaAvailable ~= "true" and candidate.cudaAvailable ~= "false" then return nil end
+    if not cudaCount or cudaCount < 0 or cudaCount % 1 ~= 0 then return nil end
+    if candidate.backend == "rocm" then
+        if not hipVersion or candidate.cudaAvailable ~= "true" or cudaCount < 1 then return nil end
+    elseif candidate.backend == "cuda" then
+        if not hipAbsent or candidate.cudaAvailable ~= "true" or cudaCount < 1 then return nil end
+    elseif candidate.backend == "cpu" then
+        if not hipAbsent or candidate.cudaAvailable ~= "false" or cudaCount ~= 0 then return nil end
+    else
+        return nil
+    end
+    return candidate
+end
+
+verifyExistingSetup = function(runtime, separatorScript)
+    local stateFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+    local logFile = runtime.runtimeLogs .. PATH_SEP .. "bootstrap.log"
+    local pidFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.pid"
+    local capFile = runtime.runtimeState .. PATH_SEP .. "capabilities.env"
+    local state = parseStateFile(stateFile)
+    local capState = parseStateFile(capFile)
+    local readyState = readReadyState(runtime)
+    local effectiveState = buildVerifyOnlyState(runtime, state, capState, readyState)
+    local pythonPath = trim(resolvePath(effectiveState.PYTHON_PATH or effectiveState.VENV_PYTHON or capState.PYTHON_PATH or resolveLinuxPythonPath(effectiveState)))
+    local ffmpegPath = trim(resolvePath(effectiveState.FFMPEG_PATH or capState.FFMPEG_PATH or resolveLinuxFfmpegPath(effectiveState)))
+    local verification = verifyRuntimePaths(effectiveState, false)
+    if OS == "Linux" then
+        CURRENT_LINUX_PROBE = nil
+    end
+    local function runDeviceProbe()
+        if STEMWERK_SETUP_HEADLESS_TEST and type(STEMWERK_SETUP_TEST_HOOKS) == "table"
+            and type(STEMWERK_SETUP_TEST_HOOKS.probeRuntimeDevices) == "function" then
+            return STEMWERK_SETUP_TEST_HOOKS.probeRuntimeDevices(verification.pythonPath, separatorScript)
+        end
+        return probeRuntimeDevices(verification.pythonPath, separatorScript)
+    end
+    local probeCallOk, deviceOut, _, probeErr = pcall(runDeviceProbe)
+    if not probeCallOk then
+        probeErr = "device_probe_exception:" .. tostring(deviceOut)
+        deviceOut = nil
+    end
+    local envJson = extractEnvJson(deviceOut or "")
+    local deviceNames = collectDeviceNames(deviceOut or "")
+    local backend, backendReason = detectBackendFromProbe(deviceOut, envJson)
+    if probeErr and probeErr ~= "" then
+        backendReason = probeErr
+    end
+    local profile = profileForBackend(backend)
+
+    -- Publish current evidence only after the complete probe result has been
+    -- validated as one coherent Linux CPU/CUDA/ROCm observation. The old
+    -- evidence was cleared before the call above, so failure, exception, or
+    -- partial output leaves the invocation fail-neutral.
+    if OS == "Linux" then
+        local validatedProbe = validatedCurrentLinuxProbe(deviceOut, probeErr, envJson, backend, profile)
+        if validatedProbe then
+            CURRENT_LINUX_PROBE = validatedProbe
+        end
+    end
+
+    local checkProbe = reconcileCheckVerification(effectiveState, capState, readyState, verification, envJson, deviceNames, backend, backendReason, logFile)
+    local verifiedRuntimeOk = checkProbe.verifiedRuntimeOk
+    if verifiedRuntimeOk then
+        state.STATUS = "ok"
+        state.STATUS_REASON = ""
+        state.RUNTIME_VERIFY_DETAIL = "ok"
+    end
+    local stateStatus = state.STATUS or ""
+    local stateOk = fileExists(stateFile) and state and next(state) ~= nil
+        and (stateStatus == "ok" or stateStatus == "")
+
+    local checks = {
+        { label = "bootstrap.env",       ok = stateOk,
+          detail = fileExists(stateFile) and ("Status: " .. tostring(stateStatus ~= "" and stateStatus or "ok")) or "Not found" },
+        { label = "capabilities.env",    ok = fileExists(capFile),
+          detail = fileExists(capFile) and capFile or "Not found" },
+        { label = "Python path",         ok = pythonPath ~= "" and fileExists(pythonPath),
+          detail = pythonPath ~= "" and pythonPath or "Not set in bootstrap.env" },
+        buildFfmpegCheckRow(verification, ffmpegPath),
+        { label = "Virtual environment", ok = pathExists(runtime.venvDir),
+          detail = pathExists(runtime.venvDir) and runtime.venvDir or ("Not found: " .. tostring(runtime.venvDir)) },
+    }
+    local allBasicChecksOk = true
+    for _, c in ipairs(checks) do
+        if not c.ok then allBasicChecksOk = false end
+    end
+
+    local drumsepStatus, dksSupported, normalStemsSupported = resolveDrumsepPolicyState(readyState, profile, backend)
+    local allOk = allBasicChecksOk and verifiedRuntimeOk
+
+    -- Resolved Check-only verdict: built once, after every live probe and
+    -- reconciliation above is complete. Both the final-window rows
+    -- (buildLinuxFinalRows, via LINUX_SETUP.checkVerdict) and the Copy
+    -- Summary text (buildCheckOnlyFinalMessage, right below) are driven from
+    -- this SAME object, so they cannot disagree with each other or with the
+    -- live result.
+    local checkVerdict = buildCheckOnlyVerdict(verification, checkProbe, backend, backendReason, nil, deviceNames, capState, state)
+    -- Stashed so linuxDrawFinal (which only has LINUX_SETUP.checkVerdict, not
+    -- the local `checks` list above) can still gate the not-proven-only
+    -- OVERALL presentation on it via deriveLinuxFinalPresentation -- an
+    -- unrelated basic-check failure (e.g. missing FFmpeg) must still force
+    -- the overall headline/Repair guidance to failed even when the Torch
+    -- probe itself was merely not proven (see the MIXED-state tests).
+    checkVerdict.allBasicChecksOk = allBasicChecksOk
+
+    local readyClassification = classifyReadyState(readyState)
+    local finalMessage = buildCheckOnlyFinalMessage(checks, allOk, checkVerdict, backend, drumsepStatus, dksSupported, normalStemsSupported, readyClassification)
+
+    showDeferredFinalWindow(runtime, stateFile, logFile, finalMessage, allOk, separatorScript, nil, checkVerdict)
+end
+
+-- (showExistingRuntimeSetupMenu removed: replaced by non-blocking startExistingRuntimeSetupMenu below)
+
+startLinuxSetup = function(runtime, separatorScript, mode)
+    mode = tostring(mode or "repair")
+    if mode ~= "repair" and mode ~= "rebuild-venv" and mode ~= "drumsep-runtime" and mode ~= "drumsep-rocm-runtime" and mode ~= "ready-to-go-verify" then
+        mode = "repair"
+    end
+    -- Defense in depth: Drum Kit Split is unsupported on Intel macOS even if
+    -- this mode is somehow dispatched directly (bypassing the Setup action
+    -- screen, which already omits the choice -- see buildSetupMenuChoices).
+    -- Fail/return cleanly before touching any state file, log, or process;
+    -- never attempt to create or repair a DrumSep runtime here.
+    if (mode == "drumsep-runtime" or mode == "drumsep-rocm-runtime") and isIntelMacDksUnsupported() then
+        -- Reuse the same localized keys the main STEMwerk.lua GUI already
+        -- uses for this identical policy (showIntelMacDksPolicyBlock) instead
+        -- of a separate English-only message: setupText() resolves through
+        -- the same STEMwerk_I18N.lua/languages.lua dictionary, so EN/NL/DE
+        -- all come from the existing translations, not a new Setup-only copy.
+        local title = setupText("drumsep_intel_mac_unsupported_title", "Drum Kit Split unavailable on Intel Mac")
+        local body = setupText(
+            "drumsep_intel_mac_unsupported_body",
+            "Drum Kit Split is not available on Intel Mac in this release. Normal CPU stem separation, including the normal six-stem mode, remains available."
+        )
+        msgBox(title, body, 0)
+        return
+    end
+    local isDrumsepRuntime = mode == "drumsep-runtime"
+    local isDrumsepRocmRuntime = mode == "drumsep-rocm-runtime"
+    local stateFile = runtime.runtimeState .. PATH_SEP .. ((isDrumsepRuntime and "drumsep_runtime.env") or (isDrumsepRocmRuntime and "drumsep_runtime_rocm.env") or "bootstrap.env")
+    local logFile = runtime.runtimeLogs .. PATH_SEP .. ((isDrumsepRuntime and "drumsep_install.log") or (isDrumsepRocmRuntime and "drumsep_rocm_install.log") or "bootstrap.log")
+    local pidFile = runtime.runtimeState .. PATH_SEP .. ((isDrumsepRuntime and "drumsep_runtime.pid") or (isDrumsepRocmRuntime and "drumsep_rocm_runtime.pid") or "bootstrap.pid")
+    local capFile = runtime.runtimeState .. PATH_SEP .. "capabilities.env"
+    local guardPath = PATH_HELPER.getBootstrapGuardPath(runtime.runtimeState, PATH_SEP)
+    ensureDir(runtime.runtimeState)
+    ensureDir(runtime.runtimeLogs)
+
+    clearTransientSetupState(runtime)
+    if mode == "drumsep-runtime" then
+        appendSetupLog(runtime, "Drum Kit Split runtime setup started (" .. setupUiLabel() .. ")", true)
+        appendSetupLog(runtime, "Mode: drumsep-runtime", false)
+        appendSetupLog(runtime, "Target runtime: " .. tostring(runtime.base .. PATH_SEP .. ".venv-drumsep"), false)
+        appendSetupLog(runtime, "Keeping main runtime unchanged: " .. tostring(runtime.venvDir), false)
+    elseif mode == "drumsep-rocm-runtime" then
+        appendSetupLog(runtime, "Drum Kit Split ROCm runtime setup started (" .. setupUiLabel() .. ")", true)
+        appendSetupLog(runtime, "Mode: drumsep-rocm-runtime", false)
+        appendSetupLog(runtime, "Target runtime: " .. tostring(runtime.base .. PATH_SEP .. ".venv-drumsep-rocm"), false)
+        appendSetupLog(runtime, "Keeping main runtime unchanged: " .. tostring(runtime.venvDir), false)
+    elseif mode == "ready-to-go-verify" then
+        appendSetupLog(runtime, "Ready-to-go verify started (" .. setupUiLabel() .. ")", true)
+        appendSetupLog(runtime, "Mode: ready-to-go-verify", false)
+        appendSetupLog(runtime, "Non-destructive: verify cached models/runtimes and write ready_to_go.env only", false)
+        appendSetupLog(runtime, "Keeping main runtime unchanged: " .. tostring(runtime.venvDir), false)
+    elseif mode == "rebuild-venv" then
+        appendSetupLog(runtime, "Setup run started (" .. setupUiLabel() .. ")", true)
+        appendSetupLog(runtime, "Mode: rebuild-venv", false)
+        appendSetupLog(runtime, "Keeping downloaded models: " .. getModelCacheDir(), false)
+        appendSetupLog(runtime, "Removing virtual environment: " .. runtime.venvDir, false)
+        local expectedVenv = resolvePath((runtime and runtime.base or getRuntimeBase()) .. PATH_SEP .. ".venv")
+        local venvOk, venvReason, venvCanon, expectedVenvCanon = validateCanonicalDeleteTarget(runtime.venvDir, expectedVenv, "venv", true)
+        if not venvOk then
+            appendSetupLog(runtime, "Rebuild-venv blocked: " .. tostring(venvReason), false)
+            appendDeleteAudit("Rebuild-venv blocked reason=" .. tostring(venvReason) .. " target=" .. tostring(venvCanon) .. " expected=" .. tostring(expectedVenvCanon))
+            local verifyMsg = ""
+            if tostring(venvReason or ""):match("^canonical_") then
+                verifyMsg = "Could not verify runtime path safety. Rebuild was blocked.\n\n"
+            end
+            msgBox(
+                "STEMwerk Setup",
+                "Safety check blocked virtual environment rebuild.\n\n"
+                    .. verifyMsg
+                    .. "Target: " .. tostring(runtime.venvDir) .. "\n"
+                    .. "Reason: " .. tostring(venvReason or "path_safety") .. "\n"
+                    .. "Canonical target: " .. tostring(venvCanon or "(unresolved)") .. "\n"
+                    .. "Canonical expected: " .. tostring(expectedVenvCanon or "(unresolved)") .. "\n\n"
+                    .. "Nothing was deleted.",
+                16
+            )
+            return
+        end
+        local venvExistsBefore = pathExists(runtime.venvDir)
+        appendSetupLog(runtime, "Rebuild-venv target exists before delete: " .. tostring(venvExistsBefore), false)
+        appendSetupLog(runtime, "Rebuild-venv canonical target: " .. tostring(venvCanon or "(unresolved)"), false)
+        appendSetupLog(runtime, "Rebuild-venv canonical expected: " .. tostring(expectedVenvCanon or "(unresolved)"), false)
+        if venvExistsBefore then
+            local okRemove, removeReason, removeRc, removeOut = removeDirRecursive(runtime.venvDir)
+            if not okRemove then
+                appendSetupLog(
+                    runtime,
+                    "Rebuild-venv delete failed: reason=" .. tostring(removeReason) .. " rc=" .. tostring(removeRc),
+                    false
+                )
+                if removeOut and removeOut ~= "" then
+                    appendSetupLog(runtime, "Rebuild-venv delete output: " .. tostring(removeOut), false)
+                end
+                appendDeleteAudit(
+                    "Rebuild-venv delete failed path=" .. tostring(runtime.venvDir)
+                        .. " reason=" .. tostring(removeReason)
+                        .. " rc=" .. tostring(removeRc)
+                )
+                msgBox(
+                    "STEMwerk Setup",
+                    "Could not remove the virtual environment.\n\n"
+                        .. "Target: " .. tostring(runtime.venvDir) .. "\n"
+                        .. "Reason: " .. tostring(removeReason or "delete_failed") .. "\n\n"
+                        .. "Close REAPER and try again, or remove this folder manually.\n\n"
+                        .. "Log: " .. tostring(logFile),
+                    16
+                )
+                return
+            end
+        end
+        if pathExists(runtime.venvDir) then
+            appendSetupLog(runtime, "Rebuild-venv delete failed: target still exists after delete attempt", false)
+            appendDeleteAudit("Rebuild-venv delete failed path still exists=" .. tostring(runtime.venvDir))
+            msgBox(
+                "STEMwerk Setup",
+                "Could not remove the virtual environment.\n\n"
+                    .. "Target: " .. tostring(runtime.venvDir) .. "\n\n"
+                    .. "Close REAPER and try again, or remove this folder manually.\n\n"
+                    .. "Log: " .. tostring(logFile),
+                16
+            )
+            return
+        end
+    else
+        appendSetupLog(runtime, "Setup run started (" .. setupUiLabel() .. ")", true)
+        appendSetupLog(runtime, "Mode: repair", false)
+        appendSetupLog(runtime, "Keeping downloaded models: " .. getModelCacheDir(), false)
+    end
+    local sf = io.open(stateFile, "w")
+    if sf then
+        sf:write("STATUS=running\n")
+        sf:write("STATUS_REASON=\n")
+        sf:write("MODE=" .. tostring(mode) .. "\n")
+        sf:close()
+    end
+
+    local scriptPath = PATH_HELPER.getBootstrapScriptPath(INSTALL_ROOT, OS, PATH_SEP)
+    local launcherPath = PATH_HELPER.getBootstrapLauncherPath(INSTALL_ROOT, OS, PATH_SEP)
+    if not fileExists(scriptPath) then
+        PATH_HELPER.writeEnvFile(guardPath, {
+            STATUS = "failed",
+            REASON = "missing_bootstrap",
+            SCRIPT_PATH = scriptPath,
+            UPDATED_AT = os.time(),
+        })
+        msgBox("STEMwerk Setup", "Bootstrap script missing:\n\n" .. tostring(scriptPath), 0)
+        return
+    end
+
+    local envPrefix = linuxEnvPrefix()
+    local cmd
+    if fileExists(launcherPath) then
+        cmd = envPrefix .. '/bin/sh ' .. quoteArg(launcherPath)
+            .. " --runtime-base " .. quoteArg(runtime.base)
+            .. " --state-file " .. quoteArg(stateFile)
+            .. " --log-file " .. quoteArg(logFile)
+            .. " --mode " .. quoteArg(mode)
+            .. " --pid-file " .. quoteArg(pidFile)
+            .. " --bootstrap-script " .. quoteArg(scriptPath)
+    else
+        cmd = envPrefix .. '/bin/sh ' .. quoteArg(scriptPath)
+            .. " --runtime-base " .. quoteArg(runtime.base)
+            .. " --state-file " .. quoteArg(stateFile)
+            .. " --log-file " .. quoteArg(logFile)
+            .. " --mode " .. quoteArg(mode)
+            .. " </dev/null >" .. quoteArg(logFile) .. " 2>&1 & echo $! > " .. quoteArg(pidFile)
+    end
+
+    PATH_HELPER.writeEnvFile(guardPath, {
+        STATUS = "running",
+        REASON = "launching",
+        SCRIPT_PATH = scriptPath,
+        UPDATED_AT = os.time(),
+    })
+    local launchPending = (OS == "macOS")
+    if not launchPending then
+        exec(cmd, 20000)
+    end
+    gfx.init(setupWindowTitle(setupUiLabel()), SETUP_MENU_DEFAULT_W, SETUP_MENU_DEFAULT_H, 0, 120, 80)
+    LINUX_SETUP = {
+        runtime = runtime,
+        mode = mode,
+        separatorScript = separatorScript,
+        stateFile = stateFile,
+        logFile = logFile,
+        pidFile = pidFile,
+        capFile = capFile,
+        helpFile = (OS == "Linux") and (RAW_SCRIPT_DIR .. "STEMwerk_Linux_Setup_Guide.txt")
+            or "https://www.reaper.fm/userguide.php",
+        launchCmd = launchPending and cmd or nil,
+        launchPending = launchPending,
+        spinnerIndex = 1,
+        finalized = false,
+        finalMessage = nil,
+        pidSeen = false,
+        startedAt = os.time(),
+        finalSuccess = false,
+        summaryText = "",
+        lastMouseCap = 0,
+        lastMouseWheel = gfx.mouse_wheel or 0,
+        fontScale = getLinuxSetupFontScale(),
+        logScroll = 0,
+        followTail = true,
+        pendingFinalScrollReset = false,
+        stepFillByIndex = {},
+        lastStepIndex = 1,
+        lastProgressPct = 0,
+        geometryRestored = false,
+        windowGeometry = captureLinuxWindowGeometry(),
+    }
+    reaper.defer(linuxSetupTick)
+end
+
+-- Deferred tick for the existing-runtime setup mode selection menu.
+-- Draws the window, handles input, and dispatches to verifyExistingSetup /
+-- startLinuxSetup / cancel. Never blocks the REAPER UI thread.
+function existingRuntimeSetupMenuTick()
+    if not SETUP_MENU then return end
+    local m = SETUP_MENU
+    refreshSetupMenuChoiceLabels(m)
+    enforceSetupWindowMinimum(m)
+    local w, h = gfx.w, gfx.h
+
+    local outerPad = math.max(10, math.floor(w * 0.02))
+    local panelX = outerPad
+    local panelY = math.max(12, math.floor(h * 0.03))
+    local panelW = w - outerPad * 2
+    local panelH = h - panelY - outerPad
+    local bodyPad = math.max(10, linuxLineHeight(10))
+    local bodyX = panelX + bodyPad
+    local bodyY = panelY + bodyPad
+    local bodyW = panelW - (bodyPad * 2)
+    local choices = m.choices
+    local modal = m.confirmModal
+
+    local function cappedWrap(text, charWidth, maxLines)
+        local lines = wrapLine(tostring(text or ""), math.max(8, charWidth or 8))
+        if maxLines and #lines > maxLines then
+            local out = {}
+            for i = 1, maxLines do out[i] = lines[i] end
+            out[maxLines] = out[maxLines] .. " ..."
+            return out
+        end
+        return lines
+    end
+
+    local function ellipsizeToWidth(text, maxWidth, fontName, fontSize, fontFlags)
+        local raw = tostring(text or "")
+        local width = math.max(24, tonumber(maxWidth) or 24)
+        gfx.setfont(1, fontName or "Arial", fontSize or linuxFontSize(11), fontFlags or 0)
+        if gfx.measurestr(raw) <= width then
+            return raw
+        end
+        local ellipsis = "..."
+        local trimmed = raw
+        while #trimmed > 1 do
+            local codepointStart = #trimmed
+            while codepointStart > 1 do
+                local byte = trimmed:byte(codepointStart) or 0
+                if byte < 0x80 or byte > 0xBF then break end
+                codepointStart = codepointStart - 1
+            end
+            trimmed = trimmed:sub(1, codepointStart - 1)
+            local candidate = trimmed .. ellipsis
+            if gfx.measurestr(candidate) <= width then
+                return candidate
+            end
+        end
+        return ellipsis
+    end
+
+    local function compactModeSummaryLabel(choice)
+        local id = tostring(choice and choice.id or "")
+        if id == "verify" then return setupSummaryLabel(id, "Check only") end
+        if id == "repair" then return setupSummaryLabel(id, "Repair") end
+        if id == "rebuild-venv" then return setupSummaryLabel(id, "Rebuild venv") end
+        if id == "support-bundle" then return setupSummaryLabel(id, "Save bundle") end
+        if id == "open-logs" then return setupSummaryLabel(id, "Open logs") end
+        if id == "open-runtime" then return setupSummaryLabel(id, "Open runtime") end
+        if id == "drumsep-runtime" then
+            -- macOS (linuxGpuCapability nil): unchanged "DrumKit CPU".
+            -- Linux: reflect what capabilities.env actually evidences;
+            -- "unknown" gets the neutral generic label, never a guess.
+            local cap = choice and choice.linuxGpuCapability
+            if cap == "cuda" then return setupText("setup_summary_drumkit_cuda", "DrumKit CUDA") end
+            if cap == "cpu" then return setupText("setup_summary_drumkit_cpu", "DrumKit CPU") end
+            if cap == "unknown" then return setupText("setup_summary_drumkit_generic", "DrumKit") end
+            return setupSummaryLabel(id, "DrumKit CPU")
+        end
+        if id == "drumsep-rocm-runtime" then return setupSummaryLabel(id, "DrumKit ROCm") end
+        if id == "drumsep-cuda-runtime" then return setupSummaryLabel(id, "DrumKit CUDA") end
+        if id == "drumsep-directml-runtime" then return setupSummaryLabel(id, "DrumKit DML") end
+        if id == "delete-models" then return setupSummaryLabel(id, "Delete models") end
+        if id == "delete-runtime" then return setupSummaryLabel(id, "Delete runtime") end
+        if id == "cancel" then return setupSummaryLabel(id, "Cancel") end
+        return tostring(choice and choice.label or ""):gsub("%.%.%.$", "")
+    end
+
+    -- Zoom controls: Ctrl+wheel, +/- and 0 use shared persisted scale helpers.
+    local wheel = gfx.mouse_wheel or 0
+    local lastWheel = m.lastMouseWheel or 0
+    if wheel ~= lastWheel then
+        local ctrlHeld = ((gfx.mouse_cap or 0) & 4) == 4
+        if ctrlHeld then
+            if wheel > lastWheel then
+                adjustLinuxSetupFontScale(LINUX_SETUP_FONT_SCALE_STEP)
+            else
+                adjustLinuxSetupFontScale(-LINUX_SETUP_FONT_SCALE_STEP)
+            end
+        end
+        m.lastMouseWheel = wheel
+    end
+
+    -- Background
+    local themeAppBg = setupThemeColor("appBg", { 0.03, 0.03, 0.04 })
+    local themeAccent = setupThemeColor("accent", { 0.97, 0.55, 0.05 })
+    local themePanelBg = setupThemeColor("panelBg", { 0.08, 0.08, 0.09 })
+    local themeCardBg = setupThemeColor("cardBg", { 0.06, 0.06, 0.07 })
+    local themeBorder = setupThemeColor("border", { 0.26, 0.26, 0.29 })
+    local themeText = setupThemeColor("textPrimary", { 0.92, 0.92, 0.94 })
+    local themeTextSecondary = setupThemeColor("textSecondary", { 0.55, 0.57, 0.62 })
+    local themeTextMuted = setupThemeColor("textMuted", { 0.40, 0.42, 0.46 })
+    local themeTooltipBg = setupThemeColor("tooltipBg", { 0.14, 0.14, 0.15 })
+    local themeTooltipBorder = setupThemeColor("tooltipBorder", { 0.26, 0.26, 0.30 })
+    local themeTooltipText = setupThemeColor("tooltipText", { 0.85, 0.87, 0.90 })
+    local themeButtonBg = setupThemeColor("buttonBg", { 0.16, 0.16, 0.17 })
+    local themeButtonHover = setupThemeColor("buttonHoverBg", { 0.24, 0.24, 0.26 })
+    gfx.set(themeAppBg[1], themeAppBg[2], themeAppBg[3], 1)
+    gfx.rect(0, 0, w, h, 1)
+    gfx.set(themeAccent[1], themeAccent[2], themeAccent[3], 1)
+    gfx.rect(0, 0, w, math.max(8, linuxLineHeight(8)), 1)
+    drawLinuxPanel(panelX, panelY, panelW, panelH, { themePanelBg[1], themePanelBg[2], themePanelBg[3], 1 }, { themeBorder[1], themeBorder[2], themeBorder[3], 1 })
+
+    local scale = m.fontScale or 1.0
+    local compact = (w < 760 or h < 460 or scale >= 1.8)
+    local tiny = (w < 560 or h < 360)
+    local showSubs = not compact
+
+    local cols = (scale >= 2.2 and bodyW >= 900) and 4 or 3
+    -- Keep the established three-column action grid at high text zoom. The
+    -- window minimum still leaves useful card widths, while dropping to two
+    -- columns would turn the Intel nine-action screen into five tall rows and
+    -- collide with the footer. Card titles are width-capped below instead.
+    if bodyW < 700 then cols = 2 end
+    if bodyW < 420 then cols = 1 end
+
+    local btnGapX = math.max(8, math.floor(linuxLineHeight(compact and 5 or 8)))
+    local btnGapY = math.max(8, math.floor(linuxLineHeight(compact and 5 or 8)))
+
+    local function buildButtonLayout(colCount, withSubs)
+        local btnW = math.floor((bodyW - btnGapX * (colCount - 1)) / colCount)
+        local titleByChoice = {}
+        local subByChoice = {}
+        local labelH = linuxLineHeight(16)
+        local subH = linuxLineHeight(12)
+        local titleMaxLines = 1
+        local subMaxLines = 1
+        local titleChars = math.max(8, math.floor((btnW - 24) / math.max(6, linuxFontSize(14) * 0.56)))
+        local titleCap = withSubs and 2 or 1
+        for i, c in ipairs(choices) do
+            local titleLines = cappedWrap(c.label, titleChars, titleCap)
+            for lineIndex, line in ipairs(titleLines) do
+                titleLines[lineIndex] = ellipsizeToWidth(line, btnW - 24, "Arial Bold", linuxFontSize(14), 0)
+            end
+            titleByChoice[i] = titleLines
+            titleMaxLines = math.max(titleMaxLines, #titleLines)
+        end
+        if withSubs then
+            local subChars = math.max(8, math.floor((btnW - 24) / math.max(6, linuxFontSize(10) * 0.56)))
+            local subCap = (scale >= 2.4) and 1 or 2
+            for i, c in ipairs(choices) do
+                local lines = cappedWrap(c.sub, subChars, subCap)
+                for lineIndex, line in ipairs(lines) do
+                    lines[lineIndex] = ellipsizeToWidth(line, btnW - 24, "Arial", linuxFontSize(10), 0)
+                end
+                subByChoice[i] = lines
+                subMaxLines = math.max(subMaxLines, #lines)
+            end
+        else
+            for i = 1, #choices do subByChoice[i] = {} end
+        end
+
+        local topPad = math.max(10, linuxLineHeight(compact and 5 or 9))
+        local bottomPad = math.max(10, linuxLineHeight(compact and 5 or 9))
+        local innerGap = withSubs and math.max(4, linuxLineHeight(4)) or 0
+        local labelBlockH = titleMaxLines * labelH
+        local subtitleBlock = withSubs and (subMaxLines * subH) or 0
+        local btnH = math.max(58, topPad + labelBlockH + innerGap + subtitleBlock + bottomPad)
+        local rows = math.ceil(#choices / colCount)
+        local btnBlockH = rows * btnH + (rows - 1) * btnGapY
+        local btnY = panelY + panelH - btnBlockH - math.max(10, linuxLineHeight(10))
+        return {
+            cols = colCount,
+            gridX = bodyX + math.floor((bodyW - ((btnW * colCount) + (btnGapX * (colCount - 1)))) / 2),
+            btnW = btnW,
+            btnH = btnH,
+            btnY = btnY,
+            labelH = labelH,
+            labelBlockH = labelBlockH,
+            subH = subH,
+            innerGap = innerGap,
+            subtitleBlock = subtitleBlock,
+            titleByChoice = titleByChoice,
+            subByChoice = subByChoice,
+        }
+    end
+
+    local footerText = string.format(setupText("setup_footer_zoom", "Ctrl+wheel zooms text. Use +/- or 0 for text size. Esc = cancel.  Text %.0f%%"), scale * 100)
+    if compact then
+        footerText = string.format(setupText("setup_footer_zoom_compact", "Ctrl+wheel / +/- / 0. Esc = cancel.  Text %.0f%%"), scale * 100)
+    end
+    gfx.setfont(1, "Arial", linuxFontSize(11))
+    local footerChars = math.max(16, math.floor(bodyW / math.max(6, linuxFontSize(11) * 0.56)))
+    local footerLines = cappedWrap(footerText, footerChars, compact and 1 or 2)
+    local footerLineH = linuxLineHeight(14)
+    local footerH = #footerLines * footerLineH
+    local footerBottomPad = math.max(8, linuxLineHeight(8))
+    local footerY = panelY + panelH - footerBottomPad - footerH
+    local tooltipTextH = linuxLineHeight(14)
+    local tooltipBoxH = tooltipTextH + 4
+    local tooltipY = footerY - math.max(6, linuxLineHeight(6)) - tooltipBoxH
+    local layout = buildButtonLayout(cols, showSubs)
+    local rows = math.ceil(#choices / layout.cols)
+    local btnBlockH = (rows * layout.btnH) + ((rows - 1) * btnGapY)
+    local minButtonGap = math.max(8, linuxLineHeight(8))
+    layout.btnY = tooltipY - minButtonGap - btnBlockH
+    local infoBottom = layout.btnY - minButtonGap
+
+    local topColGap = math.max(12, linuxLineHeight(10))
+    local utilityState = m.utilityControlsState or {}
+    local utilityGap = math.max(8, linuxLineHeight(8))
+    local utilitySize = math.max(linuxLineHeight(18), 18)
+    local utilityY = panelY + math.max(8, linuxLineHeight(6))
+    GUI.uiClickedThisFrame = false
+    UI_CONTROLS.drawUtilityControls({
+        S = function(v) return math.max(1, math.floor((v * scale) + 0.5)) end,
+        w = w - panelX,
+        mx = gfx.mouse_x,
+        my = gfx.mouse_y,
+        mouseDown = (gfx.mouse_cap & 1) == 1,
+        rightMouseDown = (gfx.mouse_cap & 2) == 2,
+        state = utilityState,
+        iconScale = 0.66,
+        themeSize = utilitySize,
+        themeY = utilityY,
+        setLanguageFn = setLanguage,
+    })
+    m.utilityControlsState = utilityState
+    local utilityBottom = utilityY + utilitySize
+    local summaryMinW = linuxLineHeight(176)
+    local summaryMaxW = math.min(linuxLineHeight(220), math.floor(bodyW * 0.34))
+    local summaryW = math.max(summaryMinW, math.floor(bodyW * 0.29))
+    summaryW = math.min(summaryW, summaryMaxW)
+    local minLeftColW = compact
+        and math.max(linuxLineHeight(120), math.floor(bodyW * 0.40))
+        or math.max(linuxLineHeight(240), math.floor(bodyW * 0.52))
+    local maxSummaryFromBody = math.max(linuxLineHeight(132), bodyW - minLeftColW - topColGap)
+    if scale >= 1.4 then
+        summaryW = math.max(summaryW, math.floor(bodyW * (compact and 0.58 or 0.44)))
+    end
+    summaryW = math.min(summaryW, maxSummaryFromBody)
+    local leftColW = bodyW - summaryW - topColGap
+    if leftColW < minLeftColW then
+        leftColW = minLeftColW
+        summaryW = bodyW - leftColW - topColGap
+    end
+    if summaryW < linuxLineHeight(132) then
+        summaryW = linuxLineHeight(132)
+        leftColW = bodyW - summaryW - topColGap
+    end
+    local summaryX = bodyX + leftColW + topColGap
+    local summaryY = utilityBottom + utilityGap
+    local summaryInnerW = summaryW - 24
+    local summaryChars = math.max(12, math.floor(summaryInnerW / math.max(6, linuxFontSize(10) * 0.54)))
+
+    -- Info content is drawn only when it fits; this prevents overlap in tiny windows.
+    local y = bodyY
+    local titleText = "werk Setup [" .. setupUiLabel() .. "]"
+    gfx.setfont(1, "Arial", linuxFontSize(22))
+    titleText = ellipsizeToWidth(titleText, leftColW - gfx.measurestr("STEM"), "Arial Bold", linuxFontSize(22), 0)
+    drawStemwerkInline(bodyX, y, linuxFontSize(22), "", titleText)
+    y = y + linuxLineHeight(30)
+
+    gfx.setfont(1, "Arial Bold", linuxFontSize(14))
+    gfx.set(themeText[1], themeText[2], themeText[3], 1)
+    gfx.x = bodyX
+    gfx.y = y
+    gfx.drawstr(ellipsizeToWidth(setupText("setup_existing_runtime_found", "Existing runtime found. Choose what to do:"), leftColW, "Arial Bold", linuxFontSize(14), 0))
+    y = y + linuxLineHeight(26)
+
+    -- Environment details card: Runtime/Models/Setup script/Recorded setup
+    -- version are grouped into one bordered info block so they read as a
+    -- single related unit instead of three separate floating pieces. Same
+    -- data sources, same wrap/ellipsis helpers, same row order as before --
+    -- only the container and shared left inset are new.
+    if not tiny then
+        local groupPad = math.max(10, linuxLineHeight(10))
+        local rowGap = math.max(6, linuxLineHeight(6))
+        local groupInnerW = leftColW - (groupPad * 2)
+        local rowH = linuxLineHeight(16)
+
+        gfx.setfont(1, "Arial", linuxFontSize(12))
+        local runtimeLabel = setupText("setup_runtime_label", "Runtime:")
+        local modelLabel = setupText("setup_models_label", "Models: ")
+
+        -- Version info block
+        local cv = m.currentVersion or ""
+        local lv = m.lastSetupVersion or ""
+        local showVersionRows = (cv ~= "" or lv ~= "")
+        local scriptLabel = setupText("setup_script_label", "Setup script") .. ":"
+        local recordedLabel = setupText("setup_last_run_label", "Recorded setup version") .. ":"
+
+        -- All four rows share one value column so the block reads as an
+        -- aligned table rather than four independently-indented lines.
+        local labelW = math.max(gfx.measurestr(runtimeLabel), gfx.measurestr(modelLabel))
+        if showVersionRows then
+            labelW = math.max(labelW, gfx.measurestr(scriptLabel), gfx.measurestr(recordedLabel))
+        end
+        local valueX = labelW + 8
+        local valueW = math.max(20, groupInnerW - valueX)
+
+        local runtimeValue = ellipsizeToWidth(tostring(m.runtime.base), valueW, "Courier New", linuxFontSize(12), 0)
+        local modelValue = ellipsizeToWidth(tostring(m.modelDir), valueW, "Arial", linuxFontSize(12), 0)
+
+        local scriptValue, recordedValue
+        if showVersionRows then
+            scriptValue = "v" .. (cv ~= "" and cv or "?")
+            if lv ~= "" then
+                recordedValue = "v" .. lv
+            else
+                recordedValue = setupText("setup_unknown", "(unknown)")
+            end
+        end
+
+        local rowCount = showVersionRows and 4 or 2
+        local groupContentH = (rowH * rowCount) + (rowGap * (rowCount - 1))
+        local groupH = groupContentH + (groupPad * 2)
+
+        if y + groupH <= infoBottom then
+            drawLinuxPanel(bodyX, y, leftColW, groupH, { themeCardBg[1], themeCardBg[2], themeCardBg[3], 1 }, { themeBorder[1], themeBorder[2], themeBorder[3], 1 })
+
+            local rowX = bodyX + groupPad
+            local rowY = y + groupPad
+
+            gfx.setfont(1, "Arial", linuxFontSize(12))
+            gfx.set(themeTextSecondary[1], themeTextSecondary[2], themeTextSecondary[3], 1)
+            gfx.x = rowX
+            gfx.y = rowY
+            gfx.drawstr(runtimeLabel)
+            gfx.setfont(1, "Courier New", linuxFontSize(12))
+            gfx.set(themeText[1], themeText[2], themeText[3], 1)
+            gfx.x = rowX + valueX
+            gfx.y = rowY
+            gfx.drawstr(runtimeValue)
+            rowY = rowY + rowH + rowGap
+
+            gfx.setfont(1, "Arial", linuxFontSize(12))
+            gfx.set(themeTextSecondary[1], themeTextSecondary[2], themeTextSecondary[3], 1)
+            gfx.x = rowX
+            gfx.y = rowY
+            gfx.drawstr(modelLabel)
+            gfx.set(themeText[1], themeText[2], themeText[3], 1)
+            gfx.x = rowX + valueX
+            gfx.y = rowY
+            gfx.drawstr(modelValue)
+            rowY = rowY + rowH
+
+            if showVersionRows then
+                rowY = rowY + rowGap
+                gfx.setfont(1, "Arial", linuxFontSize(12))
+                gfx.set(themeTextSecondary[1], themeTextSecondary[2], themeTextSecondary[3], 1)
+                gfx.x = rowX
+                gfx.y = rowY
+                gfx.drawstr(scriptLabel)
+                gfx.set(themeText[1], themeText[2], themeText[3], 1)
+                gfx.x = rowX + valueX
+                gfx.y = rowY
+                gfx.drawstr(scriptValue)
+                rowY = rowY + rowH + rowGap
+
+                gfx.setfont(1, "Arial", linuxFontSize(12))
+                gfx.set(themeTextSecondary[1], themeTextSecondary[2], themeTextSecondary[3], 1)
+                gfx.x = rowX
+                gfx.y = rowY
+                gfx.drawstr(recordedLabel)
+                gfx.set(themeText[1], themeText[2], themeText[3], 1)
+                gfx.x = rowX + valueX
+                gfx.y = rowY
+                gfx.drawstr(recordedValue)
+            end
+
+            y = y + groupH + 10
+        end
+    end
+
+    if OS == "Windows" and m.windowsOverview then
+        local o = m.windowsOverview
+        local statusLine = "Last setup: " .. tostring(prettySetupStatus(o.setupStatus))
+        if trim(o.setupReason or "") ~= "" then
+            statusLine = statusLine .. " (" .. tostring(windowsSafeReasonText(prettySetupReason(o.setupReason))) .. ")"
+        end
+        local rows = {
+            "Profile/backend: " .. tostring(o.profile) .. " / " .. tostring(o.backend),
+            "Python: " .. tostring(o.pythonPath) .. " [" .. tostring(o.pythonSource) .. "]",
+            "FFmpeg: " .. tostring(o.ffmpegPath),
+            "Verification: " .. tostring(o.verification),
+            "audio_separator: " .. tostring(o.deps.audio_separator),
+            "stemwerk_core: " .. tostring(o.deps.stemwerk_core),
+            "samplerate: " .. tostring(o.deps.samplerate),
+            "julius: " .. tostring(o.deps.julius),
+        }
+        if y + linuxLineHeight(16) <= infoBottom then
+            gfx.setfont(1, "Arial", linuxFontSize(12))
+            gfx.set(o.needsRepair and 0.97 or 0.55, o.needsRepair and 0.80 or 0.57, o.needsRepair and 0.15 or 0.62, 1)
+            gfx.x = bodyX
+            gfx.y = y
+            gfx.drawstr(ellipsizeToWidth(statusLine, leftColW, "Arial", linuxFontSize(12), 0))
+            y = y + linuxLineHeight(16)
+        end
+        local rowChars = math.max(18, math.floor((leftColW - 20) / math.max(6, linuxFontSize(11) * 0.56)))
+        gfx.setfont(1, "Arial", linuxFontSize(11))
+        gfx.set(themeTextSecondary[1], themeTextSecondary[2], themeTextSecondary[3], 1)
+        for _, line in ipairs(rows) do
+            local wrapped = cappedWrap(line, rowChars, 2)
+            for _, wl in ipairs(wrapped) do
+                if y + linuxLineHeight(14) > infoBottom then break end
+                gfx.x = bodyX
+                gfx.y = y
+                gfx.drawstr(wl)
+                y = y + linuxLineHeight(14)
+            end
+            if y + linuxLineHeight(14) > infoBottom then break end
+        end
+    end
+
+    -- 2.3.1.1: a single, non-duplicate, non-alarmist update notice. A newer
+    -- Setup script than what was last recorded does not by itself mean
+    -- Repair is required -- Check only can already prove the runtime is
+    -- fully healthy and policy-compliant, so this must never assert "Repair
+    -- recommended" unconditionally. It only ever advises: run Check only
+    -- first, then Repair only if Check reports something is actually
+    -- needed. (See the models-kept notice below, and the "Models are kept"
+    -- headline in the buttons themselves, for the models guarantee.)
+    if not compact and OS ~= "Windows" and y + linuxLineHeight(18) <= infoBottom then
+        gfx.setfont(1, "Arial", linuxFontSize(12))
+        gfx.set(0.38, 0.72, 0.46, 1)
+        gfx.x = bodyX
+        gfx.y = y
+        gfx.drawstr(ellipsizeToWidth(setupText("setup_models_kept_notice", "Models are kept in Check only, Repair, and Rebuild venv."), leftColW, "Arial", linuxFontSize(12), 0))
+        y = y + linuxLineHeight(18)
+    end
+
+    if not compact and OS ~= "Windows" and y + linuxLineHeight(18) <= infoBottom then
+        gfx.setfont(1, "Arial", linuxFontSize(12))
+        gfx.set(0.90, 0.52, 0.24, 1)
+        gfx.x = bodyX
+        gfx.y = y
+        gfx.drawstr(ellipsizeToWidth(setupText("setup_destructive_actions_notice", "Delete models... and Delete runtime... are destructive advanced actions."), leftColW, "Arial", linuxFontSize(12), 0))
+        y = y + linuxLineHeight(18)
+    end
+
+    if y + linuxLineHeight(18) <= infoBottom then
+        gfx.setfont(1, "Arial Bold", linuxFontSize(13))
+        if m.updateDetected then
+            gfx.set(0.97, 0.80, 0.15, 1)
+            gfx.x = bodyX
+            gfx.y = y
+            -- Windows has no Repair/Rebuild venv button (install/repair is
+            -- owned by the external installer), so it must never point at a
+            -- hidden action -- a dedicated key, not a repurposed shared one.
+            if OS == "Windows" then
+                gfx.drawstr(ellipsizeToWidth(setupText("setup_update_detected_choose_action_windows", "Setup script updated - run Check only; re-run the STEMwerk installer if it reports changes are needed."), leftColW, "Arial Bold", linuxFontSize(13), 0))
+            else
+                gfx.drawstr(ellipsizeToWidth(setupText("setup_update_detected_choose_action", "Setup script updated since last run - run Check only first; Repair only if it reports changes are needed."), leftColW, "Arial Bold", linuxFontSize(13), 0))
+            end
+        else
+            gfx.set(0.20, 0.92, 0.28, 1)
+            gfx.x = bodyX
+            gfx.y = y
+            gfx.drawstr(ellipsizeToWidth(setupText("setup_existing_runtime_choose_action", "Existing runtime detected - choose an action below"), leftColW, "Arial Bold", linuxFontSize(13), 0))
+        end
+        y = y + linuxLineHeight(22)
+    end
+
+    -- True two-column header: runtime/status info on the left, compact Modes legend on the right.
+    local midPanelY = summaryY
+    local perItem = linuxLineHeight(14)
+    local cv = m.currentVersion or ""
+    local lv = m.lastSetupVersion or ""
+    local verRow = ""
+    if cv ~= "" then
+        verRow = setupText("setup_script_short_label", "Script") .. " v" .. cv
+        if lv ~= "" then
+            verRow = verRow .. "  |  " .. setupText("setup_last_setup_short_label", "Last setup") .. " v" .. lv
+            if m.updateDetected then verRow = verRow .. "  <- " .. setupText("setup_update_short", "update") end
+        end
+    end
+    local hasVerRow = verRow ~= ""
+    local showVerRow = hasVerRow and not compact
+    local legendCols = 1
+    if scale >= 2.2 then
+        legendCols = 4
+    elseif scale >= 1.4 then
+        legendCols = 2
+    end
+    legendCols = math.max(1, math.min(legendCols, #choices))
+    local legendColGap = math.max(8, linuxLineHeight(compact and 5 or 6))
+    local legendCellW = math.floor((summaryInnerW - (legendColGap * (legendCols - 1))) / legendCols)
+    local legendLineH = linuxLineHeight(compact and 11 or 12)
+    local legendTextW = math.max(24, legendCellW - 10)
+    local summaryRows = {}
+    local legendMaxLines = 1
+    for i, c in ipairs(choices) do
+        local summaryLabel = compactModeSummaryLabel(c)
+        local summaryChars = math.max(4, math.floor(legendTextW / math.max(6, linuxFontSize(10) * 0.54)))
+        local summaryLines = cappedWrap(summaryLabel, summaryChars, compact and 2 or 1)
+        for lineIndex, line in ipairs(summaryLines) do
+            summaryLines[lineIndex] = ellipsizeToWidth(line, legendTextW, "Arial", linuxFontSize(10), 0)
+        end
+        summaryRows[#summaryRows + 1] = {
+            accent = c.accent,
+            lines = summaryLines,
+        }
+        legendMaxLines = math.max(legendMaxLines, #summaryLines)
+    end
+    local headerGap = math.max(8, linuxLineHeight(compact and 4 or 8))
+    perItem = math.max(perItem, legendMaxLines * legendLineH)
+    local legendGridRows = math.ceil(#summaryRows / legendCols)
+    local legendPad = compact and 6 or 10
+    local legendHeaderH = linuxLineHeight(compact and 14 or 16)
+    local contentH = legendPad + legendHeaderH
+        + (showVerRow and linuxLineHeight(14) or 0)
+        + (legendGridRows * perItem)
+        + legendPad
+    local midPanelH = contentH
+    if midPanelH >= linuxLineHeight(40) then
+        drawLinuxPanel(summaryX, midPanelY, summaryW, midPanelH, { themeCardBg[1], themeCardBg[2], themeCardBg[3], 1 }, { themeBorder[1], themeBorder[2], themeBorder[3], 1 })
+
+        local iy = midPanelY + legendPad
+        gfx.setfont(1, "Arial Bold", linuxFontSize(12))
+        gfx.set(themeText[1], themeText[2], themeText[3], 1)
+        gfx.x = summaryX + 12
+        gfx.y = iy
+        gfx.drawstr(setupText("setup_modes_title", "Modes"))
+        iy = iy + legendHeaderH
+
+        if showVerRow and iy + linuxLineHeight(14) <= midPanelY + midPanelH - legendPad then
+            gfx.setfont(1, "Arial", linuxFontSize(10))
+            if m.updateDetected then
+                gfx.set(0.97, 0.80, 0.15, 1)
+            else
+                gfx.set(themeTextSecondary[1], themeTextSecondary[2], themeTextSecondary[3], 1)
+            end
+            gfx.x = summaryX + 12
+            gfx.y = iy
+            gfx.drawstr(ellipsizeToWidth(verRow, summaryInnerW, "Arial", linuxFontSize(10), 0))
+            iy = iy + linuxLineHeight(14)
+        end
+
+        for i = 1, #summaryRows do
+            local row = summaryRows[i]
+            local gridRow = math.floor((i - 1) / legendCols)
+            local gridCol = (i - 1) % legendCols
+            local itemX = summaryX + 12 + gridCol * (legendCellW + legendColGap)
+            local itemY = iy + gridRow * perItem
+            local itemTextH = #row.lines * legendLineH
+            local textY = itemY + math.max(0, math.floor((perItem - itemTextH) / 2))
+            gfx.set(row.accent[1], row.accent[2], row.accent[3], 1)
+            gfx.rect(itemX, itemY + math.max(1, math.floor((perItem - math.max(7, linuxLineHeight(7))) / 2)), 5, math.max(7, linuxLineHeight(7)), 1)
+            gfx.setfont(1, "Arial", linuxFontSize(10))
+            gfx.set(themeText[1], themeText[2], themeText[3], 1)
+            for _, line in ipairs(row.lines) do
+                gfx.x = itemX + 10
+                gfx.y = textY
+                gfx.drawstr(line)
+                textY = textY + legendLineH
+            end
+        end
+    end
+
+    local headerBottom = math.max(y, midPanelY + midPanelH)
+    -- Retain the footer-derived lower anchor as the available-space limit,
+    -- then distribute the flexible space around the action grid instead of
+    -- leaving one large void above it. A little less than half stays above
+    -- the cards, keeping them related to the status content while preserving
+    -- a clear footer region at the default and larger window sizes.
+    layout.btnY = math.max(layout.btnY, headerBottom + headerGap)
+    do
+        local minimumActionY = headerBottom + headerGap
+        local flexibleSpace = math.max(0, layout.btnY - minimumActionY)
+        layout.btnY = math.max(minimumActionY,
+            math.min(layout.btnY, minimumActionY + math.floor(flexibleSpace * 0.42)))
+    end
+
+    local hoveredChoice = nil
+    local chosen = nil
+    for i, c in ipairs(choices) do
+        local row = math.floor((i - 1) / layout.cols)
+        local col = (i - 1) % layout.cols
+        local bx = layout.gridX + col * (layout.btnW + btnGapX)
+        local by = layout.btnY + row * (layout.btnH + btnGapY)
+        local hot = isMouseIn(bx, by, layout.btnW, layout.btnH)
+        if hot then hoveredChoice = c end
+
+        local acc = c.accent
+        local topH = math.max(5, linuxLineHeight(5))
+        gfx.set(themeButtonBg[1], themeButtonBg[2], themeButtonBg[3], 1)
+        gfx.rect(bx, by, layout.btnW, layout.btnH, 1)
+        gfx.set(themeBorder[1], themeBorder[2], themeBorder[3], 1)
+        gfx.rect(bx, by, layout.btnW, layout.btnH, 0)
+        gfx.set(acc[1], acc[2], acc[3], hot and 1.0 or 0.72)
+        gfx.rect(bx, by, layout.btnW, topH, 1)
+        if hot then
+            gfx.set(themeButtonHover[1], themeButtonHover[2], themeButtonHover[3], 0.90)
+            gfx.rect(bx + 1, by + topH + 1, layout.btnW - 2, layout.btnH - topH - 2, 1)
+        end
+
+        local titleLines = layout.titleByChoice[i] or { c.label }
+        local subLines = layout.subByChoice[i] or {}
+        local contentH = layout.labelBlockH + ((layout.subtitleBlock > 0) and (layout.innerGap + layout.subtitleBlock) or 0)
+        local contentY = by + math.max(6, math.floor((layout.btnH - contentH) / 2))
+
+        gfx.setfont(1, "Arial Bold", linuxFontSize(14))
+        gfx.set(themeText[1], themeText[2], themeText[3], 1)
+        local titleY = contentY
+        for _, line in ipairs(titleLines) do
+            local lw = gfx.measurestr(line)
+            gfx.x = bx + math.floor((layout.btnW - lw) / 2)
+            gfx.y = titleY
+            gfx.drawstr(line)
+            titleY = titleY + layout.labelH
+        end
+
+        if #subLines > 0 then
+            gfx.setfont(1, "Arial", linuxFontSize(10))
+            gfx.set(themeTextSecondary[1], themeTextSecondary[2], themeTextSecondary[3], hot and 1.0 or 0.92)
+            local subY = contentY + layout.labelBlockH + layout.innerGap
+            for _, line in ipairs(subLines) do
+                local sw = gfx.measurestr(line)
+                gfx.x = bx + math.floor((layout.btnW - sw) / 2)
+                gfx.y = subY
+                gfx.drawstr(line)
+                subY = subY + layout.subH
+            end
+        end
+    end
+
+    -- Optional tooltip line for hovered action (extra user info)
+    if hoveredChoice then
+        local tip = hoveredChoice.label .. ": " .. hoveredChoice.sub
+        gfx.setfont(1, "Arial", linuxFontSize(11))
+        local tipChars = math.max(14, math.floor(bodyW / math.max(6, linuxFontSize(11) * 0.56)))
+        local tipLines = cappedWrap(tip, tipChars, 1)
+        local tipY = tooltipY + math.max(1, math.floor((tooltipBoxH - tooltipTextH) / 2))
+        if tooltipY >= bodyY then
+            gfx.set(themeTooltipBg[1], themeTooltipBg[2], themeTooltipBg[3], 0.98)
+            gfx.rect(bodyX, tooltipY, bodyW, tooltipBoxH, 1)
+            gfx.set(themeTooltipBorder[1], themeTooltipBorder[2], themeTooltipBorder[3], 1)
+            gfx.rect(bodyX, tooltipY, bodyW, tooltipBoxH, 0)
+            gfx.set(themeTooltipText[1], themeTooltipText[2], themeTooltipText[3], 1)
+            gfx.x = bodyX + 6
+            gfx.y = tipY
+            gfx.drawstr(tipLines[1] or "")
+        end
+    end
+
+    gfx.setfont(1, "Arial", linuxFontSize(11))
+    gfx.set(themeTextMuted[1], themeTextMuted[2], themeTextMuted[3], 1)
+    local footerLineY = footerY
+    for _, line in ipairs(footerLines) do
+        gfx.x = bodyX
+        gfx.y = footerLineY
+        gfx.drawstr(line)
+        footerLineY = footerLineY + footerLineH
+    end
+
+    if m.noticeText and m.noticeText ~= "" then
+        local showNotice = (not m.noticeUntil) or (os.time() <= m.noticeUntil)
+        if showNotice then
+            local noticeChars = math.max(16, math.floor(bodyW / math.max(6, linuxFontSize(11) * 0.56)))
+            local noticeLines = cappedWrap(m.noticeText, noticeChars, 2)
+            local noticeH = (#noticeLines * linuxLineHeight(14)) + 6
+            local noticeY = layout.btnY - noticeH - math.max(6, linuxLineHeight(6))
+            if noticeY >= bodyY then
+                gfx.set(0.13, 0.18, 0.14, 0.96)
+                gfx.rect(bodyX, noticeY, bodyW, noticeH, 1)
+                gfx.set(0.22, 0.34, 0.24, 1)
+                gfx.rect(bodyX, noticeY, bodyW, noticeH, 0)
+                gfx.set(0.82, 0.95, 0.84, 1)
+                gfx.setfont(1, "Arial", linuxFontSize(11))
+                local ny = noticeY + 3
+                for _, line in ipairs(noticeLines) do
+                    gfx.x = bodyX + 6
+                    gfx.y = ny
+                    gfx.drawstr(line)
+                    ny = ny + linuxLineHeight(14)
+                end
+            end
+        else
+            m.noticeText = nil
+            m.noticeUntil = nil
+        end
+    end
+
+    local modalYes = nil
+    local modalNo = nil
+    if modal then
+        gfx.set(0, 0, 0, 0.60)
+        gfx.rect(panelX, panelY, panelW, panelH, 1)
+
+        local mw = math.max(520, math.floor(bodyW * 0.74))
+        local mh = math.max(220, linuxLineHeight(210))
+        local mx = bodyX + math.floor((bodyW - mw) / 2)
+        local my = bodyY + math.max(20, math.floor((panelH - mh) / 2))
+        drawLinuxPanel(mx, my, mw, mh, { 0.12, 0.12, 0.13, 1 }, { 0.30, 0.30, 0.32, 1 })
+
+        local tx = mx + 14
+        local ty = my + 12
+        local isRuntime = modal.kind == "runtime"
+        local title
+        if modal.step == 1 then
+            title = isRuntime and setupText("setup_delete_runtime_title", "Delete runtime - Full reset?") or setupText("setup_delete_models_title", "Delete downloaded models?")
+        else
+            title = setupText("setup_final_confirmation", "Final confirmation")
+        end
+        gfx.setfont(1, "Arial Bold", linuxFontSize(15))
+        gfx.set(0.95, 0.95, 0.96, 1)
+        gfx.x = tx
+        gfx.y = ty
+        gfx.drawstr(title)
+        ty = ty + linuxLineHeight(24)
+
+        gfx.setfont(1, "Arial", linuxFontSize(12))
+        gfx.set(0.84, 0.86, 0.90, 1)
+        local bodyLines = {
+            setupText("setup_path_label", "Path:") .. " " .. tostring(modal.runtimeDir or ""),
+            setupText("setup_estimated_size_label", "Estimated size:") .. " " .. tostring(modal.sizeText or setupText("setup_unknown_plain", "unknown")),
+            "",
+        }
+        if modal.step == 1 then
+            if isRuntime then
+                bodyLines[#bodyLines + 1] = setupText("setup_delete_runtime_warn_1", "This deletes runtime, .venv, state, logs, and downloaded models.")
+                bodyLines[#bodyLines + 1] = setupText("setup_delete_runtime_warn_2", "This cannot be undone.")
+            else
+                bodyLines[#bodyLines + 1] = setupText("setup_delete_models_warn_1", "This deletes only the downloaded model cache.")
+                bodyLines[#bodyLines + 1] = setupText("setup_delete_models_warn_2", "Models will be downloaded again when needed.")
+            end
+        else
+            if isRuntime then
+                bodyLines[#bodyLines + 1] = setupText("setup_delete_runtime_now", "Delete runtime - Full reset now?")
+            else
+                bodyLines[#bodyLines + 1] = setupText("setup_delete_models_now", "Delete downloaded models now?")
+            end
+            bodyLines[#bodyLines + 1] = setupText("setup_delete_reopen_notice", "Setup will reopen with live progress after deletion.")
+        end
+        for _, line in ipairs(bodyLines) do
+            gfx.x = tx
+            gfx.y = ty
+            gfx.drawstr(line)
+            ty = ty + linuxLineHeight(16)
+        end
+
+        local bW = math.max(96, linuxLineHeight(88))
+        local bH = math.max(28, linuxLineHeight(26))
+        local bGap = 10
+        local by = my + mh - bH - 12
+        local bx2 = mx + mw - bW - 14
+        local bx1 = bx2 - bGap - bW
+        modalYes = { x = bx1, y = by, w = bW, h = bH }
+        modalNo = { x = bx2, y = by, w = bW, h = bH }
+        drawButton((modal.step == 1) and setupText("yes", "Yes") or setupText("setup_delete_button_label", "Delete"), modalYes.x, modalYes.y, modalYes.w, modalYes.h)
+        drawButton(setupText("cancel", "Cancel"), modalNo.x, modalNo.y, modalNo.w, modalNo.h)
+    end
+
+    local ch = gfx.getchar()
+    if modal then
+        if ch < 0 or ch == 27 then
+            m.confirmModal = nil
+            gfx.update()
+            reaper.defer(existingRuntimeSetupMenuTick)
+            return
+        end
+
+        local mouseDown = (gfx.mouse_cap & 1) == 1
+        local lastModalMouse = m.modalMouseWasDown or false
+        if mouseDown and not lastModalMouse then
+            if modalYes and isMouseIn(modalYes.x, modalYes.y, modalYes.w, modalYes.h) then
+                if modal.step == 1 then
+                    modal.step = 2
+                else
+                    local ok, msg
+                    if modal.kind == "models" then
+                        ok, msg = deleteDownloadedModels(m.runtime, { skipConfirm = true, noDialogs = true })
+                    else
+                        ok, msg = deleteRuntimeBase(m.runtime, { skipConfirm = true, noDialogs = true })
+                    end
+                    m.confirmModal = nil
+                    if ok then
+                        if modal.kind == "models" then
+                            m.noticeText = msg or "Model cache deleted."
+                            m.noticeUntil = os.time() + 10
+                        else
+                            local runtime = m.runtime
+                            local separatorScript = m.separatorScript
+                            if msg and msg ~= "" then
+                                msgBox("STEMwerk Setup", tostring(msg), 0)
+                            end
+                            gfx.quit()
+                            SETUP_MENU = nil
+                            verifyExistingSetup(runtime, separatorScript)
+                        end
+                        return
+                    end
+                    m.noticeText = msg or "Delete action failed."
+                    m.noticeUntil = os.time() + 8
+                end
+            elseif modalNo and isMouseIn(modalNo.x, modalNo.y, modalNo.w, modalNo.h) then
+                m.confirmModal = nil
+            end
+        end
+        m.modalMouseWasDown = mouseDown
+        gfx.update()
+        reaper.defer(existingRuntimeSetupMenuTick)
+        return
+    end
+
+    if ch == 43 or ch == 61 then
+        adjustLinuxSetupFontScale(LINUX_SETUP_FONT_SCALE_STEP)
+    elseif ch == 45 or ch == 95 then
+        adjustLinuxSetupFontScale(-LINUX_SETUP_FONT_SCALE_STEP)
+    elseif ch == 48 then
+        resetLinuxSetupFontScale()
+    elseif ch < 0 or ch == 27 then
+        chosen = "cancel"
+    end
+
+    if not chosen then
+        local mouseDown = (gfx.mouse_cap & 1) == 1
+        if mouseDown and not m.mouseWasDown then
+            for i, c in ipairs(choices) do
+                local row = math.floor((i - 1) / layout.cols)
+                local col = (i - 1) % layout.cols
+                local bx = layout.gridX + col * (layout.btnW + btnGapX)
+                local by = layout.btnY + row * (layout.btnH + btnGapY)
+                if isMouseIn(bx, by, layout.btnW, layout.btnH) then
+                    chosen = c.id
+                    break
+                end
+            end
+        end
+        m.mouseWasDown = mouseDown
+    end
+
+    gfx.update()
+
+    if chosen == "open-logs" then
+        openPath(m.runtime.runtimeLogs)
+        reaper.defer(existingRuntimeSetupMenuTick)
+        return
+    end
+
+    if chosen == "open-runtime" then
+        openPath(m.runtime.base)
+        reaper.defer(existingRuntimeSetupMenuTick)
+        return
+    end
+
+    if chosen == "delete-runtime" then
+        local ctx = getRuntimeDeleteContext(m.runtime)
+        m.confirmModal = {
+            step = 1,
+            kind = "runtime",
+            runtimeDir = ctx.runtimeDir,
+            sizeText = estimateDirSize(ctx.runtimeDir),
+        }
+        reaper.defer(existingRuntimeSetupMenuTick)
+        return
+    end
+
+    if chosen == "delete-models" then
+        local ctx = getModelsDeleteContext(m.runtime)
+        m.confirmModal = {
+            step = 1,
+            kind = "models",
+            runtimeDir = ctx.modelDir,
+            sizeText = estimateDirSize(ctx.modelDir),
+        }
+        reaper.defer(existingRuntimeSetupMenuTick)
+        return
+    end
+
+    if chosen then
+        local runtime = m.runtime
+        local separatorScript = m.separatorScript
+        SETUP_MENU = nil
+        if chosen == "verify" then
+            if OS == "Windows" then
+                windowsVerifyStart(runtime, separatorScript, true)
+            else
+                gfx.quit()
+                verifyExistingSetup(runtime, separatorScript)
+            end
+        elseif chosen == "repair" or chosen == "rebuild-venv" or chosen == "drumsep-runtime" or chosen == "drumsep-cuda-runtime" or chosen == "drumsep-rocm-runtime" or chosen == "drumsep-directml-runtime" then
+            if OS == "Windows" then
+                startWindowsSetup(runtime, separatorScript, chosen, true)
+            else
+                gfx.quit()
+                startLinuxSetup(runtime, separatorScript, chosen)
+            end
+        elseif chosen == "support-bundle" then
+            gfx.quit()
+            reaper.defer(function()
+                runSupportBundleAction()
+            end)
+        elseif chosen == "cancel" then
+            gfx.quit()
+        end
+        return
+    end
+
+    reaper.defer(existingRuntimeSetupMenuTick)
+end
+
+-- Linux Drum Kit Split labeling (2.3.1.1): "drumsep-runtime" always installs
+-- via the same generic torch wheel (see install_drumsep_runtime in
+-- STEMwerk_Bootstrap_Linux.sh) -- it never selects a backend itself. That
+-- wheel uses CUDA automatically when the machine has it, and behaves as
+-- CPU-only otherwise; "drumsep-rocm-runtime" is the separate, explicit ROCm
+-- install path. So the right *label* for the "drumsep-runtime" choice
+-- depends on what capabilities.env already recorded about this machine from
+-- the last Check/Setup run -- this function only reads that existing,
+-- read-only evidence, it never probes hardware itself and changes no
+-- backend selection or runtime packages.
+--
+-- Finding 4 (2.3.1.1 first adversarial review): fail-neutral capability-state
+-- interpretation. The original bug treated ANY non-empty, non-"null"
+-- TORCH_HIP as ROCm proof, with no cross-check against CUDA_AVAILABLE/
+-- CUDA_COUNT at all -- "false", "0", or other garbage in TORCH_HIP would
+-- have been wrongly accepted. detectBackendFromProbe (above) combines the
+-- same raw torch-probe evidence into a single classification using a strict
+-- rule (ROCm requires a genuine HIP version string AND cuda_available==
+-- "true" AND cuda_count>0, since ROCm-enabled torch also exposes GPUs via
+-- the CUDA API -- see docs/ROCm.md); that rule is reused here (via the
+-- shared schema checks below) instead of re-deriving a second, independent
+-- classification that could drift from it.
+--
+-- Finding 2 (2.3.1.1 second adversarial review): the first-round fix still
+-- trusted persisted capabilities.env as its PRIMARY source of truth (gated
+-- only on CAP_VERSION/PROFILE/a same-invocation STATUS=="ok" check) -- but
+-- none of those prove a probe actually ran during THIS Setup invocation;
+-- capabilities.env, ready_to_go.env, and a stale-but-"ok" STATUS can all
+-- persist untouched for weeks. A GPU claim may now only ever come from
+-- state.CURRENT_PROBE_* -- invocation-local evidence populated exclusively
+-- by verifyExistingSetup's live probeRuntimeDevices() call in this same
+-- running process (see CURRENT_LINUX_PROBE above), never read from disk.
+-- No clock/age threshold is used as a substitute: state.CURRENT_PROBE_OK
+-- being exactly "true" is the only "a probe just happened" signal, and it
+-- can never survive past this invocation (a fresh dofile() resets it).
+--
+-- Persisted capabilities.env is still consulted, but demoted to a pure
+-- consistency cross-check, never a primary source: if it exists and its own
+-- BACKEND actively contradicts the current-invocation probe's backend, the
+-- whole result is treated as unreliable (neutral) rather than picking one.
+--
+-- Global (not local): pure decision, headlessly testable for the same
+-- reason as deriveLinuxFinalPresentation / linuxLogPanelDefaultScrollToTop.
+function resolveLinuxDrumsepGpuCapability(runtime, state)
+    if not runtime or not runtime.runtimeState then return "unknown" end
+    if not state then return "unknown" end
+
+    if trim(state.CURRENT_PROBE_OK or "") ~= "true" then return "unknown" end
+
+    local profile = trim(state.CURRENT_PROBE_PROFILE or "")
+    if not profile:match("^linux%-") then return "unknown" end
+
+    local backend = trim(state.CURRENT_PROBE_BACKEND or "")
+    local cudaAvailable = trim(state.CURRENT_PROBE_CUDA_AVAILABLE or "")
+    local torchHip = trim(state.CURRENT_PROBE_TORCH_HIP or "")
+    local cudaCount = tonumber(trim(state.CURRENT_PROBE_CUDA_COUNT or "")) or 0
+    local cudaAvailableValid = (cudaAvailable == "true" or cudaAvailable == "false")
+    local rocmEvidence = (torchHip ~= "" and torchHip ~= "null" and torchHip:match("^%d+%.%d+") ~= nil)
+
+    if backend ~= "cpu" and backend ~= "cuda" and backend ~= "rocm" then
+        return "unknown"
+    end
+
+    -- Persisted capabilities.env may only SUPPORT this current-invocation
+    -- evidence, never replace it: a contradicting persisted BACKEND means
+    -- the two disagree and neither can be trusted alone.
+    local capFile = runtime.runtimeState .. PATH_SEP .. "capabilities.env"
+    if fileExists(capFile) then
+        local capState = parseStateFile(capFile)
+        local persistedBackend = trim(capState.BACKEND or "")
+        if persistedBackend ~= "" and persistedBackend ~= backend then
+            return "unknown"
+        end
+    end
+
+    if backend == "rocm" then
+        if rocmEvidence and cudaAvailableValid and cudaAvailable == "true" and cudaCount > 0 then
+            return "rocm"
+        end
+        return "unknown"
+    end
+
+    if backend == "cuda" then
+        if rocmEvidence then return "unknown" end
+        if cudaAvailableValid and cudaAvailable == "true" then
+            return "cuda"
+        end
+        return "unknown"
+    end
+
+    -- backend == "cpu"
+    if rocmEvidence then return "unknown" end
+    if cudaAvailableValid and cudaAvailable == "true" then return "unknown" end
+    if cudaAvailableValid and cudaAvailable == "false" then
+        return "cpu"
+    end
+    return "unknown"
+end
+
+-- Global (not local) and side-effect-free (no gfx, no ExtState, no file
+-- writes) specifically so the exact production policy -- what buttons this
+-- OS/machine is allowed to see -- is independently, headlessly testable.
+-- On Windows, install/repair/uninstall is owned by the external STEMwerk
+-- .exe installer, so this in-REAPER Setup menu must only ever offer
+-- read-only actions there (Check only, Save Support Bundle, Open logs
+-- folder, Open runtime folder, Cancel); every mutating action below
+-- (Repair, Rebuild venv, DrumSep runtime installs, Delete models/runtime)
+-- stays gated to OS ~= "Windows".
+function buildSetupMenuChoices(runtime, state)
+    local choices = {
+        { id = "verify", accent = { 0.22, 0.70, 0.50 } },
+        { id = "support-bundle", accent = { 0.26, 0.60, 0.88 } },
+        { id = "open-logs", accent = { 0.35, 0.56, 0.82 } },
+        { id = "open-runtime", accent = { 0.35, 0.56, 0.82 } },
+    }
+    if OS ~= "Windows" then
+        choices[#choices + 1] = { id = "repair", accent = { 0.92, 0.55, 0.10 } }
+        choices[#choices + 1] = { id = "rebuild-venv", accent = { 0.45, 0.52, 0.90 } }
+        local machineCapability = (OS == "Linux") and resolveLinuxDrumsepGpuCapability(runtime, state) or nil
+        -- "drumsep-runtime" itself only ever installs the generic CPU/CUDA
+        -- torch wheel (see resolveLinuxDrumsepGpuCapability above), never
+        -- ROCm -- so on ROCm-capable hardware it must still be labeled CPU;
+        -- ROCm gets its own separate "drumsep-rocm-runtime" choice below.
+        local drumsepRuntimeLabelCapability = machineCapability
+        if drumsepRuntimeLabelCapability == "rocm" then
+            drumsepRuntimeLabelCapability = "cpu"
+        end
+        -- Drum Kit Split is unsupported on Intel macOS (Apple Silicon macOS
+        -- and all Linux architectures are unaffected): do not offer an
+        -- install/repair action for a runtime that can never be used here.
+        if not isIntelMacDksUnsupported() then
+            choices[#choices + 1] = { id = "drumsep-runtime", accent = { 0.22, 0.62, 0.70 }, linuxGpuCapability = drumsepRuntimeLabelCapability }
+        end
+        if OS == "Linux" and machineCapability == "rocm" then
+            choices[#choices + 1] = { id = "drumsep-rocm-runtime", accent = { 0.16, 0.56, 0.78 } }
+        end
+        choices[#choices + 1] = { id = "delete-models", accent = { 0.88, 0.28, 0.28 } }
+        choices[#choices + 1] = { id = "delete-runtime", accent = { 0.82, 0.22, 0.22 } }
+    end
+    choices[#choices + 1] = { id = "cancel", accent = { 0.38, 0.38, 0.42 } }
+    return choices
+end
+
+do
+    function startExistingRuntimeSetupMenu(runtime, separatorScript)
+        local stateFileForVer = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+        local storedState = fileExists(stateFileForVer) and parseStateFile(stateFileForVer) or {}
+        -- Finding 2: merge in this invocation's own live probe evidence, if
+        -- one has actually run in this same process (see CURRENT_LINUX_PROBE
+        -- above) -- never persisted, so this is nil on a freshly (re-)opened
+        -- Setup window until a real Check/probe completes.
+        local currentProbe = CURRENT_LINUX_PROBE
+        CURRENT_LINUX_PROBE = nil
+        if currentProbe then
+            storedState.CURRENT_PROBE_OK = currentProbe.ok
+            storedState.CURRENT_PROBE_BACKEND = currentProbe.backend
+            storedState.CURRENT_PROBE_PROFILE = currentProbe.profile
+            storedState.CURRENT_PROBE_CUDA_AVAILABLE = currentProbe.cudaAvailable
+            storedState.CURRENT_PROBE_CUDA_COUNT = currentProbe.cudaCount
+            storedState.CURRENT_PROBE_TORCH_HIP = currentProbe.torchHip
+        end
+        local lastSetupVersion = trim(storedState.STEMWERK_SETUP_VERSION or "")
+        local currentVersion = SETUP_VERSION or ""
+        local updateDetected = (lastSetupVersion ~= "" and lastSetupVersion ~= currentVersion)
+
+        local windowsOverview = nil
+        if OS == "Windows" then
+            windowsOverview = buildWindowsSetupOverview(runtime, currentVersion, lastSetupVersion)
+        end
+
+        local choices = buildSetupMenuChoices(runtime, storedState)
+        refreshSetupMenuChoiceLabels({ choices = choices })
+
+        SETUP_MENU = {
+            runtime         = runtime,
+            separatorScript = separatorScript,
+            modelDir        = getModelCacheDir(),
+            mouseWasDown    = false,
+            lastMouseWheel  = gfx.mouse_wheel or 0,
+            fontScale       = math.max(getLinuxSetupFontScale(), LINUX_SETUP_FONT_SCALE_DEFAULT),
+            currentVersion  = currentVersion,
+            lastSetupVersion = lastSetupVersion,
+            updateDetected  = updateDetected,
+            windowsOverview = windowsOverview,
+            choices = choices,
+        }
+        gfx.init(setupWindowTitle(setupUiLabel()), SETUP_MENU_DEFAULT_W, SETUP_MENU_DEFAULT_H, 0, 120, 80)
+        reaper.defer(existingRuntimeSetupMenuTick)
+        return choices
+    end
+
+    function shouldSkipMacBootstrap(runtime)
+        if OS ~= "macOS" then return false end
+        if not PATH_HELPER then return false end
+        local guardPath = PATH_HELPER.getBootstrapGuardPath(runtime.runtimeState, PATH_SEP)
+        if not guardPath or guardPath == "" or not fileExists(guardPath) then return false end
+        local guard = readBootstrapGuard(guardPath)
+        if tostring(guard.STATUS or "") ~= "ok" or tostring(guard.REASON or "") ~= "completed" then
+            return false
+        end
+        local stateFile = runtime.runtimeState .. PATH_SEP .. "bootstrap.env"
+        if not fileExists(stateFile) then return false end
+        local state = parseStateFile(stateFile)
+        if not state or next(state) == nil then return false end
+        if state.RUNTIME_BASE and state.RUNTIME_BASE ~= "" and runtime.base and runtime.base ~= "" then
+            if not PATH_HELPER.pathEquals(state.RUNTIME_BASE, runtime.base, OS) then return false end
+        end
+        local verification = verifyRuntimePaths(state)
+        local ok = verification and verification.pythonOk and verification.ffmpegOk and #(verification.errors or {}) == 0
+        if not ok then return false end
+        local logFile = runtime.runtimeLogs .. PATH_SEP .. "bootstrap.log"
+        return true, stateFile, logFile, state
+    end
+
+    function showSkippedMacBootstrapFinalWindow(runtime, separatorScript)
+        local skip, stateFile, logFile, state = shouldSkipMacBootstrap(runtime)
+        if not skip then
+            return false
+        end
+        local result = safePerformPostBootstrap(runtime, stateFile, logFile, true, state, separatorScript)
+        showDeferredFinalWindow(runtime, stateFile, logFile, result.finalMessage, result.success, separatorScript)
+        return true
+    end
+
+    function finishBootstrapAndShow(runtime, separatorScript)
+        local bootstrapSuccess, stateFile, logFile, bootstrapState = runBootstrap(runtime)
+        local result = safePerformPostBootstrap(runtime, stateFile, logFile, bootstrapSuccess, bootstrapState, separatorScript)
+        if OS == "Windows" then
+            showStatusWindow(stateFile, logFile, table.concat(result.finalMessage, "\n"))
+        else
+            showDeferredFinalWindow(runtime, stateFile, logFile, result.finalMessage, result.success, separatorScript)
+        end
+    end
+
+    -- Test seam: when a headless test harness dofile()s this script to
+    -- reach the pure/global helper functions defined above (e.g. to test
+    -- buildCheckOnlyVerdict/buildLinuxFinalRows directly), it sets this
+    -- global first to skip the real auto-invoking setup flow below. This
+    -- flag is never set during real REAPER usage, so normal behavior is
+    -- unchanged.
+    if STEMWERK_SETUP_HEADLESS_TEST then
+        return
+    end
+
+    local runtime = getRuntimePaths()
+    if OS ~= "macOS" then
+        setExt("runtimeBase", runtime.base)
+    end
+    local separatorScript = SCRIPT_DIR .. "audio_separator_process.py"
+    if OS ~= "macOS" and fileExists(separatorScript) then
+        setExt("separatorScript", separatorScript)
+    end
+
+    if OS == "Windows" then
+        startExistingRuntimeSetupMenu(runtime, separatorScript)
+        return
+    end
+
+    if OS == "Linux" or OS == "macOS" then
+        if runtimeLooksPresent(runtime) then
+            startExistingRuntimeSetupMenu(runtime, separatorScript)
+            return
+        end
+
+        if msgBox("STEMwerk Setup",
+            "Run this setup once in REAPER before using STEMwerk.lua.\n\n"
+            .. "STEMwerk will prepare a runtime in:\n  " .. runtime.base .. "\n\n"
+            .. "Downloaded models will be kept in:\n  " .. getModelCacheDir() .. "\n\n"
+            .. "Continue with first-time setup?", 4) ~= 6 then
+            return
+        end
+
+        if OS == "macOS" and showSkippedMacBootstrapFinalWindow(runtime, separatorScript) then
+            return
+        end
+
+        startLinuxSetup(runtime, separatorScript, "repair")
+        return
+    end
+
+    finishBootstrapAndShow(runtime, separatorScript)
+end
+
+end

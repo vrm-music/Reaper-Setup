@@ -1,0 +1,33 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Pop\KSHMR Pop SS - Old Friends (150, Am)"
+F "KSHMR Pop SS - Old Friends (150, Am) - Bass.mid" 103 0 1773257941 0
+D n 1 l 0:08.005
+F "KSHMR Pop SS - Old Friends (150, Am) - Bass.wav" 1130548 0 1773257941 0
+D t "Kshmr Ss2 150 Old Friends Bass Am" a Pop b "Old Friends (150, Am)" d Pop
+D s 44100 n 2 l 0:06.400 i 16
+D m 150
+F "KSHMR Pop SS - Old Friends (150, Am) - Drums.wav" 2259510 0 1773257941 0
+D t "Kshmr Ss2 150 Old Friends Drums Am" a Pop b "Old Friends (150, Am)" d Pop
+D s 44100 n 2 l 0:12.800 i 16
+D m 150
+F "KSHMR Pop SS - Old Friends (150, Am) - Guitar 01.mid" 165 0 1773257941 0
+D n 1 l 0:08.005
+F "KSHMR Pop SS - Old Friends (150, Am) - Guitar 01.wav" 2259512 0 1773258466 0
+D t "Kshmr Ss2 150 Old Friends Guitar1 Am" a Pop b "Old Friends (150, Am)" d Pop
+D s 44100 n 2 l 0:12.800 i 16
+D m 150
+F "KSHMR Pop SS - Old Friends (150, Am) - Guitar 02.mid" 142 0 1773258466 0
+D n 1 l 0:13.005
+F "KSHMR Pop SS - Old Friends (150, Am) - Guitar 02.wav" 2259512 0 1773258466 0
+D t "Kshmr Ss2 150 Old Friends Guitar2 Am" a Pop b "Old Friends (150, Am)" d Pop
+D s 44100 n 2 l 0:12.800 i 16
+D m 150
+F "KSHMR Pop SS - Old Friends (150, Am) - Piano.mid" 149 0 1773258466 0
+D n 1 l 0:08.005
+F "KSHMR Pop SS - Old Friends (150, Am) - Piano.wav" 2259510 0 1773258466 0
+D t "Kshmr Ss2 150 Old Friends Piano Am" a Pop b "Old Friends (150, Am)" d Pop
+D s 44100 n 2 l 0:12.800 i 16
+D m 150
+F "KSHMR Pop SS - Old Friends (150, Am) - Top Loop.wav" 2259518 0 1773258466 0
+D t "Kshmr Ss2 150 Old Friends Drums Top Loop Am" a Pop b "Old Friends (150, Am)" d Pop
+D s 44100 n 2 l 0:12.800 i 16
+D m 150

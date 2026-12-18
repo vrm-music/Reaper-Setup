@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Mountain Rumble 03 1000m"
+F "Mountain Rumble 03 1000m FOA.wav" 8065916 0 1784713278 0
+D t "Mountain Rumble 03 1000m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Microphone on mountain peak, sound source in the valley. Muffled long rumbling tail. Ambisonics B-Format 1st order." d "Microphone on mountain peak, sound source in the valley. Muffled long rumbling tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:13.099 i 24 m 0
+D j "mime:image/jpeg offset:7546454 length:136127"
+F "Mountain Rumble 03 1000m HOA3.wav" 30702726 0 1784713275 0
+D t "Mountain Rumble 03 1000m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Microphone on mountain peak, sound source in the valley. Muffled long rumbling tail. Ambisonics B-Format 3rd order, TOA." d "Microphone on mountain peak, sound source in the valley. Muffled long rumbling tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:13.099 i 24 m 0
+D j "mime:image/jpeg offset:30183152 length:136127"
+F "Mountain Rumble 03 1000m Quad.wav" 8065808 0 1784713278 0
+D t "Mountain Rumble 03 1000m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Microphone on mountain peak, sound source in the valley. Muffled long rumbling tail. Quadrophonic 4.0." d "Microphone on mountain peak, sound source in the valley. Muffled long rumbling tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:13.099 i 24 m 0
+D j "mime:image/jpeg offset:7546442 length:136127"
+F "Mountain Rumble 03 1000m Stereo.wav" 4292992 0 1784713278 0
+D t "Mountain Rumble 03 1000m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Microphone on mountain peak, sound source in the valley. Muffled long rumbling tail. Stereo 2.0." d "Microphone on mountain peak, sound source in the valley. Muffled long rumbling tail. Stereo 2.0." s 48000
+D n 2 l 0:13.099 i 24 m 0
+D j "mime:image/jpeg offset:3773656 length:136127"

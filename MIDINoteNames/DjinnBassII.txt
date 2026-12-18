@@ -1,0 +1,24 @@
+# MIDI note/CC name map
+127 Force B String
+126 Force E String
+125 Force A String
+124 Force D String
+123 Force G String
+98 Dead Palm Rest
+20 Dead Strum
+19 Palm Mute Down
+18 Palm Mute Up
+17 Palm Mute Alt
+16 Fret Hand Mute
+11 Slide Trigger
+10 Tapping
+9 Harmonic / Pull
+8 Harmonic
+7 Dead Pop
+6 Pop
+5 Dead Slap
+4 Slap
+3 Dead Note
+2 Main Down / Mid
+1 Main Up / Index
+0 Main Alternating

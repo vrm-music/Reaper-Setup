@@ -1,0 +1,49 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Vocals\Hooks and Chants\Vocal Chop Leads"
+F "KSHMR Vocal Chop Lead 01 (92, F).wav" 922030 0 1773258590 0
+D t "Kshmr Vocal Chop Loop 01 (92, F)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:05.217 i 16
+D m 1
+F "KSHMR Vocal Chop Lead 02 (100, Em).wav" 1695124 0 1773258590 0
+D t "Kshmr Vocal Chop Loop 04 (100, Em)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:09.600 i 16
+D m 4
+F "KSHMR Vocal Chop Lead 03 (104, Em).wav" 815840 0 1773258590 0
+D t "Kshmr Vocal Chop Loop 08 (104, Em)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:04.615 i 16
+D m 8
+F "KSHMR Vocal Chop Lead 04 (104, F# Phrygian).wav" 815848 0 1773258590 0
+D t "Kshmr Vocal Chop Loop 09 (104, F# Phrygian)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:04.615 i 16
+D m 9
+F "KSHMR Vocal Chop Lead 05 (108, F#m).wav" 1569688 0 1773258590 0
+D t "Kshmr Vocal Chop Loop 10 (108, F#M)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:08.888 i 16
+D m 10
+F "KSHMR Vocal Chop Lead 06 (110, Cm).wav" 771436 0 1773258590 0
+D t "Kshmr Vocal Chop Loop 11 (110, Cm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:04.363 i 16
+D m 11
+F "KSHMR Vocal Chop Lead 07 (110, Dm).wav" 1541180 0 1773258590 0
+D t "Kshmr Vocal Chop Loop 12 (110, Dm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:08.727 i 16
+D m 12
+F "KSHMR Vocal Chop Lead 08 (118, Bm).wav" 1436808 0 1773258590 0
+D t "Kshmr Vocal Chop Loop 16 (118, Bm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:08.135 i 16
+D m 16
+F "KSHMR Vocal Chop Lead 09 (120, Dm).wav" 1412888 0 1773258590 0
+D t "Kshmr Vocal Chop Loop 19 (120, Dm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:08.000 i 16
+D m 19
+F "KSHMR Vocal Chop Lead 10 (120, Fm).wav" 1412888 0 1773258016 0
+D t "Kshmr Vocal Chop Loop 21 (120, Fm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:08.000 i 16
+D m 21
+F "KSHMR Vocal Chop Lead 11 (120, Gm).wav" 1412888 0 1773258016 0
+D t "Kshmr Vocal Chop Loop 23 (120, Gm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:08.000 i 16
+D m 23
+F "KSHMR Vocal Chop Lead 12 (124, Gm).wav" 2733040 0 1773258016 0
+D t "Kshmr Vocal Chop Loop 25 (124, Gm)" a "Adlibs And Chops" b "Vocal Chop Loops" d "Adlibs And Chops"
+D s 44100 n 2 l 0:15.483 i 16
+D m 25

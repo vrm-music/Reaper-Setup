@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Bridge 01 3m"
+F "Bridge 01 3m FOA.wav" 4372960 0 1784713151 0
+D t "Bridge 01 3m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big bridge leading into a city, Microphone at the center. Dense early reflections, followed by a quiet delayed tail. Ambisonics B-Format 1st order." d "Big bridge leading into a city, Microphone at the center. Dense early reflections, followed by a quiet delayed tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.863 i 24 m 0
+D j "mime:image/jpeg offset:3954262 length:108353"
+F "Bridge 01 3m HOA3.wav" 16233136 0 1784713294 0
+D t "Bridge 01 3m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big bridge leading into a city, Microphone at the center. Dense early reflections, followed by a quiet delayed tail. Ambisonics B-Format 3rd order, TOA." d "Big bridge leading into a city, Microphone at the center. Dense early reflections, followed by a quiet delayed tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.863 i 24 m 0
+D j "mime:image/jpeg offset:15814324 length:108353"
+F "Bridge 01 3m Quad.wav" 4372854 0 1784713152 0
+D t "Bridge 01 3m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big bridge leading into a city, Microphone at the center. Dense early reflections, followed by a quiet delayed tail. Quadrophonic 4.0." d "Big bridge leading into a city, Microphone at the center. Dense early reflections, followed by a quiet delayed tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.863 i 24 m 0
+D j "mime:image/jpeg offset:3954250 length:108353"
+F "Bridge 01 3m Stereo.wav" 2396144 0 1784712977 0
+D t "Bridge 01 3m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Big bridge leading into a city, Microphone at the center. Dense early reflections, followed by a quiet delayed tail. Stereo 2.0." d "Big bridge leading into a city, Microphone at the center. Dense early reflections, followed by a quiet delayed tail. Stereo 2.0." s 48000
+D n 2 l 0:06.863 i 24 m 0
+D j "mime:image/jpeg offset:1977570 length:108353"

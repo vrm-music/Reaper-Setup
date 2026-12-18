@@ -1,0 +1,336 @@
+desc:MIDI Drum Keymap Mapper
+
+@init
+ext_noinit = 1;
+ui_state = 0;
+inp_cnt = 0;
+out_cnt = 0;
+mp_cnt = 0;
+lastIn = 0;
+lastOut = 0;
+gfx_needs_update = 1;
+
+MAX_NOTES = 128;
+
+NOTE_TO_MAP = 0;
+OUT_NOTE = 128;
+OUT_CAT = 256;
+MAP_TO = 384;
+MAP_FROM = 512;
+IN_NOTE = 640;
+IN_CAT = 768;
+
+CAT_KICK = 1;
+CAT_SNARE = 2;
+CAT_HIHAT = 3;
+CAT_TOM = 4;
+CAT_CRASH = 5;
+CAT_RIDE = 6;
+CAT_CHINA = 7;
+CAT_SPLASH = 8;
+CAT_EFX = 9;
+CAT_PERC = 10;
+CAT_CLAP = 11;
+CAT_OTHER = 50;
+
+function contains haystack needle local(hlen, nlen, i, j, found) (
+  hlen = strlen(haystack);
+  nlen = strlen(needle);
+  found = 0;
+  i = 0;
+  while(i <= hlen - nlen && found == 0) (
+    j = 0;
+    while(j < nlen && str_getchar(haystack, i + j) == str_getchar(needle, j)) (
+      j = j + 1;
+    );
+    j == nlen ? found = 1;
+    i = i + 1;
+  );
+  found;
+);
+
+function get_cat art local(a) (
+  a = art;
+  contains(a,"kick") || contains(a,"KICK") || contains(a,"Kick") ? CAT_KICK :
+  contains(a,"bd") || contains(a,"BD") ? CAT_KICK :
+  contains(a,"bass") || contains(a,"BASS") ? CAT_KICK :
+  contains(a,"snare") || contains(a,"SNARE") ? CAT_SNARE :
+  contains(a,"sd") || contains(a,"SD") ? CAT_SNARE :
+  contains(a,"rim") || contains(a,"RIM") ? CAT_SNARE :
+  contains(a,"clap") || contains(a,"CLAP") ? CAT_CLAP :
+  contains(a,"snap") || contains(a,"SNAP") ? CAT_CLAP :
+  contains(a,"hihat") || contains(a,"HH") || contains(a,"HI-HAT") ? CAT_HIHAT :
+  contains(a,"tom") || contains(a,"TOM") ? CAT_TOM :
+  contains(a,"floor") || contains(a,"FLOOR") ? CAT_TOM :
+  contains(a,"rack") || contains(a,"RACK") ? CAT_TOM :
+  contains(a,"crash") || contains(a,"CRASH") ? CAT_CRASH :
+  contains(a,"ride") || contains(a,"RIDE") ? CAT_RIDE :
+  contains(a,"china") || contains(a,"CHINA") ? CAT_CHINA :
+  contains(a,"splash") || contains(a,"SPLASH") ? CAT_SPLASH :
+  contains(a,"e.fx") || contains(a,"efx") || contains(a,"E.FX") ? CAT_EFX :
+  contains(a,"swish") || contains(a,"SWISH") ? CAT_EFX :
+  contains(a,"shaker") || contains(a,"SHAKER") ? CAT_EFX :
+  contains(a,"perc") || contains(a,"PERC") ? CAT_PERC :
+  contains(a,"tamb") || contains(a,"TAMB") ? CAT_PERC :
+  CAT_OTHER;
+);
+
+function find_match in_idx local(i, best, best_prio, in_prio, out_prio, in_note, in_cat) (
+  best = -1;
+  best_prio = 999;
+  in_note = IN_NOTE[in_idx];
+  in_cat = IN_CAT[in_idx];
+  in_prio = in_cat;
+  i = 0;
+  while(i < out_cnt) (
+    OUT_NOTE[i] == in_note ? (
+      best = i;
+      i = out_cnt;
+    );
+    i = i + 1;
+  );
+  best == -1 ? (
+    i = 0;
+    while(i < out_cnt) (
+      out_prio = OUT_CAT[i];
+      out_prio == in_prio ? (
+        best = i;
+        i = out_cnt;
+      ) : out_prio < best_prio ? (
+        best = i;
+        best_prio = out_prio;
+      );
+      i = i + 1;
+    );
+  );
+  best == -1 && out_cnt > 0 ? best = 0;
+  best;
+);
+
+function ldf fn is_in local(fp, line, pos, ch, note, cat_int, cnt) (
+  fp = file_open(fn);
+  fp > 0 ? (
+    cnt = 0;
+    while(cnt < MAX_NOTES && !file_eof(fp)) (
+      line = file_readline(fp);
+      line > 0 ? (
+        pos = 0;
+        note = 0;
+        ch = str_getchar(line, pos);
+        while(ch != 32 && ch != 44 && ch > 0 && ch != 9) (
+          ch >= 48 ? note = note * 10 + ch - 48;
+          pos = pos + 1;
+          ch = str_getchar(line, pos);
+        );
+        note >= 0 && note < 128 ? (
+          while((ch == 32 || ch == 9) && ch > 0) (
+            pos = pos + 1;
+            ch = str_getchar(line, pos);
+          );
+          cat_int = get_cat(line);
+          is_in == 1 ? (
+            IN_NOTE[cnt] = note;
+            IN_CAT[cnt] = cat_int;
+            NOTE_TO_MAP[note] = cnt;
+            inp_cnt = cnt + 1;
+          ) : (
+            OUT_NOTE[cnt] = note;
+            OUT_CAT[cnt] = cat_int;
+            out_cnt = cnt + 1;
+          );
+          cnt = cnt + 1;
+        );
+      );
+    );
+    file_close(fp);
+    gfx_needs_update = 1;
+    cnt;
+  ) : 0;
+);
+
+function domap local(i) (
+  mp_cnt = 0;
+  i = 0;
+  while(i < inp_cnt) (
+    MAP_FROM[mp_cnt] = i;
+    MAP_TO[mp_cnt] = find_match(i);
+    mp_cnt = i + 1;
+    i = i + 1;
+  );
+  ui_state = 1;
+  gfx_needs_update = 1;
+);
+
+@block
+while(
+  midirecv(msg, 0, 0);
+  msg > 0
+) (
+  st = msg & 0xF0;
+  ui_state != 1 ? (
+    midisend(0, msg);
+  ) : (
+    st == 0x90 ? (
+      nin = (msg >> 8) & 127;
+      vel = (msg >> 16) & 127;
+      vel > 0 ? (
+        map_idx = NOTE_TO_MAP[nin];
+        map_idx >= 0 && map_idx < inp_cnt ? (
+          oi = MAP_TO[map_idx];
+          oi >= 0 ? (
+            midisend(0, (0x90 | 9) << 24 | (OUT_NOTE[oi] << 8) | vel);
+            lastIn = nin;
+            lastOut = OUT_NOTE[oi];
+          ) : midisend(0, msg);
+        ) : midisend(0, msg);
+      ) : midisend(0, msg);
+    ) : st == 0x80 ? (
+      nin = (msg >> 8) & 127;
+      vel = (msg >> 16) & 127;
+      map_idx = NOTE_TO_MAP[nin];
+      map_idx >= 0 && map_idx < inp_cnt ? (
+        oi = MAP_TO[map_idx];
+        oi >= 0 ? midisend(0, (0x80 | 9) << 24 | (OUT_NOTE[oi] << 8) | vel);
+      );
+    ) : midisend(0, msg);
+  );
+);
+
+@gfx 420 320
+gfx_needs_update == 1 ? (
+gfx_r=0.12;
+gfx_g=0.13;
+gfx_b=0.16;
+gfx_rect(0,0,420,320);
+gfx_r=0.9;
+gfx_g=0.85;
+gfx_b=0.2;
+gfx_setfont(1,"Arial",14,"b");
+gfx_x=10;
+gfx_y=8;
+gfx_drawstr("MIDI DRUM KEYMAP MAPPER");
+gfx_setfont(1,"Arial",9,"");
+gfx_r=0.5;
+gfx_g=0.52;
+gfx_b=0.58;
+gfx_x=10;
+gfx_y=28;
+gfx_drawstr("v8");
+gfx_r=0.25;
+gfx_g=0.28;
+gfx_b=0.32;
+gfx_rect(10,42,400,1);
+ui_state == 0 ? (
+  gfx_setfont(1,"Arial",11,"b");
+  gfx_r=0.8;
+  gfx_g=0.75;
+  gfx_b=0.15;
+  gfx_x=10;
+  gfx_y=52;
+  gfx_drawstr("INPUT");
+  gfx_setfont(1,"Arial",10,"");
+  gfx_r=0.55;
+  gfx_g=0.58;
+  gfx_b=0.65;
+  gfx_x=10;
+  gfx_y=72;
+  inp_cnt > 0 ? (gfx_drawnumber(inp_cnt,0); gfx_drawstr(" notes")) : gfx_drawstr("Drop keymap");
+  gfx_setfont(1,"Arial",11,"b");
+  gfx_r=0.8;
+  gfx_g=0.75;
+  gfx_b=0.15;
+  gfx_x=220;
+  gfx_y=52;
+  gfx_drawstr("OUTPUT");
+  gfx_setfont(1,"Arial",10,"");
+  gfx_r=0.55;
+  gfx_g=0.58;
+  gfx_b=0.65;
+  gfx_x=220;
+  gfx_y=72;
+  out_cnt > 0 ? (gfx_drawnumber(out_cnt,0); gfx_drawstr(" notes")) : gfx_drawstr("Drop keymap");
+  gfx_r=0.25;
+  gfx_g=0.28;
+  gfx_b=0.32;
+  gfx_rect(208,50,2,40);
+  inp_cnt>0 && out_cnt>0 ? (gfx_r=0.25; gfx_g=0.45; gfx_b=0.25) : (gfx_r=0.2; gfx_g=0.22; gfx_b=0.25);
+  gfx_rect(10,280,400,30);
+  inp_cnt>0 && out_cnt>0 ? (gfx_r=0.9; gfx_g=0.85; gfx_b=0.2) : (gfx_r=0.4; gfx_g=0.42; gfx_b=0.2);
+  gfx_x=155;
+  gfx_y=290;
+  gfx_drawstr("REMAP NOW");
+) : (
+  gfx_setfont(1,"Arial",10,"b");
+  gfx_r=0.75;
+  gfx_g=0.7;
+  gfx_b=0.15;
+  gfx_x=10;
+  gfx_y=52;
+  gfx_drawstr("IN");
+  gfx_x=180;
+  gfx_y=52;
+  gfx_drawstr("->");
+  gfx_x=220;
+  gfx_y=52;
+  gfx_drawstr("OUT");
+  y = 72;
+  i = 0;
+  gfx_setfont(1,"Arial",9,"");
+  while(i < mp_cnt && i < 14 && y < 270) (
+    gfx_r=0.65;
+    gfx_g=0.68;
+    gfx_b=0.72;
+    gfx_x=10;
+    gfx_y=y;
+    gfx_drawnumber(IN_NOTE[MAP_FROM[i]],0);
+    gfx_r=0.45;
+    gfx_g=0.48;
+    gfx_b=0.52;
+    gfx_x=180;
+    gfx_y=y;
+    gfx_drawstr("->");
+    oi = MAP_TO[i];
+    gfx_r=0.35;
+    gfx_g=0.65;
+    gfx_b=0.4;
+    gfx_x=220;
+    gfx_y=y;
+    oi >= 0 ? gfx_drawnumber(OUT_NOTE[oi],0) : gfx_drawstr("[none]");
+    y = y + 14;
+    i = i + 1;
+  );
+  gfx_r=0.3;
+  gfx_g=0.33;
+  gfx_b=0.38;
+  gfx_rect(10,280,100,30);
+  gfx_r=0.9;
+  gfx_g=0.85;
+  gfx_b=0.2;
+  gfx_x=35;
+  gfx_y=290;
+  gfx_drawstr("BACK");
+);
+gfx_r=0.18;
+gfx_g=0.2;
+gfx_b=0.23;
+gfx_rect(340,5,70,20);
+gfx_r=0.5;
+gfx_g=0.52;
+gfx_b=0.58;
+gfx_setfont(1,"Arial",8,"");
+gfx_x=345;
+gfx_y=9;
+gfx_drawstr("IN:");
+gfx_drawnumber(lastIn,0);
+gfx_drawstr(" OUT:");
+gfx_drawnumber(lastOut,0);
+gfx_needs_update = 0;
+
+file_avail(0) >= 0 ? (
+  inp_cnt == 0 ? (inp_cnt = ldf(file_name(0),1)) : 
+  out_cnt == 0 ? (out_cnt = ldf(file_name(0),0)) :
+  (inp_cnt = 0);
+  filename(0) = "";
+);
+
+inp_cnt > 0 && out_cnt > 0 && ui_state == 0 && mp_cnt == 0 ? domap();

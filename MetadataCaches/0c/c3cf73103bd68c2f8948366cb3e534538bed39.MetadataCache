@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Town 03 8m"
+F "Town 03 8m FOA.wav" 5055290 0 1784713189 0
+D t "Town 03 8m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, on a balcony. Slightly delayed, very diffuse moving echo. Ambisonics B-Format 1st order." d "Small alpine town by a lake, on a balcony. Slightly delayed, very diffuse moving echo. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:07.469 i 24 m 0
+D j "mime:image/jpeg offset:4303166 length:199692"
+F "Town 03 8m HOA3.wav" 17962274 0 1784713296 0
+D t "Town 03 8m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, on a balcony. Slightly delayed, very diffuse moving echo. Ambisonics B-Format 3rd order, TOA." d "Small alpine town by a lake, on a balcony. Slightly delayed, very diffuse moving echo. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:07.469 i 24 m 0
+D j "mime:image/jpeg offset:17210036 length:199692"
+F "Town 03 8m Quad.wav" 5055184 0 1784713115 0
+D t "Town 03 8m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, on a balcony. Slightly delayed, very diffuse moving echo. Quadrophonic 4.0." d "Small alpine town by a lake, on a balcony. Slightly delayed, very diffuse moving echo. Quadrophonic 4.0." s 48000
+D n 4 l 0:07.469 i 24 m 0
+D j "mime:image/jpeg offset:4303154 length:199692"
+F "Town 03 8m Stereo.wav" 2904006 0 1784713292 0
+D t "Town 03 8m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, on a balcony. Slightly delayed, very diffuse moving echo. Stereo 2.0." d "Small alpine town by a lake, on a balcony. Slightly delayed, very diffuse moving echo. Stereo 2.0." s 48000
+D n 2 l 0:07.469 i 24 m 0
+D j "mime:image/jpeg offset:2152006 length:199692"

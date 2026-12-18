@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Mountain 02 15m"
+F "Mountain 02 15m FOA.wav" 7409958 0 1784713211 0
+D t "Mountain 02 15m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Green valley surrounded by high rock cliffs. Moving bright echoes from cliffs with long, rumbling diffuse tail. Ambisonics B-Format 1st order." d "Green valley surrounded by high rock cliffs. Moving bright echoes from cliffs with long, rumbling diffuse tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:12.028 i 24 m 0
+D j "mime:image/jpeg offset:6929564 length:125322"
+F "Mountain 02 15m HOA3.wav" 28196038 0 1784713146 0
+D t "Mountain 02 15m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Green valley surrounded by high rock cliffs. Moving bright echoes from cliffs with long, rumbling diffuse tail. Ambisonics B-Format 3rd order, TOA." d "Green valley surrounded by high rock cliffs. Moving bright echoes from cliffs with long, rumbling diffuse tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:12.028 i 24 m 0
+D j "mime:image/jpeg offset:27715538 length:125322"
+F "Mountain 02 15m Quad.wav" 7409844 0 1784713212 0
+D t "Mountain 02 15m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Green valley surrounded by high rock cliffs. Moving bright echoes from cliffs with long, rumbling diffuse tail. Quadrophonic 4.0." d "Green valley surrounded by high rock cliffs. Moving bright echoes from cliffs with long, rumbling diffuse tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:12.028 i 24 m 0
+D j "mime:image/jpeg offset:6929552 length:125322"
+F "Mountain 02 15m Stereo.wav" 3945490 0 1784712987 0
+D t "Mountain 02 15m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Green valley surrounded by high rock cliffs. Moving bright echoes from cliffs with long, rumbling diffuse tail. Stereo 2.0." d "Green valley surrounded by high rock cliffs. Moving bright echoes from cliffs with long, rumbling diffuse tail. Stereo 2.0." s 48000
+D n 2 l 0:12.028 i 24 m 0
+D j "mime:image/jpeg offset:3465220 length:125322"

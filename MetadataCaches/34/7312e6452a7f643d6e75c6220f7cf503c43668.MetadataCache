@@ -1,0 +1,11 @@
+C10018 "E:\REAPER\samples\Loop Stems and MIDI\Cymatics - Sorcerer - 125 BPM A# Min"
+F "Cymatics - Sorcerer - 125 BPM A# Min Bass.wav" 12192812 0 1680105464 0
+D s 44100 n 2 l 0:46.080 i 24
+F "Cymatics - Sorcerer - 125 BPM A# Min Keys.wav" 12192812 0 1680105464 0
+D s 44100 n 2 l 0:46.080 i 24
+F "Cymatics - Sorcerer - 125 BPM A# Min Pad.wav" 12192812 0 1680105464 0
+D s 44100 n 2 l 0:46.080 i 24
+F "Cymatics - Sorcerer - 125 BPM A# Min Pluck.wav" 12192812 0 1680105464 0
+D s 44100 n 2 l 0:46.080 i 24
+F "Cymatics - Sorcerer - 125 BPM A# Min.mid" 690 0 1680105464 0
+D t "Cymatics - Sorcerer - 125 BPM A# Min" n 1 l 0:16.000

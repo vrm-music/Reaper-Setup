@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Town 03 40m"
+F "Town 03 40m FOA.wav" 5245964 0 1784713179 0
+D t "Town 03 40m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding open road. Multiple strongly diffused echos. Ambisonics B-Format 1st order." d "Small alpine town by a lake, winding open road. Multiple strongly diffused echos. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:07.840 i 24 m 0
+D j "mime:image/jpeg offset:4517254 length:193220"
+F "Town 03 40m HOA3.wav" 18795222 0 1784713281 0
+D t "Town 03 40m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding open road. Multiple strongly diffused echos. Ambisonics B-Format 3rd order, TOA." d "Small alpine town by a lake, winding open road. Multiple strongly diffused echos. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:07.840 i 24 m 0
+D j "mime:image/jpeg offset:18066400 length:193220"
+F "Town 03 40m Quad.wav" 5245856 0 1784713296 0
+D t "Town 03 40m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding open road. Multiple strongly diffused echos. Quadrophonic 4.0." d "Small alpine town by a lake, winding open road. Multiple strongly diffused echos. Quadrophonic 4.0." s 48000
+D n 4 l 0:07.840 i 24 m 0
+D j "mime:image/jpeg offset:4517242 length:193220"
+F "Town 03 40m Stereo.wav" 2987632 0 1784713296 0
+D t "Town 03 40m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Small alpine town by a lake, winding open road. Multiple strongly diffused echos. Stereo 2.0." d "Small alpine town by a lake, winding open road. Multiple strongly diffused echos. Stereo 2.0." s 48000
+D n 2 l 0:07.840 i 24 m 0
+D j "mime:image/jpeg offset:2259048 length:193220"

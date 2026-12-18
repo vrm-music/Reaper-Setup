@@ -1,0 +1,8 @@
+--- PowerShell launcher (for device probe) ---
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\vasis\AppData\Local\Temp\STEMwerk_devprobe_1797447823_24407904\run_probe_hidden.ps1
+
+--- VBS wrapper content (will run wscript) ---
+Set sh = CreateObject("WScript.Shell")
+cmd = "powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\vasis\AppData\Local\Temp\STEMwerk_devprobe_1797447823_24407904\run_probe_hidden.ps1"
+sh.Run cmd, 0, False
+

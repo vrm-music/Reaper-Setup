@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\River Bank 24m"
+F "River Bank 24m FOA.wav" 4114358 0 1784713280 0
+D t "River Bank 24m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Spot close to shore on wide river with dense forest on both sides. Short and smooth reverberation fading softly. Ambisonics B-Format 1st order." d "Spot close to shore on wide river with dense forest on both sides. Short and smooth reverberation fading softly. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:06.121 i 24 m 0
+D j "mime:image/jpeg offset:3527108 length:154646"
+F "River Bank 24m HOA3.wav" 14693076 0 1784713262 0
+D t "River Bank 24m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Spot close to shore on wide river with dense forest on both sides. Short and smooth reverberation fading softly. Ambisonics B-Format 3rd order, TOA." d "Spot close to shore on wide river with dense forest on both sides. Short and smooth reverberation fading softly. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:06.121 i 24 m 0
+D j "mime:image/jpeg offset:14105714 length:154646"
+F "River Bank 24m Quad.wav" 4114250 0 1784713280 0
+D t "River Bank 24m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Spot close to shore on wide river with dense forest on both sides. Short and smooth reverberation fading softly. Quadrophonic 4.0." d "Spot close to shore on wide river with dense forest on both sides. Short and smooth reverberation fading softly. Quadrophonic 4.0." s 48000
+D n 4 l 0:06.121 i 24 m 0
+D j "mime:image/jpeg offset:3527096 length:154646"
+F "River Bank 24m Stereo.wav" 2351116 0 1784713280 0
+D t "River Bank 24m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Spot close to shore on wide river with dense forest on both sides. Short and smooth reverberation fading softly. Stereo 2.0." d "Spot close to shore on wide river with dense forest on both sides. Short and smooth reverberation fading softly. Stereo 2.0." s 48000
+D n 2 l 0:06.121 i 24 m 0
+D j "mime:image/jpeg offset:1763992 length:154646"

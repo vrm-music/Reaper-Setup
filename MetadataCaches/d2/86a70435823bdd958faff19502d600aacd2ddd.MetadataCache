@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Forest 01 50m"
+F "Forest 01 50m FOA.wav" 6724766 0 1784713179 0
+D t "Forest 01 50m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wide open forest with dense treetops. Long and diffuse reverberation. Distinct tonal character. Ambisonics B-Format 1st order." d "Wide open forest with dense treetops. Long and diffuse reverberation. Distinct tonal character. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:10.341 i 24 m 0
+D j "mime:image/jpeg offset:5957606 length:203746"
+F "Forest 01 50m HOA3.wav" 24595032 0 1784713221 0
+D t "Forest 01 50m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wide open forest with dense treetops. Long and diffuse reverberation. Distinct tonal character. Ambisonics B-Format 3rd order, TOA." d "Wide open forest with dense treetops. Long and diffuse reverberation. Distinct tonal character. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:10.341 i 24 m 0
+D j "mime:image/jpeg offset:23827760 length:203746"
+F "Forest 01 50m Quad.wav" 6724658 0 1784713253 0
+D t "Forest 01 50m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wide open forest with dense treetops. Long and diffuse reverberation. Distinct tonal character. Quadrophonic 4.0." d "Wide open forest with dense treetops. Long and diffuse reverberation. Distinct tonal character. Quadrophonic 4.0." s 48000
+D n 4 l 0:10.341 i 24 m 0
+D j "mime:image/jpeg offset:5957594 length:203746"
+F "Forest 01 50m Stereo.wav" 3746266 0 1784713254 0
+D t "Forest 01 50m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Wide open forest with dense treetops. Long and diffuse reverberation. Distinct tonal character. Stereo 2.0." d "Wide open forest with dense treetops. Long and diffuse reverberation. Distinct tonal character. Stereo 2.0." s 48000
+D n 2 l 0:10.341 i 24 m 0
+D j "mime:image/jpeg offset:2979232 length:203746"

@@ -1,0 +1,33 @@
+; MIDI Drum Keymap Mapper - Sample Keymap File
+; Format: midi_note, midi_channel, category, name
+; Lines starting with ; are comments
+
+; KICK
+36,10,Kick,Kick
+37,10,Kick,Kick L
+38,10,Kick,Kick R
+
+; SNARE
+38,10,Snare,Snare
+40,10,Snare,Snare Rim
+37,10,Snare,Side Stick
+48,10,Snare,Snare Ghost
+
+; HI-HAT
+42,10,Hi-Hat,Hi-Hat Closed
+44,10,Hi-Hat,Hi-Hat Open
+46,10,Hi-Hat,Hi-Hat Half
+45,10,Hi-Hat,Hi-Hat Pedal
+
+; TOMS
+41,10,Tom,Tom Low
+45,10,Tom,Tom Mid
+48,10,Tom,Tom High
+43,10,Tom,Floor Tom
+
+; CYMBALS
+49,10,Cymbal,Crash Left
+51,10,Cymbal,Crash Right
+55,10,Cymbal,Ride
+57,10,Cymbal,Ride Bell
+52,10,Cymbal,China

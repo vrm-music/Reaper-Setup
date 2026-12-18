@@ -1,0 +1,12 @@
+C10018 "D:\samples\Recruit FREE DRUM KIT\Recruit FREE DRUM KIT\808s"
+F "Recruit Drum Kit - 808 (1).wav" 649174 0 1719319715 0
+D s 44100 n 2 l 0:01.839 i 32
+F "Recruit Drum Kit - 808 (2).wav" 1161052 0 1719319715 0
+D s 44100 n 2 l 0:03.290 i 32
+F "Recruit Drum Kit - 808 (3).wav" 488664 0 1719319715 0
+D t "808 simon (808 2.2)" s 44100 n 2 l 0:01.846
+D i 24
+F "Recruit Drum Kit - 808 (4).wav" 856280 0 1719319715 0
+D s 44100 n 2 l 0:03.235 i 24
+F "Recruit Drum Kit - 808 (5).wav" 1326518 0 1719319715 0
+D s 44100 n 2 l 0:03.759 i 32

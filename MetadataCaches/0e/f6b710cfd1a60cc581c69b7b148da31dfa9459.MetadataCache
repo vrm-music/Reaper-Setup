@@ -1,0 +1,52 @@
+C10018 "D:\samples\2019 - 808 Mafia - Southside Drum Kit (THP)\2019 - 808 Mafia _ Southside Drum Kit (THP)\808 Mafia Drum Kit - Official 2019 Kit\808 Mafia FX"
+F "Auto Gun (1).wav" 476420 0 1362367698 0
+D t untitled y 0000-01-01 s 44100 n 2
+D l 0:02.700 i 16
+F "Auto Gun (2).wav" 909608 0 1362367698 0
+D s 44100 n 2 l 0:05.156 i 16
+F Bang_Stomp.mp3 41587 0 1362367698 0
+D s 44100 n 2 l 0:01.594 i 198k
+F "Camera Flash.mp3" 41265 0 1362367698 0
+D s 48000 n 2 l 0:01.608 i 195k
+F "Car Crash And Siren.wav" 896214 0 1362367698 0
+D s 44100 n 2 l 0:05.080 i 16
+F "Cell Phone.wav" 266240 0 1362367698 0
+D s 44100 n 2 l 0:01.484 i 16
+F "Drop Effect.wav" 358676 0 1362367698 0
+D t START1 c "Modified by FL Studio 6" p 147.629888 s 44100
+D n 2 l 0:02.032 i 16
+F Entrance.wav 1152088 0 1362367698 0
+D s 48000 n 2 l 0:06.000 i 16
+F "Film Projector.mp3" 365097 0 1362367698 0
+D s 44100 n 2 l 0:15.073 i 193k
+F "Fly By.wav" 858788 0 1362367698 0
+D s 48000 n 2 l 0:04.472 i 16
+F "Gun Cock.wav" 352844 0 1362367698 0
+D s 44100 n 2 l 0:02.000 i 16
+F "Gun Cockback (1).wav" 183596 0 1362367698 0
+D t untitled y 0000-01-01 s 44100 n 2
+D l 0:01.040 i 16
+F "Gun Cockback (2).wav" 173012 0 1362367698 0
+D t untitled y 0000-01-01 s 44100 n 2
+D l 0:00.980 i 16
+F Heartbeat.mp3 198952 0 1362367698 0
+D s 44100 n 2 l 0:08.151 i 193k
+F LexLugerFX.wav 850816 0 1362367698 0
+D s 44100 n 2 l 0:04.800 i 16
+F "Mixtape Effect.wav" 1232794 0 1362367698 0
+D s 44100 n 2 l 0:03.493 i 32
+F "Music Box.wav" 67134 0 1362367698 0
+D s 44100 n 2 l 0:00.380 i 16
+F Noisefall.wav 1587744 0 1362367698 0
+D s 44100 n 2 l 0:09.000 i 16
+F "Pitch Tick.wav" 369022 0 1362367698 0
+D t "Freestyle Beats" a Intrumentals b "Freestyle Beats" y 2003
+D g Other c "                            " d 2 s 44100
+D n 2 l 0:02.078 i 16 m 02
+F "School Bell.wav" 462964 0 1362367698 0
+D s 44100 n 2 l 0:02.624 i 16
+F Slam.wav 622528 0 1362367698 0
+D s 44100 n 2 l 0:01.763 i 32
+F "Startup Effect.wav" 436644 0 1362367698 0
+D p 72.747601 s 44100 n 2 l 0:02.474
+D i 16

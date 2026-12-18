@@ -1,0 +1,29 @@
+C10018 "D:\samples\Cymatics - Odyssey EDM Sample Pack\Drum One Shots\Kicks"
+F "Cymatics - Odyssey Kick 1 - C.wav" 132344 0 1587822742 0
+D s 44100 n 2 l 0:00.500 i 24
+F "Cymatics - Odyssey Kick 10 - A.wav" 115244 0 1587064021 0
+D s 48000 n 2 l 0:00.400 i 24
+F "Cymatics - Odyssey Kick 11 - A#.wav" 134302 0 1587152276 0
+D t "April 2020 (Shanahan) House Kick 3 - A#" a Cymatics y 2020-04-17 c 6A
+D k 6A s 44100 n 2 r 1:00:00.000
+D l 0:00.500 i 24
+F "Cymatics - Odyssey Kick 12 - B.wav" 204902 0 1587738655 0
+D s 44100 n 2 l 0:00.774 i 24
+F "Cymatics - Odyssey Kick 2 - D.wav" 105884 0 1587822788 0
+D s 44100 n 2 l 0:00.400 i 24
+F "Cymatics - Odyssey Kick 3 - D#.wav" 82730 0 1587822818 0
+D s 44100 n 2 l 0:00.312 i 24
+F "Cymatics - Odyssey Kick 4 - E.wav" 78596 0 1587822860 0
+D s 44100 n 2 l 0:00.297 i 24
+F "Cymatics - Odyssey Kick 5 - F#.wav" 438008 0 1587739491 0
+D s 44100 n 2 l 0:01.655 i 24
+F "Cymatics - Odyssey Kick 6 - G.wav" 68672 0 1587822915 0
+D s 44100 n 2 l 0:00.259 i 24
+F "Cymatics - Odyssey Kick 7 - G#.wav" 70604 0 1587218143 0
+D s 44100 n 2 l 0:00.400 i 16
+F "Cymatics - Odyssey Kick 8 - G#.wav" 134302 0 1587152276 0
+D t "April 2020 (Shanahan) House Kick 4 - F" a Cymatics y 2020-04-17 c 4A
+D k 4A s 44100 n 2 r 1:00:00.000
+D l 0:00.500 i 24
+F "Cymatics - Odyssey Kick 9 - G#.wav" 78596 0 1587822956 0
+D s 44100 n 2 l 0:00.297 i 24

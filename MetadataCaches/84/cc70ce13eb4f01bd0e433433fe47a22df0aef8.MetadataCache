@@ -1,0 +1,35 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Dance\KSHMR Dance SS - No Lies (125, Fm)"
+F "KSHMR Dance SS - No Lies (125, Fm) - Bass.mid" 263 0 1773257971 0
+D t "KSHMR - No Lies - Bass (125, Fm)" n 1 l 0:07.750
+F "KSHMR Dance SS - No Lies (125, Fm) - Bass.wav" 1356340 0 1773257971 0
+D t "Kshmr Ss2 125 No Lies Bass Fm" a Dance b "No Lies (125, Fm)" d Dance
+D s 44100 n 2 l 0:07.680 i 16
+D m 125
+F "KSHMR Dance SS - No Lies (125, Fm) - Drums.wav" 1356342 0 1773257971 0
+D t "Kshmr Ss2 125 No Lies Drums Fm" a Dance b "No Lies (125, Fm)" d Dance
+D s 44100 n 2 l 0:07.680 i 16
+D m 125
+F "KSHMR Dance SS - No Lies (125, Fm) - Full.wav" 1356340 0 1773257971 0
+D t "Kshmr Ss2 125 No Lies Full Fm" a Dance b "No Lies (125, Fm)" d Dance
+D s 44100 n 2 l 0:07.680 i 16
+D m 125
+F "KSHMR Dance SS - No Lies (125, Fm) - Lead.mid" 209 0 1773257971 0
+D t "KSHMR - No Lies - Lead (125, Fm)" n 1 l 0:07.630
+F "KSHMR Dance SS - No Lies (125, Fm) - Lead.wav" 1356340 0 1773257971 0
+D t "Kshmr Ss2 125 No Lies Lead Fm" a Dance b "No Lies (125, Fm)" d Dance
+D s 44100 n 2 l 0:07.680 i 16
+D m 125
+F "KSHMR Dance SS - No Lies (125, Fm) - Pads.wav" 1356340 0 1773258158 0
+D t "Kshmr Ss2 125 No Lies Pads Fm" a Dance b "No Lies (125, Fm)" d Dance
+D s 44100 n 2 l 0:07.680 i 16
+D m 125
+F "KSHMR Dance SS - No Lies (125, Fm) - Sub.mid" 162 0 1773258158 0
+D t "KSHMR - No Lies - Sub (125, Fm)" n 1 l 0:08.005
+F "KSHMR Dance SS - No Lies (125, Fm) - Sub.wav" 1356340 0 1773258158 0
+D t "Kshmr Ss2 125 No Lies Sub Fm" a Dance b "No Lies (125, Fm)" d Dance
+D s 44100 n 2 l 0:07.680 i 16
+D m 125
+F "KSHMR Dance SS - No Lies (125, Fm) - Vocal.wav" 1356342 0 1773258158 0
+D t "Kshmr Ss2 125 No Lies Vocal Fm" a Dance b "No Lies (125, Fm)" d Dance
+D s 44100 n 2 l 0:07.680 i 16
+D m 125

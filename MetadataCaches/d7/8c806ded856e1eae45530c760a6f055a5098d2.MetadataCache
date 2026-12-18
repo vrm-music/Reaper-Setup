@@ -1,0 +1,9 @@
+C10018 "C:\Users\Admin\Downloads\[fadr.com] Midi - vocoder trial"
+F "vocoder trial.wav-midi-bass.mid" 41 0 1736664688 0
+D p 127.5001 l 0:00.005
+F "vocoder trial.wav-midi-other.mid" 772 0 1736664688 0
+D p 127.5001 n 1 l 0:31.566
+F "vocoder trial.wav-midi-vocals.mid" 4067 0 1736664688 0
+D p 127.5001 n 1 l 0:33.418
+F "vocoder trial.wav-midi.mid" 56 0 1736664688 0
+D p 127.5001 n 1 l 0:00.005

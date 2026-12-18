@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Metropole 01 19m"
+F "Metropole 01 19m FOA.wav" 5888740 0 1784713280 0
+D t "Metropole 01 19m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Crossroads downtown surrounded by high buildings. Distant echo with diffuse reverberation. Ambisonics B-Format 1st order." d "Crossroads downtown surrounded by high buildings. Distant echo with diffuse reverberation. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:09.256 i 24 m 0
+D j "mime:image/jpeg offset:5332776 length:146031"
+F "Metropole 01 19m HOA3.wav" 21884514 0 1784713280 0
+D t "Metropole 01 19m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Crossroads downtown surrounded by high buildings. Distant echo with diffuse reverberation. Ambisonics B-Format 3rd order, TOA." d "Crossroads downtown surrounded by high buildings. Distant echo with diffuse reverberation. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:09.256 i 24 m 0
+D j "mime:image/jpeg offset:21328446 length:146031"
+F "Metropole 01 19m Quad.wav" 5888624 0 1784713280 0
+D t "Metropole 01 19m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Crossroads downtown surrounded by high buildings. Distant echo with diffuse reverberation. Quadrophonic 4.0." d "Crossroads downtown surrounded by high buildings. Distant echo with diffuse reverberation. Quadrophonic 4.0." s 48000
+D n 4 l 0:09.256 i 24 m 0
+D j "mime:image/jpeg offset:5332764 length:146031"
+F "Metropole 01 19m Stereo.wav" 3222654 0 1784713264 0
+D t "Metropole 01 19m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Crossroads downtown surrounded by high buildings. Distant echo with diffuse reverberation. Stereo 2.0." d "Crossroads downtown surrounded by high buildings. Distant echo with diffuse reverberation. Stereo 2.0." s 48000
+D n 2 l 0:09.256 i 24 m 0
+D j "mime:image/jpeg offset:2666816 length:146031"

@@ -1,0 +1,29 @@
+C10018 "D:\Downloads\beat_battle_kit (1)\beat_battle_kit"
+F 808s.ogg 36905 0 1776796504 0
+D s 44100 n 1 l 0:11.142 i 26k
+F claps.ogg 4853 0 1776796504 0
+D s 44100 n 1 l 0:00.107 i 362k
+F fx.ogg 33056 0 1776796504 0
+D s 44100 n 1 l 0:05.220 i 51k
+F hihats.ogg 4638 0 1776796504 0
+D s 44100 n 1 l 0:00.107 i 346k
+F kicks.ogg 5757 0 1776796505 0
+D y 2026 s 44100 n 1 l 0:00.339
+D i 136k
+F openhats.ogg 10617 0 1776796504 0
+D s 44100 n 1 l 0:00.750 i 113k
+F percs.ogg 6252 0 1776796504 0
+D s 44100 n 1 l 0:00.364 i 137k
+F snares.ogg 5110 0 1776796503 0
+D s 44100 n 1 l 0:00.120 i 339k
+F synth1.ogg 27930 0 1776796505 0
+D d "Recorded on 07/05/2020 in Edison." s 44100 n 1 l 0:04.153
+D i 54k
+F synth2.ogg 30042 0 1776796505 0
+D d "Recorded on 07/05/2020 in Edison." s 44100 n 1 l 0:04.048
+D i 59k
+F synth3.ogg 22146 0 1776796505 0
+D t "Solution Sound Kit" a @CURLYGOTCHA b "SOLUTION 2024" d t.me/curlygotcha
+D s 44100 n 1 l 0:03.432 i 52k
+F Vox.ogg 21586 0 1776796505 0
+D s 44100 n 1 l 0:02.208 i 78k

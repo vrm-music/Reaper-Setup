@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Forest Light 02 20m"
+F "Forest Light 02 20m FOA.wav" 5544204 0 1784713111 0
+D t "Forest Light 02 20m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "High and light forest with even ground. Dominant early reflection merging with long diffused tail. Ambisonics B-Format 1st order." d "High and light forest with even ground. Dominant early reflection merging with long diffused tail. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:08.174 i 24 m 0
+D j "mime:image/jpeg offset:4709183 length:222237"
+F "Forest Light 02 20m HOA3.wav" 19669168 0 1784713232 0
+D t "Forest Light 02 20m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "High and light forest with even ground. Dominant early reflection merging with long diffused tail. Ambisonics B-Format 3rd order, TOA." d "High and light forest with even ground. Dominant early reflection merging with long diffused tail. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:08.174 i 24 m 0
+D j "mime:image/jpeg offset:18834041 length:222237"
+F "Forest Light 02 20m Quad.wav" 5544090 0 1784713274 0
+D t "Forest Light 02 20m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "High and light forest with even ground. Dominant early reflection merging with long diffused tail. Quadrophonic 4.0." d "High and light forest with even ground. Dominant early reflection merging with long diffused tail. Quadrophonic 4.0." s 48000
+D n 4 l 0:08.174 i 24 m 0
+D j "mime:image/jpeg offset:4709171 length:222237"
+F "Forest Light 02 20m Stereo.wav" 3189922 0 1784713275 0
+D t "Forest Light 02 20m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "High and light forest with even ground. Dominant early reflection merging with long diffused tail. Stereo 2.0." d "High and light forest with even ground. Dominant early reflection merging with long diffused tail. Stereo 2.0." s 48000
+D n 2 l 0:08.174 i 24 m 0
+D j "mime:image/jpeg offset:2355025 length:222237"

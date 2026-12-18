@@ -1,0 +1,80 @@
+C10018 "E:\REAPER\samples\Reapertips - Metronome Sounds\Customs\Various"
+F ch.wav 13806 0 1768207725 0
+D y 1996-01-18 s 96000 n 1 l 0:00.047
+D i 24
+F Clave.wav 39170 0 1768207721 0
+D s 96000 n 1 l 0:00.135 i 24
+F Click.wav 1964 0 1768207722 0
+D s 96000 n 1 l 0:00.006 i 24
+F CLK_BAQ1.wav 37112 0 1768207720 0
+D s 96000 n 1 l 0:00.128 i 24
+F CLK_BAQ2.wav 36980 0 1768207720 0
+D s 96000 n 1 l 0:00.128 i 24
+F CLK_LOGIC1.wav 2564 0 1768207720 0
+D s 96000 n 1 l 0:00.008 i 24
+F CLK_LOGIC2.wav 2686 0 1768207721 0
+D y 2005-06-07 s 96000 n 1 l 0:00.008
+D i 24
+F CLK_MARCA.wav 109968 0 1768207721 0
+D s 96000 n 1 l 0:00.381 i 24
+F "Fine.Metronome 1.wav" 42336 0 1768207722 0
+D s 96000 n 1 l 0:00.146 i 24
+F "Fine.Metronome 2.wav" 42336 0 1768207722 0
+D s 96000 n 1 l 0:00.146 i 24
+F fx_clic.wav 26792 0 1768207725 0
+D s 96000 n 2 l 0:00.046 i 24
+F fx_click.wav 26792 0 1768207725 0
+D s 96000 n 2 l 0:00.046 i 24
+F "hi_click loud.wav" 19290 0 1768207726 0
+D y 2010-05-05 s 96000 n 2 r -35791394:-8.000
+D l 0:00.012 i 24
+F hi_click.wav 7738 0 1768207726 0
+D y 2010-05-05 s 96000 n 2 r -35791394:-8.000
+D l 0:00.012 i 24
+F "hiclave hi res.wav" 21100 0 1768207726 0
+D s 96000 n 1 l 0:00.030 i 24
+F hiclave.wav 8856 0 1768207727 0
+D s 96000 n 1 l 0:00.030 i 24
+F higherss.wav 18898 0 1768207727 0
+D y 1996-01-18 s 96000 n 1 l 0:00.065
+D i 24
+F Kristal.wav 103930 0 1768207723 0
+D s 96000 n 1 l 0:00.346 i 24
+F "loudclick hi res.wav" 14014 0 1768207727 0
+D s 96000 n 1 l 0:00.005 i 24
+F loudclick.wav 1770 0 1768207727 0
+D s 96000 n 1 l 0:00.005 i 24
+F "low_click loud.wav" 18282 0 1768207728 0
+D y 2010-05-05 s 96000 n 2 r -35791394:-8.000
+D l 0:00.010 i 24
+F low_click.wav 6730 0 1768207728 0
+D y 2010-05-05 s 96000 n 2 r -35791394:-8.000
+D l 0:00.010 i 24
+F "lowclave hi res.wav" 24018 0 1768207728 0
+D s 96000 n 1 l 0:00.040 i 24
+F lowclave.wav 11774 0 1768207729 0
+D s 96000 n 1 l 0:00.040 i 24
+F Ping-Hi.wav 18140 0 1768207723 0
+D s 96000 n 1 l 0:00.062 i 24
+F Ping-Low.wav 23260 0 1768207723 0
+D s 96000 n 1 l 0:00.080 i 24
+F "Rim Shot.wav" 51884 0 1768207724 0
+D s 96000 n 1 l 0:00.180 i 24
+F rim.wav 50820 0 1768207729 0
+D y 2002-08-12 s 96000 n 1 l 0:00.175
+D i 24
+F "samp9 - Metronom1.wav" 249726 0 1768207729 0
+D y 2010-05-05 s 96000 n 2 l 0:00.431
+D i 24
+F "samp9 - Metronom2.wav" 118668 0 1768207729 0
+D y 2010-05-05 s 96000 n 2 l 0:00.204
+D i 24
+F "softclick hi res.wav" 14260 0 1768207730 0
+D s 96000 n 1 l 0:00.006 i 24
+F softclick.wav 2016 0 1768207730 0
+D s 96000 n 1 l 0:00.006 i 24
+F ss.wav 22042 0 1768207730 0
+D y 1996-01-18 s 96000 n 1 l 0:00.076
+D i 24
+F Tambourine.wav 62894 0 1768207724 0
+D s 96000 n 1 l 0:00.218 i 24

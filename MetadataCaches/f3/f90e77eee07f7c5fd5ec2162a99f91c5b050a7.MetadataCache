@@ -1,0 +1,39 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Vocals\Vocal Tools\Energy Boosters"
+F "KSHMR Vocal Energy Booster 01 (105).wav" 808058 0 1773258698 0
+D t "Kshmr Vocal Energy Booster 01 (105)" a "Vocal Tools" b "Energy Boosters" d "Vocal Tools"
+D s 44100 n 2 l 0:04.571 i 16
+D m 1
+F "KSHMR Vocal Energy Booster 02 (105, G#m).wav" 808064 0 1773258698 0
+D t "Kshmr Vocal Energy Booster 02 (105, G#M)" a "Vocal Tools" b "Energy Boosters" d "Vocal Tools"
+D s 44100 n 2 l 0:04.571 i 16
+D m 2
+F "KSHMR Vocal Energy Booster 03 (105, G#m).wav" 808064 0 1773258698 0
+D t "Kshmr Vocal Energy Booster 03 (105, G#M)" a "Vocal Tools" b "Energy Boosters" d "Vocal Tools"
+D s 44100 n 2 l 0:04.571 i 16
+D m 3
+F "KSHMR Vocal Energy Booster 04 (105, G#).wav" 808062 0 1773258698 0
+D t "Kshmr Vocal Energy Booster 04 (105, G#)" a "Vocal Tools" b "Energy Boosters" d "Vocal Tools"
+D s 44100 n 2 l 0:04.571 i 16
+D m 4
+F "KSHMR Vocal Energy Booster 05 (108).wav" 393658 0 1773258698 0
+D t "Kshmr Vocal Energy Booster 05 (108)" a "Vocal Tools" b "Energy Boosters" d "Vocal Tools"
+D s 44100 n 2 l 0:02.222 i 16
+D m 5
+F "KSHMR Vocal Energy Booster 06 (109, Gm).wav" 778470 0 1773258408 0
+D t "Kshmr Vocal Energy Booster 06 (109, Gm)" a "Vocal Tools" b "Energy Boosters" d "Vocal Tools"
+D s 44100 n 2 l 0:04.403 i 16
+D m 6
+F "KSHMR Vocal Energy Booster 07 (124).wav" 343078 0 1773258408 0
+D t "Kshmr Vocal Energy Booster 07 (124)" a "Vocal Tools" b "Energy Boosters" d "Vocal Tools"
+D s 44100 n 2 l 0:01.935 i 16
+D m 7
+F "KSHMR Vocal Energy Booster 08 (124, C#).wav" 684502 0 1773258408 0
+D t "Kshmr Vocal Energy Booster 08 (124, C#)" a "Vocal Tools" b "Energy Boosters" d "Vocal Tools"
+D s 44100 n 2 l 0:03.870 i 16
+D m 8
+F "KSHMR Vocal Energy Booster 09 (128).wav" 663158 0 1773258408 0
+D t "Kshmr Vocal Energy Booster 09 (128)" a "Vocal Tools" b "Energy Boosters" d "Vocal Tools"
+D s 44100 n 2 l 0:03.750 i 16
+D m 9
+F "KSHMR Vocal Energy Booster 10 (E) - Ay.wav" 579942 0 1773258408 0
+D s 44100 n 2 l 0:03.287 i 16

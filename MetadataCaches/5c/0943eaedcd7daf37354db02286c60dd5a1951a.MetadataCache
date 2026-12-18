@@ -1,0 +1,18 @@
+C10018 "D:\REAPER Media\Beat battle 4\Media"
+F 808s.ogg 13024 0 1777312176 0
+D s 44100 n 1 l 0:01.048 i 99k
+F claps.ogg 17189 0 1777312175 0
+D s 44100 n 1 l 0:01.875 i 73k
+F hihats.ogg 4470 0 1777312175 0
+D s 44100 n 1 l 0:00.107 i 334k
+F kicks.ogg 4901 0 1777312177 0
+D d "Recorded on 10/5/2023 in Edison." s 44100 n 1 l 0:00.300
+D i 130k
+F synth1.ogg 22571 0 1777312174 0
+D t "Summer Collection'24" a @curlygotcha b "Summer Collection'24" d t.me/curlygotcha
+D s 44100 n 1 l 0:06.960 i 26k
+F synth2.ogg 28241 0 1777312174 0
+D d "Recorded on 12/27/2019 in Edison." s 44100 n 1 l 0:03.291
+D i 69k
+F synth3.ogg 33138 0 1777312175 0
+D s 44100 n 1 l 0:06.269 i 42k

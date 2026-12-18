@@ -1,0 +1,25 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Songstarters\Retro\KSHMR Retro SS - Disco Fever (108, D)"
+F "KSHMR Retro SS - Disco Fever (108, D) - Bass.mid" 209 0 1773258525 0
+D n 1 l 0:07.901
+F "KSHMR Retro SS - Disco Fever (108, D) - Bass.wav" 1568046 0 1773258525 0
+D s 44100 n 2 l 0:08.888 i 16
+F "KSHMR Retro SS - Disco Fever (108, D) - Chords.mid" 376 0 1773258525 0
+D t "KSHMR - Disco Fever - Chords (108, D)" n 1 l 0:08.005
+F "KSHMR Retro SS - Disco Fever (108, D) - Chords.wav" 1568046 0 1773258525 0
+D s 44100 n 2 l 0:08.888 i 16
+F "KSHMR Retro SS - Disco Fever (108, D) - Drums.wav" 1568046 0 1773258525 0
+D s 44100 n 2 l 0:08.888 i 16
+F "KSHMR Retro SS - Disco Fever (108, D) - Keys.mid" 246 0 1773258525 0
+D t "KSHMR - Disco Fever - Keys (108, D)" n 1 l 0:08.005
+F "KSHMR Retro SS - Disco Fever (108, D) - Keys.wav" 1568046 0 1773258525 0
+D s 44100 n 2 l 0:08.888 i 16
+F "KSHMR Retro SS - Disco Fever (108, D) - Lead.mid" 254 0 1773258525 0
+D t "KSHMR - Disco Fever - Lead (108, D)" n 1 l 0:07.848
+F "KSHMR Retro SS - Disco Fever (108, D) - Lead.wav" 1568046 0 1773258525 0
+D s 44100 n 2 l 0:08.888 i 16
+F "KSHMR Retro SS - Disco Fever (108, D) - Top Loop.wav" 1568046 0 1773259011 0
+D s 44100 n 2 l 0:08.888 i 16
+F "KSHMR Retro SS - Disco Fever (108, D) - Vocoder.mid" 152 0 1773259011 0
+D t "KSHMR - Disco Fever - Vocoder (108, D)" n 1 l 0:08.005
+F "KSHMR Retro SS - Disco Fever (108, D) - Vocoder.wav" 1568046 0 1773259011 0
+D s 44100 n 2 l 0:08.888 i 16

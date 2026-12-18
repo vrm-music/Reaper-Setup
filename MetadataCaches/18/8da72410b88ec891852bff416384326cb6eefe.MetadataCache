@@ -1,0 +1,105 @@
+C10018 "E:\REAPER\samples\Sounds of KSHMR Vol 4 Complete Edition\Synths\SYNTH - Distortion\Distorted Tones"
+F "KSHMR Distorted Tone 01 (A).wav" 326794 0 1773258098 0
+D t "Kshmr Distorted Tone 01 (A)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:01.843 i 16
+D m 1
+F "KSHMR Distorted Tone 02 (A).wav" 102278 0 1773258098 0
+D t "Kshmr Distorted Tone 02 (A)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.570 i 16
+D m 2
+F "KSHMR Distorted Tone 03 (A#).wav" 160388 0 1773258098 0
+D t "Kshmr Distorted Tone 03 (A#)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.900 i 16
+D m 3
+F "KSHMR Distorted Tone 04 (C).wav" 94926 0 1773258098 0
+D t "Kshmr Distorted Tone 04 (C)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.528 i 16
+D m 4
+F "KSHMR Distorted Tone 05 (C#).wav" 98732 0 1773258098 0
+D t "Kshmr Distorted Tone 05 (C#)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.550 i 16
+D m 5
+F "KSHMR Distorted Tone 06 (C#).wav" 108152 0 1773258098 0
+D t "Kshmr Distorted Tone 06 (C#)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.603 i 16
+D m 6
+F "KSHMR Distorted Tone 07 (C#).wav" 86288 0 1773258098 0
+D t "Kshmr Distorted Tone 07 (C#)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.479 i 16
+D m 7
+F "KSHMR Distorted Tone 08 (D).wav" 78926 0 1773258098 0
+D t "Kshmr Distorted Tone 08 (D)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.438 i 16
+D m 8
+F "KSHMR Distorted Tone 09 (D).wav" 96826 0 1773258098 0
+D t "Kshmr Distorted Tone 09 (D)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.539 i 16
+D m 9
+F "KSHMR Distorted Tone 10 (D).wav" 118758 0 1773258099 0
+D t "Kshmr Distorted Tone 10 (D)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.663 i 16
+D m 10
+F "KSHMR Distorted Tone 11 (D).wav" 107470 0 1773258099 0
+D t "Kshmr Distorted Tone 11 (D)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.600 i 16
+D m 11
+F "KSHMR Distorted Tone 12 (D#).wav" 91656 0 1773258099 0
+D t "Kshmr Distorted Tone 12 (D#)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.510 i 16
+D m 12
+F "KSHMR Distorted Tone 13 (D#).wav" 213308 0 1773258099 0
+D t "Kshmr Distorted Tone 13 (D#)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:01.199 i 16
+D m 13
+F "KSHMR Distorted Tone 14 (E).wav" 213298 0 1773258099 0
+D t "Kshmr Distorted Tone 14 (E)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:01.199 i 16
+D m 14
+F "KSHMR Distorted Tone 15 (E).wav" 213310 0 1773258099 0
+D t "Kshmr Distorted Tone 15 (E)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:01.200 i 16
+D m 15
+F "KSHMR Distorted Tone 16 (E).wav" 530830 0 1773258099 0
+D t "Kshmr Distorted Tone 16 (E)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:03.000 i 16
+D m 16
+F "KSHMR Distorted Tone 17 (F).wav" 104910 0 1773258099 0
+D t "Kshmr Distorted Tone 17 (F)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.585 i 16
+D m 17
+F "KSHMR Distorted Tone 18 (F).wav" 112618 0 1773258099 0
+D t "Kshmr Distorted Tone 18 (F)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.629 i 16
+D m 18
+F "KSHMR Distorted Tone 19 (F).wav" 292670 0 1773258099 0
+D t "Kshmr Distorted Tone 19 (F)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:01.649 i 16
+D m 19
+F "KSHMR Distorted Tone 20 (F).wav" 213030 0 1773258099 0
+D t "Kshmr Distorted Tone 20 (F)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:01.198 i 16
+D m 20
+F "KSHMR Distorted Tone 21 (F#).wav" 213300 0 1773258099 0
+D t "Kshmr Distorted Tone 21 (F#)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:01.199 i 16
+D m 21
+F "KSHMR Distorted Tone 22 (F#).wav" 213312 0 1773258099 0
+D t "Kshmr Distorted Tone 22 (F#)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:01.200 i 16
+D m 22
+F "KSHMR Distorted Tone 23 (G).wav" 86326 0 1773258099 0
+D t "Kshmr Distorted Tone 23 (G)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.480 i 16
+D m 23
+F "KSHMR Distorted Tone 24 (G).wav" 248286 0 1773258099 0
+D t "Kshmr Distorted Tone 24 (G)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:01.398 i 16
+D m 24
+F "KSHMR Distorted Tone 25 (G).wav" 110914 0 1773258099 0
+D t "Kshmr Distorted Tone 25 (G)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.619 i 16
+D m 25
+F "KSHMR Distorted Tone 26 (G#).wav" 107440 0 1773258099 0
+D t "Kshmr Distorted Tone 26 (G#)" a Synth b "Distorted Tones" d Synth
+D s 44100 n 2 l 0:00.599 i 16
+D m 26

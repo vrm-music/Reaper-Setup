@@ -1,0 +1,23 @@
+C10018 "D:\samples\ADSR Label Sampler\Unmute Free Orchestral Mini Pack\2 Mini KIT French Touch Intro"
+F "140 Bpm - Arp Violon Stacc_Amin.mid" 583 0 1748958871 0
+D t "sforzando #2 1" p 140.0001 n 1 l 0:16.005
+F "140 Bpm - Arp Violon Stacc_Amin.wav" 4083760 0 1748958871 0
+D p 139.959477 s 44100 n 2 l 0:15.433
+D i 24
+F "140 Bpm - Kit French Touch demo_Amin.wav" 8283074 0 1748958871 0
+D s 44100 n 2 l 0:31.303 i 24
+F "140 Bpm - Piano_Amin.mid" 627 0 1748958871 0
+D t "EZkeys 1" p 140.0001 n 1 l 0:16.005
+F "140 Bpm - Piano_Amin.wav" 4310560 0 1748958871 0
+D p 139.961609 s 44100 n 2 l 0:16.290
+D i 24
+F "140 Bpm - Pizz Trumpet_Amin.mid" 324 0 1748958871 0
+D t "sforzando 1" p 140.0001 n 1 l 0:15.755
+F "140 Bpm - Pizz Trumpet_Amin.wav" 3856960 0 1748958872 0
+D p 139.957094 s 44100 n 2 l 0:14.575
+D i 24
+F "140 Bpm - Sustain Violon_Amin.mid" 263 0 1748958872 0
+D t "reFX Nexus 1" p 140.0001 n 1 l 0:16.005
+F "140 Bpm - Sustain Violon_Amin.wav" 4877560 0 1748958872 0
+D p 139.966072 s 44100 n 2 l 0:18.433
+D i 24

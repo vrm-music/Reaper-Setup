@@ -1,0 +1,21 @@
+C10018 "E:\REAPER\samples\Boom Library Fields & Spaces Outdoor Impulse Responses\Boom_Fields_Spaces_Ambisonic\Fields & Spaces 48kHz\Plane Stone 0m"
+F "Plane Stone 0m FOA.wav" 2918538 0 1784713293 0
+D t "Plane Stone 0m FOA.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat landscape made of stone. Stone desert. Salt lake. Dry sounding, subtle reflections with slightly muffled timbre. Ambisonics B-Format 1st order." d "Mostly flat landscape made of stone. Stone desert. Salt lake. Dry sounding, subtle reflections with slightly muffled timbre. Ambisonics B-Format 1st order." s 48000
+D n 4 l 0:04.280 i 24 m 0
+D j "mime:image/jpeg offset:2466536 length:117737"
+F "Plane Stone 0m HOA3.wav" 10315504 0 1784713293 0
+D t "Plane Stone 0m HOA3.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat landscape made of stone. Stone desert. Salt lake. Dry sounding, subtle reflections with slightly muffled timbre. Ambisonics B-Format 3rd order, TOA." d "Mostly flat landscape made of stone. Stone desert. Salt lake. Dry sounding, subtle reflections with slightly muffled timbre. Ambisonics B-Format 3rd order, TOA." s 48000
+D n 16 l 0:04.280 i 24 m 0
+D j "mime:image/jpeg offset:9863390 length:117737"
+F "Plane Stone 0m Quad.wav" 2918430 0 1784712979 0
+D t "Plane Stone 0m Quad.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat landscape made of stone. Stone desert. Salt lake. Dry sounding, subtle reflections with slightly muffled timbre. Quadrophonic 4.0." d "Mostly flat landscape made of stone. Stone desert. Salt lake. Dry sounding, subtle reflections with slightly muffled timbre. Quadrophonic 4.0." s 48000
+D n 4 l 0:04.280 i 24 m 0
+D j "mime:image/jpeg offset:2466524 length:117737"
+F "Plane Stone 0m Stereo.wav" 1685588 0 1784712979 0
+D t "Plane Stone 0m Stereo.wav" a "BOOM Library" b "Fields & Spaces Outdoor Impulse Responses" y 2023
+D g ARCHIVED c "Mostly flat landscape made of stone. Stone desert. Salt lake. Dry sounding, subtle reflections with slightly muffled timbre. Stereo 2.0." d "Mostly flat landscape made of stone. Stone desert. Salt lake. Dry sounding, subtle reflections with slightly muffled timbre. Stereo 2.0." s 48000
+D n 2 l 0:04.280 i 24 m 0
+D j "mime:image/jpeg offset:1233712 length:117737"
